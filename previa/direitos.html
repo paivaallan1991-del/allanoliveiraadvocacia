@@ -400,6 +400,16 @@ html.lock,html.lock body{overflow:hidden}html.lock #waf{display:none}
 details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,118,.25)}
 .gask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:8px;padding:20px 24px;border-radius:18px;background:var(--alt);border:1px solid var(--line)}
 .gask b{display:block;font-size:17px}.gask span{color:var(--muted);font-size:14.5px}
+.after{margin:28px 0 22px;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(222,173,118,.35)}
+.after>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.after ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.after li{display:flex;gap:12px;align-items:flex-start;color:#a9afc4;font-size:14.5px;line-height:1.5}
+.after li>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px}
+.after strong{display:block;color:#fff;font-weight:600;font-size:15.5px;margin-bottom:2px}
+@media(max-width:760px){.after ol{grid-template-columns:1fr}}
+.bridge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:28px;padding:16px 22px;border-radius:16px;border:1px dashed var(--line);text-decoration:none;color:var(--muted);transition:border-color .2s}
+.bridge b{display:inline-flex;align-items:center;gap:8px;color:var(--goldt)}.bridge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.bridge:hover{border-color:var(--gold)}.bridge:hover svg{transform:translateX(4px)}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -434,6 +444,7 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
     <div class="tabs" id="tabs" role="tablist" aria-label="Situações"></div>
     <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
   </div>
+  <a class="bridge" href="empresas.html"><span>O escritório também atende empresas.</span><b>Ver serviços para empresas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
 </div></section>
 
 <section class="time"><div class="wrap">
@@ -480,6 +491,14 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
     <p class="kick" style="color:var(--gold)">Contato</p>
     <h2>Vamos conversar?</h2>
     <p class="lead">Escolha o canal que for mais fácil para você.</p>
+  </div>
+  <div class="after rv">
+    <b>O que acontece depois do contato</b>
+    <ol>
+      <li><span>1</span><div><strong>Você conta o que aconteceu</strong>Com as suas palavras, pelo canal que preferir.</div></li>
+      <li><span>2</span><div><strong>A sua situação é lida com atenção</strong>Se precisar, pedimos mais detalhes ou documentos.</div></li>
+      <li><span>3</span><div><strong>Você entende os próximos passos</strong>Recebe orientação sobre os caminhos possíveis para decidir.</div></li>
+    </ol>
   </div>
   <div class="cg" id="cg"></div>
   <p class="note">O primeiro contato não substitui a análise jurídica do caso.</p>
