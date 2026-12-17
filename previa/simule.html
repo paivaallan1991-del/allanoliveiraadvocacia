@@ -363,6 +363,17 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 .tools+.backbot{background:var(--deep);padding-top:0}
 .emp+.backbot{background:var(--alt)}
 .brand span{white-space:nowrap}
+.menu a.mwa{display:none}
+@media(max-width:900px){
+nav.open{background:var(--deep)!important;backdrop-filter:none!important}
+.menu{position:fixed!important;top:72px!important;left:0;right:0;bottom:0;height:calc(100dvh - 72px);overflow-y:auto;align-items:stretch!important;background:var(--deep)!important;padding:12px 0 32px!important;border-top:1px solid rgba(255,255,255,.08)}
+.menu a{text-align:left;font-size:19px!important;padding:16px clamp(16px,4vw,40px)!important;border-bottom:1px solid rgba(255,255,255,.07);background:none!important}
+.menu a.act:not(.mt){color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.menu a.mt{align-self:flex-start;margin:16px clamp(16px,4vw,40px) 12px!important;padding:10px 20px!important;border-bottom:1.5px solid var(--gold);font-size:17px!important}
+.menu a.mt.act{background:var(--gold)!important;color:var(--navy)}
+.menu a.mwa{display:flex;justify-content:center;margin:24px clamp(16px,4vw,40px) 0;padding:15px 20px!important;border-radius:999px;background:var(--gold)!important;color:var(--navy);font-weight:600;border:0;font-size:17px!important}
+html.lock,html.lock body{overflow:hidden}html.lock #waf{display:none}
+}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -378,6 +389,7 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
     <a href="empresas.html">Empresas</a>
     <a href="simule.html" class="mt act" aria-current="page">Ferramentas</a>
     <a href="index.html#sobre">Sobre mim</a>
+    <a class="mwa" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Fale conosco pelo WhatsApp</a>
   </div>
   <a class="btn g" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Fale conosco</a>
   <button class="hb" id="hb" aria-label="Abrir menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -631,6 +643,7 @@ const count=el=>{const to=+el.dataset.to,t0=performance.now(),d=1200;const f=t=>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(!rm)e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.rv,.ngrid').forEach(el=>io.observe(el));
 }
+{const n=document.getElementById('nav'),b=document.getElementById('hb'),m=document.getElementById('menu');const u=()=>document.documentElement.classList.toggle('lock',n.classList.contains('open'));b.addEventListener('click',()=>setTimeout(u));m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(u)});addEventListener('resize',()=>{if(innerWidth>900){n.classList.remove('open');u()}})}
 </script>
 </body>
 </html>
