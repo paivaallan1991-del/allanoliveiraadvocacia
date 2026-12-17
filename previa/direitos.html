@@ -386,6 +386,20 @@ html.lock,html.lock body{overflow:hidden}html.lock #waf{display:none}
 .toolstrip:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(25,32,58,.2)}
 .toolstrip svg.il{stroke:var(--gold)}.toolstrip .sil{width:68px;height:68px}.toolstrip .tb b{font-size:19px}
 @media(max-width:640px){.toolbox,.toolstrip{grid-template-columns:auto 1fr}.tbgo{grid-column:1/-1;justify-content:center}}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:#c9cde0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}.upd span{width:7px;height:7px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.2)}
+.gtop{margin-bottom:28px}.gtop>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--goldt);margin-bottom:12px}
+.gpicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gpicks a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;transition:border-color .2s,transform .2s}
+.gpicks a:hover{border-color:var(--gold);transform:translateY(-2px)}.gpicks .sil{width:40px;height:40px;flex:none}
+@media(max-width:700px){.gpicks{grid-template-columns:repeat(2,minmax(0,1fr))}.gpicks a{font-size:14.5px;padding:12px}}
+.gact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}.btn.sm svg.i{width:17px;height:17px}
+.glist .btn.o{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.glist .btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldt)}
+.gshare{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;border-radius:999px}
+.gshare:hover{color:var(--goldt)}.gshare svg.i{width:17px;height:17px}.gshare.ok{color:#1a9e52}
+details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,118,.25)}
+.gask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:8px;padding:20px 24px;border-radius:18px;background:var(--alt);border:1px solid var(--line)}
+.gask b{display:block;font-size:17px}.gask span{color:var(--muted);font-size:14.5px}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -655,18 +669,29 @@ const GW=G.filter(g=>g[0]!=='empresa');
 let gcat='todos',gall=false;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 if(document.getElementById('glist')){
+const sl=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const TCALC=['Férias','13º salário','Prazo da rescisão','Aviso prévio proporcional','FGTS e multa','Formas de desligamento','Acordo com a empresa','Justa causa','Seguro-desemprego','Termo de rescisão (TRCT)'];
+const TSIM=['Carteira assinada','Contrato de experiência','Jornada e descansos','Horas extras','Banco de horas','Teletrabalho','Adicional noturno','Insalubridade e periculosidade','Igualdade salarial'];
+const LK='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const gact=g=>{const t=TCALC.includes(g[1])?'Calculadora de Rescisão':TSIM.includes(g[1])?'Simulador de Direitos':'';return `<div class="gact"><a class="btn g sm" href="${wa('Olá, li no guia sobre '+g[1].toLowerCase()+' e gostaria de falar com o escritório.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre isso</a>${t?`<a class="btn o sm" href="${LOJA}" target="_blank" rel="noopener">${ic('calc')}${t}</a>`:''}</div>`};
+const GASK=`<div class="gask"><div><b>Não encontrou o seu tema?</b><span>Conte a sua dúvida pelo WhatsApp, com as suas palavras.</span></div><a class="btn g" href="${wa('Olá, tenho uma dúvida trabalhista que não encontrei no guia.')}" target="_blank" rel="noopener">${ic('wa')}Perguntar pelo WhatsApp</a></div>`;
 const gq=document.getElementById('gq'),gl=document.getElementById('glist'),gt=document.getElementById('gtabs');
 gt.innerHTML=GT.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k==='todos'}">${l}<span>${k==='todos'?GW.length:GW.filter(g=>g[0]===k).length}</span></button>`).join('');
 const drawG=()=>{
  const q=norm(gq.value.trim());
  const list=GW.filter(g=>(q||gcat==='todos'||g[0]===gcat)&&(!q||norm(g.slice(1).join(' ')).includes(q)));
  const NC=matchMedia('(max-width:640px)').matches?6:10,cut=!gall&&!q&&gcat==='todos'&&list.length>NC;
- gl.innerHTML=list.length?(cut?list.slice(0,NC):list).map(g=>`<details><summary><span class="t">${g[1]}<span>${g[2]}</span></span></summary><div class="ans">${g[3]}<cite>${g[4]}</cite></div></details>`).join('')+(cut?`<div class="gmore"><button class="btn n" id="gmore">Ver todos os ${list.length} temas</button></div>`:''):'<p class="empty">Nenhum tema encontrado. Tente outra palavra.</p>';
+ gl.innerHTML=(list.length?(cut?list.slice(0,NC):list).map(g=>`<details id="${sl(g[1])}"><summary><span class="t">${g[1]}<span>${g[2]}</span></span></summary><div class="ans">${g[3]}<cite>${g[4]}</cite>${gact(g)}</div></details>`).join('')+(cut?`<div class="gmore"><button class="btn n" id="gmore">Ver todos os ${list.length} temas</button></div>`:''):'<p class="empty">Nenhum tema encontrado com essa palavra.</p>')+GASK;
 };
 gt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.k;gt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));drawG()});
 gq.addEventListener('input',drawG);
 gl.addEventListener('click',e=>{if(e.target.id==='gmore'){gall=true;drawG()}});
 drawG();
+const openT=s=>{const g=GW.find(x=>sl(x[1])===s);if(!g)return;gall=true;gcat='todos';gq.value='';gt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.k==='todos'));drawG();const d=document.getElementById(s);if(d){d.open=true;d.classList.add('hl');setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),60);setTimeout(()=>d.classList.remove('hl'),2200)}};
+if(location.hash)openT(location.hash.slice(1));
+addEventListener('hashchange',()=>openT(location.hash.slice(1)));
+document.getElementById('gtop')?.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;e.preventDefault();history.replaceState(null,'','#'+b.dataset.s);openT(b.dataset.s)});
+gl.addEventListener('click',async e=>{const b=e.target.closest('.gshare');if(!b)return;const u=location.href.split('#')[0]+'#'+b.dataset.s;try{if(navigator.share&&matchMedia('(max-width:900px)').matches){await navigator.share({title:b.dataset.t,url:u});return}await navigator.clipboard.writeText(u)}catch(_){const i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()}const sp=b.querySelector('span');sp.textContent='Link copiado';b.classList.add('ok');setTimeout(()=>{sp.textContent='Copiar link do tema';b.classList.remove('ok')},2000)});
 }
 document.querySelectorAll('[data-l]').forEach(el=>el.innerHTML=il(el.dataset.l));document.querySelectorAll('[data-i]').forEach(el=>{if(!el.innerHTML.trim())el.innerHTML=ic(el.dataset.i)});
 
