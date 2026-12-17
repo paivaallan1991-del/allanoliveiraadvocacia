@@ -356,6 +356,13 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 .gc .more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .gc:hover .more svg{transform:translateX(4px)}
 .gc.hl{background:var(--navy);border-color:var(--navy);color:#fff}.gc.hl p{color:#c9cde0}.gc.hl .more{color:var(--gold)}.gc.hl svg.il{stroke:var(--gold)}
+.back{display:flex;width:max-content;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:#c9cde0;text-decoration:none;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);margin-bottom:22px;transition:color .2s,border-color .2s,background .2s}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.back:hover{color:var(--gold);border-color:var(--gold)}.back:hover svg{transform:translateX(-4px)}
+.backbot{padding:8px 0 56px}.back.b2{color:var(--ink);border-color:var(--line);margin:0}.back.b2:hover{color:var(--goldt);border-color:var(--gold)}
+.tools+.backbot{background:var(--deep);padding-top:0}.tools+.backbot .back.b2{color:#c9cde0;border-color:rgba(255,255,255,.18)}
+.emp+.backbot{background:var(--alt)}
+.brand span{white-space:nowrap}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -365,6 +372,7 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.png" alt="Logo AO"><span>Allan Oliveira<small>Advocacia e Consultoria Jurídica</small></span></a>
   <div class="menu" id="menu">
+    <a href="index.html">Início</a>
     <a href="direitos.html">Seus direitos</a>
     <a href="guia.html">Guia</a>
     <a href="empresas.html">Empresas</a>
@@ -378,7 +386,7 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 
 <div id="prog" aria-hidden="true"></div>
 <header class="phero"><div class="wrap">
-  <p class="crumb"><a href="index.html">Início</a> <span>/</span> Ferramentas</p>
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar ao início</a>
   <p class="kick" style="color:var(--gold)">Ferramentas digitais</p>
   <h1>Simule antes de decidir</h1>
   <p class="lead">Ferramentas online criadas pelo escritório para deixar a informação trabalhista mais acessível.</p>
@@ -392,6 +400,8 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
     <a class="btn o" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20uma%20ferramenta%20digital%20para%20o%20meu%20neg%C3%B3cio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Conversar sobre isso</a>
   </div>
 </div></section>
+
+<div class="backbot"><div class="wrap"><a class="back b2" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar ao início</a></div></div>
 
 <section class="contact" id="contato"><div class="wrap">
   <div class="rv">

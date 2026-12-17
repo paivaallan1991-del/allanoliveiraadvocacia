@@ -357,6 +357,13 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 .gc .more svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .gc:hover .more svg{transform:translateX(4px)}
 .gc.hl{background:var(--navy);border-color:var(--navy);color:#fff}.gc.hl p{color:#c9cde0}.gc.hl .more{color:var(--gold)}.gc.hl svg.il{stroke:var(--gold)}
+.back{display:flex;width:max-content;align-items:center;gap:8px;font-size:14.5px;font-weight:500;color:#c9cde0;text-decoration:none;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);margin-bottom:22px;transition:color .2s,border-color .2s,background .2s}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.back:hover{color:var(--gold);border-color:var(--gold)}.back:hover svg{transform:translateX(-4px)}
+.backbot{padding:8px 0 56px}.back.b2{color:var(--ink);border-color:var(--line);margin:0}.back.b2:hover{color:var(--goldt);border-color:var(--gold)}
+.tools+.backbot{background:var(--deep);padding-top:0}.tools+.backbot .back.b2{color:#c9cde0;border-color:rgba(255,255,255,.18)}
+.emp+.backbot{background:var(--alt)}
+.brand span{white-space:nowrap}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -366,6 +373,7 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 <nav id="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/logo.png" alt="Logo AO"><span>Allan Oliveira<small>Advocacia e Consultoria Jurídica</small></span></a>
   <div class="menu" id="menu">
+    <a href="index.html" class="act" aria-current="page">Início</a>
     <a href="direitos.html">Seus direitos</a>
     <a href="guia.html">Guia</a>
     <a href="empresas.html">Empresas</a>
