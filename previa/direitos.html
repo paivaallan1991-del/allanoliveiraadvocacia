@@ -374,6 +374,18 @@ nav.open{background:var(--deep)!important;backdrop-filter:none!important}
 .menu a.mwa{display:flex;justify-content:center;margin:24px clamp(16px,4vw,40px) 0;padding:15px 20px!important;border-radius:999px;background:var(--gold)!important;color:var(--navy);font-weight:600;border:0;font-size:17px!important}
 html.lock,html.lock body{overflow:hidden}html.lock #waf{display:none}
 }
+.toolbox,.toolstrip{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-decoration:none;border-radius:18px;transition:transform .25s,box-shadow .25s,background .25s}
+.toolbox{margin-top:22px;padding:18px 20px;background:linear-gradient(135deg,rgba(222,173,118,.2),rgba(222,173,118,.08));border:1px solid rgba(222,173,118,.5);color:#fff}
+.toolbox:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(222,173,118,.28),rgba(222,173,118,.12))}
+.toolbox .sil,.toolstrip .sil{width:56px;height:56px}.toolbox svg.il{stroke:var(--gold)}
+.tb small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2px}
+.tb b{display:block;font-size:16.5px;line-height:1.3}.tb>span{display:block;font-size:14px;color:#c9cde0;margin-top:4px}
+.tbgo{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gold);color:var(--navy);font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px}
+.tbgo svg.i{width:18px;height:18px;transition:transform .25s}.toolbox:hover .tbgo svg.i,.toolstrip:hover .tbgo svg.i{transform:translateX(4px)}
+.toolstrip{margin-top:28px;padding:24px 28px;background:var(--navy);color:#fff;border:1px solid var(--navy);box-shadow:0 14px 34px rgba(25,32,58,.12)}
+.toolstrip:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(25,32,58,.2)}
+.toolstrip svg.il{stroke:var(--gold)}.toolstrip .sil{width:68px;height:68px}.toolstrip .tb b{font-size:19px}
+@media(max-width:640px){.toolbox,.toolstrip{grid-template-columns:auto 1fr}.tbgo{grid-column:1/-1;justify-content:center}}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
 </style>
@@ -549,7 +561,7 @@ const show=(k)=>{
  <div class="alert">${ic('warn')}<span>${s.a}</span></div>
  <p class="law">Base legal: ${s.l}. Cada caso depende do contrato, da norma coletiva e dos fatos.</p>
  <div class="acts"><a class="btn g" href="${wa('Olá, gostaria de falar com o escritório sobre: '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre o meu caso</a>
- ${s.tool?`<a class="btn o" href="${LOJA}" target="_blank" rel="noopener">${s.tool}</a>`:''}</div></div>`;
+ </div>${s.tool?(()=>{const q=s.tool==='Calculadora de Rescisão'?['calc','Quer ter uma ideia de quanto você tem a receber?','Faça uma estimativa na Calculadora de Rescisão, com as tabelas de INSS e Imposto de Renda de 2026.']:['simulador','Quer saber quais direitos podem se aplicar a você?','Responda algumas perguntas sobre o cargo e a rotina no Simulador de Direitos.'];return `<a class="toolbox" href="${LOJA}" target="_blank" rel="noopener"><span class="sil">${il(q[0])}</span><span class="tb"><small>Ferramenta online</small><b>${q[1]}</b><span>${q[2]}</span></span><span class="tbgo">Usar a ${s.tool.split(' ')[0]==='Calculadora'?'calculadora':'ferramenta'} ${ic('arrow')}</span></a>`})():''}</div>`;
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(b.dataset.k);if(matchMedia('(max-width:900px)').matches)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 {const k=location.hash.slice(1);show(S.some(s=>s.k===k)?k:'demitido');if(S.some(s=>s.k===k))setTimeout(()=>document.getElementById('tabs').scrollIntoView({block:'start'}),50)}
