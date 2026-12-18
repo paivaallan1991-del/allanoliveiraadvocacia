@@ -412,6 +412,8 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 .bridge:hover{border-color:var(--gold)}.bridge:hover svg{transform:translateX(4px)}
 .tools .seeall{margin-top:28px;display:flex;justify-content:center}
 .menu a.act:not(.mt){color:var(--gold)}
+.after.flA ol{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);gap:10px;align-items:center}.after.flA li.arw{display:grid;place-items:center;align-self:center}.after.flA li.arw svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:nud 1.8s ease-in-out infinite}@keyframes nud{50%{transform:translateX(5px)}}.after.flA li:not(.arw){opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.after.flA li>span{transform:scale(.4);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.after.flA li.arw svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s ease}.after.flA li.arw svg{animation:none}.after.flA.in li:not(.arw){opacity:1;transform:none}.after.flA.in li>span{transform:none}.after.flA.in li.arw svg path{stroke-dashoffset:0}.after.flA.in li.arw svg{animation:nud 1.8s 2.2s ease-in-out infinite}.after.flA li:nth-child(1),.after.flA li:nth-child(1)>span{transition-delay:.25s}.after.flA li:nth-child(2) path{transition-delay:.75s}.after.flA li:nth-child(3),.after.flA li:nth-child(3)>span{transition-delay:1.05s}.after.flA li:nth-child(4) path{transition-delay:1.55s}.after.flA li:nth-child(5),.after.flA li:nth-child(5)>span{transition-delay:1.85s}.after.flA.in li>span{animation:glow 2.4s 2.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(222,173,118,.18)}}@media(max-width:760px){.after.flA ol{grid-template-columns:1fr;gap:6px}.after.flA li.arw{justify-items:start;padding-left:2px;height:30px}.after.flA li.arw svg{width:26px;height:26px;transform:rotate(90deg)}.after.flA.in li.arw svg{animation:nudv 1.8s 2.2s ease-in-out infinite}@keyframes nudv{50%{transform:rotate(90deg) translateX(4px)}}}@media(prefers-reduced-motion:reduce){.after.flA li,.after.flA li>span,.after.flA li.arw svg path{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;transition:none!important;animation:none!important}.after.flA li.arw svg{animation:none!important}}
+.after.flB ol{position:relative}.after.flB ol:before{content:"";position:absolute;top:15px;left:15px;right:calc(33.33% - 15px);height:2px;background:linear-gradient(90deg,var(--gold),rgba(222,173,118,.25));}.after.flB li{flex-direction:column;gap:12px;position:relative}.after.flB li>span{position:relative;z-index:1;box-shadow:0 0 0 6px #222942}@media(max-width:760px){.after.flB ol:before{top:15px;bottom:40px;left:15px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(222,173,118,.25))}.after.flB li{flex-direction:row;gap:14px}.after.flB ol{gap:22px}}
 @media(max-width:480px){.brand{gap:10px}.brand img{height:36px}.brand small{display:block;font-size:10.5px;letter-spacing:.01em;margin-top:1px}}
 </style>
 </head>
@@ -470,12 +472,14 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
     <h2>Vamos conversar?</h2>
     <p class="lead">Escolha o canal que for mais fácil para você.</p>
   </div>
-  <div class="after rv">
+  <div class="after flA rv">
     <b>O que acontece depois do contato</b>
     <ol>
-      <li><span>1</span><div><strong>Você conta o que aconteceu</strong>Com as suas palavras, pelo canal que preferir.</div></li>
-      <li><span>2</span><div><strong>A sua situação é lida com atenção</strong>Se precisar, pedimos mais detalhes ou documentos.</div></li>
-      <li><span>3</span><div><strong>Você entende os próximos passos</strong>Recebe orientação sobre os caminhos possíveis para decidir.</div></li>
+      <li><span>1</span><div><strong>Você conta o que aconteceu</strong>Pelo canal que preferir, com as suas palavras.</div></li>
+      <li class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+      <li><span>2</span><div><strong>Retornamos para agendar</strong>Depois de ler o seu relato, entramos em contato para marcar uma consulta.</div></li>
+      <li class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+      <li><span>3</span><div><strong>Consulta de 1 hora</strong>A consulta é paga e dura 1 hora. O valor é informado no agendamento.</div></li>
     </ol>
   </div>
   <div class="cg" id="cg"></div>
