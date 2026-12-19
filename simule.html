@@ -40,7 +40,7 @@ h2{font-size:clamp(28px,4.2vw,44px);letter-spacing:-.01em}
 h3{font-size:19px;line-height:1.3}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{padding:clamp(64px,9vw,110px) 0}
+section{padding:clamp(48px,6vw,76px) 0}
 .lead{font-size:18px;color:var(--muted);max-width:60ch;margin-top:14px}
 .kick{display:inline-flex!important;align-items:center;gap:8px;color:var(--goldt);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;padding:8px 18px 8px 14px;border-radius:999px;background:rgba(222,173,118,.12);border:1px solid rgba(222,173,118,.4)}
 .kick svg.i{width:18px;height:18px;transition:transform .5s cubic-bezier(.2,.7,.2,1) .3s;transform:scale(.6) rotate(-20deg)}
@@ -416,6 +416,19 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 .after.flB ol{position:relative}.after.flB ol:before{content:"";position:absolute;top:15px;left:15px;right:calc(33.33% - 15px);height:2px;background:linear-gradient(90deg,var(--gold),rgba(222,173,118,.25));}.after.flB li{flex-direction:column;gap:12px;position:relative}.after.flB li>span{position:relative;z-index:1;box-shadow:0 0 0 6px #222942}@media(max-width:760px){.after.flB ol:before{top:15px;bottom:40px;left:15px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(222,173,118,.25))}.after.flB li{flex-direction:row;gap:14px}.after.flB ol{gap:22px}}
 @media(max-width:480px){.brand{gap:10px}.brand img{height:36px}.brand small{display:block;font-size:10.5px;letter-spacing:.01em;margin-top:1px}}
 </style>
+<style id="rolagem-css">
+#rolagem{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;color:#e7c08f;font-family:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+#rolagem.on{opacity:.9;pointer-events:auto}
+#rolagem.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+#rolagem .rl-c{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,26,52,.82);border:1px solid rgba(222,173,118,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#rolagem svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#rolagem .rl-t{color:#c99459}
+@media(prefers-reduced-motion:no-preference){#rolagem.on .rl-c{animation:rlDesce 2.2s ease-in-out infinite}}
+@keyframes rlDesce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#rolagem .rl-t{display:none}
+@media(min-width:1100px){#rolagem{left:24px;bottom:28px;transform:none;gap:10px}#rolagem.off{transform:translateY(10px)}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.3em}}
+@media print{#rolagem{display:none}}
+</style>
 </head>
 <body>
 
@@ -706,5 +719,12 @@ document.querySelectorAll('.rv,.ngrid').forEach(el=>io.observe(el));
 }
 {const n=document.getElementById('nav'),b=document.getElementById('hb'),m=document.getElementById('menu');const u=()=>document.documentElement.classList.toggle('lock',n.classList.contains('open'));b.addEventListener('click',()=>setTimeout(u));m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(u)});addEventListener('resize',()=>{if(innerWidth>900){n.classList.remove('open');u()}})}
 </script>
+<button id="rolagem" type="button" aria-label="Rolar para ver mais"><span class="rl-t">Role</span><span class="rl-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<script>(function(){var b=document.getElementById('rolagem');if(!b)return;var feito=false;
+function sai(){if(feito)return;feito=true;b.classList.add('off');setTimeout(function(){b.remove()},600);removeEventListener('scroll',ve)}
+function ve(){if(scrollY>40)sai()}
+b.addEventListener('click',function(){scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'});sai()});
+addEventListener('scroll',ve,{passive:true});
+setTimeout(function(){if(!feito&&scrollY<=40&&document.documentElement.scrollHeight>innerHeight*1.25)b.classList.add('on');else sai()},1400)})();</script>
 </body>
 </html>
