@@ -422,14 +422,20 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 .hero .btn.o{background:#fff;color:var(--navy);box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .hero .btn.o:hover{background:#f3ece3}
 .hero .btn.g{box-shadow:0 8px 22px rgba(0,0,0,.3)}
-.hero .pick{border-top:0;margin-top:32px;padding:16px 18px 18px;border-radius:20px;background:rgba(12,17,36,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);width:fit-content;max-width:min(100%,700px)}
+.hero .pick{border-top:0;margin-top:28px;padding:18px;border-radius:20px;background:rgba(12,17,36,.55);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(100%,660px)}
 .hero{padding-bottom:28px}.hero .aw{margin-bottom:12px}.hero .pick b{margin-bottom:10px}
 .hero .aw{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 .hero .awb{color:#fff}.hero .awb[aria-selected=true]{color:var(--navy)}
 .hero .pick b{color:#fff;font-weight:600}
 .hero .chip{background:rgba(255,255,255,.1);border:1px solid rgba(222,173,118,.55)}
 .hero .chip:hover{background:rgba(222,173,118,.22);border-color:var(--gold)}
-@media(max-width:900px){.hero .pick{width:auto;max-width:none;padding:14px 0 14px 14px;margin-right:-4px}}
+.hero .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+.hero .pick .aw{margin:0}.hero .pick b{margin:0}
+.hero .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero .chip{justify-content:flex-start;text-align:left;gap:10px;min-height:52px;padding:8px 12px;border-radius:14px;line-height:1.25;font-size:14.5px}
+.hero .chip svg.i{flex:none}
+@media(max-width:900px){.hero .pick{width:auto;padding:14px}.hero .pick-top{flex-direction:column;align-items:stretch}.hero .pick .aw{display:flex}.hero .awb{flex:1;padding:0 10px}
+.hero .chips{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}.hero .chip{font-size:14px;min-height:50px}}
 </style>
 <style id="rolagem-css">
 #rolagem{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#dead76;font-family:inherit;font-size:11px;font-weight:700;line-height:1;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
@@ -474,8 +480,8 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
       <a class="btn o" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
     </div>
     <div class="pick">
-      <div class="aw" role="tablist" aria-label="Quem é você?"><button class="awb" role="tab" aria-selected="true" data-a="t">Sou trabalhador</button><button class="awb" role="tab" aria-selected="false" data-a="e">Sou empresa</button></div>
-      <b id="pickq">O que aconteceu com você?</b>
+      <div class="pick-top"><div class="aw" role="tablist" aria-label="Quem é você?"><button class="awb" role="tab" aria-selected="true" data-a="t">Sou trabalhador</button><button class="awb" role="tab" aria-selected="false" data-a="e">Sou empresa</button></div>
+      <b id="pickq">O que aconteceu com você?</b></div>
       <div class="chips" id="chips"></div>
     </div>
   </div>
@@ -647,7 +653,7 @@ if(document.getElementById('chips')){
 const EQ=[['shield','Quero prevenir problemas'],['doc','Recebi um processo trabalhista'],['warn','Fui fiscalizado ou autuado'],['sign','Preciso de contratos ou regras internas'],['people','Quero treinar gestores e equipe'],['chart','Quero avaliar riscos trabalhistas']];
 const drawChips=a=>{
  document.getElementById('pickq').textContent=a==='e'?'Do que a sua empresa precisa?':'O que aconteceu com você?';
- document.getElementById('chips').innerHTML=a==='e'?EQ.map((x,i)=>`<button class="chip" style="--i:${i}" data-e="1">${x[1]}</button>`).join(''):S.map((s,i)=>`<button class="chip" style="--i:${i}" data-k="${s.k}">${s.t}</button>`).join('');
+ document.getElementById('chips').innerHTML=a==='e'?EQ.map((x,i)=>`<button class="chip" style="--i:${i}" data-e="1">${ic(x[0])}<span>${x[1]}</span></button>`).join(''):S.map((s,i)=>`<button class="chip" style="--i:${i}" data-k="${s.k}">${ic(s.i)}<span>${s.t}</span></button>`).join('');
 };
 drawChips('t');
 document.querySelector('.aw').addEventListener('click',e=>{const b=e.target.closest('.awb');if(!b)return;document.querySelectorAll('.awb').forEach(x=>x.setAttribute('aria-selected',x===b));drawChips(b.dataset.a)});
