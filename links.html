@@ -94,11 +94,47 @@ main{padding:26px 16px 0;display:grid;gap:12px}
   <a class="cta rv" style="--d:.28s" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20vim%20pelas%20redes%20sociais%20e%20gostaria%20de%20agendar%20uma%20consultoria." target="_blank" rel="noopener"><span class="th"><img src="img/links/agende-consultoria.jpg" alt="" width="240" height="240"></span><span><b>Agende sua consultoria</b><small><i></i>Atendimento pelo WhatsApp</small></span><span class="wa"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span></a>
   <div class="grid"><a class="tile rv" href="https://loja.allanoliveiraadv.com.br/" target="_blank" rel="noopener" style="--d:0.32s"><span class="th"><img src="img/links/simuladores.jpg" alt="" width="240" height="240" loading="lazy"></span><span class="tt"><b>Ferramentas digitais</b><small>Simuladores e calculadoras trabalhistas</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tile rv" href="https://allanoliveiraadv.com.br/guia.html" target="_blank" rel="noopener" style="--d:0.40s"><span class="th"><img src="img/links/guia.jpg" alt="" width="240" height="240" loading="lazy"></span><span class="tt"><b>Guia de direitos</b><small>Os principais temas explicados de forma simples</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="tile wide rv" href="https://allanoliveiraadv.com.br/" target="_blank" rel="noopener" style="--d:0.48s"><span class="th"><img src="img/links/site.jpg" alt="" width="240" height="240" loading="lazy"></span><span class="tt"><b>Site do escritório</b><small>Seus direitos, empresas e sobre mim</small></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
  </main>
- <footer class="foot rv" style="--d:.7s"><strong>Allan Oliveira · OAB/SP 514.374</strong>Conteúdo de caráter informativo. As informações e ferramentas não constituem consulta ou parecer jurídico e não representam promessa de resultado.</footer>
+ <footer class="foot rv" style="--d:.7s"><strong>Allan Oliveira · OAB/SP 514.374</strong>Conteúdo de caráter informativo. As informações e ferramentas não constituem consulta ou parecer jurídico e não representam promessa de resultado.<p style="text-align:center;margin:10px 0 0"><button type="button" class="msg-lk" data-msg-abrir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Sugestões de melhoria</button></p></footer>
 </div>
 <div class="toast" id="to">Link copiado</div>
 <script>
 document.getElementById('sh').addEventListener('click',async()=>{const url='https://allanoliveiraadv.com.br/links.html';try{if(navigator.share){await navigator.share({title:'Allan Oliveira · Advocacia e Consultoria Jurídica',url});return}await navigator.clipboard.writeText(url);const t=document.getElementById('to');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}catch(e){}});
 </script>
+
+<dialog id="msg-dlg" aria-labelledby="msg-t"><form id="msg-f" method="dialog">
+<button type="button" class="msg-x" id="msg-x" aria-label="Fechar">&times;</button>
+<h3 id="msg-t">Sugestões de melhoria</h3><p class="msg-sub">O que poderia ficar melhor no site ou nas ferramentas? Toda sugestão é lida.</p>
+<label for="msg-tx">Sua sugestão</label><textarea id="msg-tx" rows="4" maxlength="3000" required placeholder="Ex.: senti falta de um conteúdo sobre…"></textarea>
+<label for="msg-em">Seu e-mail <small>(opcional, se quiser resposta)</small></label><input id="msg-em" type="email" autocomplete="email" maxlength="200">
+<p class="msg-st" id="msg-st" role="status"></p>
+<div class="msg-ac"><button type="button" class="msg-c" id="msg-c">Cancelar</button><button type="submit" class="msg-ok" id="msg-ok">Enviar sugestão</button></div>
+</form></dialog>
+<style>
+.msg-lk{background:none;border:0;padding:4px 2px;font:inherit;font-size:12.5px;color:inherit;opacity:.62;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:6px}
+.msg-lk:hover,.msg-lk:focus-visible{opacity:1}.msg-lk svg{width:13px;height:13px;flex:none}
+#msg-dlg{border:0;border-radius:16px;padding:0;width:min(460px,calc(100% - 32px));background:#fff;color:#19203a;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#msg-dlg::backdrop{background:rgba(10,14,30,.6)}
+#msg-f{padding:24px 22px 20px;position:relative;font-family:inherit}
+#msg-f h3{margin:0 30px 6px 0;font-size:19px;font-weight:600;color:#19203a;text-transform:none;letter-spacing:0}#msg-f h3:before,#msg-f h3:after{display:none}
+.msg-sub{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5a617a}
+#msg-f label{display:block;margin:12px 0 6px;font-size:13.5px;font-weight:600;color:#19203a}#msg-f label small{font-weight:400;color:#5a617a}
+#msg-f textarea,#msg-f input[type=email]{width:100%;box-sizing:border-box;border:1px solid #d9d4ca;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;color:#19203a;background:#fff;resize:vertical}
+#msg-f textarea:focus,#msg-f input:focus{outline:2px solid #dead76;outline-offset:1px}
+#msg-f .msg-ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:#5a617a}#msg-f .msg-ck input{margin-top:3px}
+.msg-st{min-height:18px;margin:10px 0 0;font-size:13.5px;color:#5a617a}.msg-st.ok{color:#1d7a46;font-weight:600}.msg-st.er{color:#b3372f}
+.msg-ac{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.msg-ac button{border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.msg-c{background:none;border:1px solid #d9d4ca;color:#19203a}.msg-ok{background:#dead76;border:0;color:#19203a}.msg-ok:disabled{opacity:.6;cursor:default}
+.msg-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1eee8;color:#19203a;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<script>(function(){var d=document.getElementById("msg-dlg");if(!d||!d.showModal)return;var $=function(i){return document.getElementById(i)},st=$("msg-st");
+function abrir(){st.textContent="";st.className="msg-st";$("msg-ok").disabled=false;d.showModal();setTimeout(function(){$("msg-tx").focus()},50)}
+document.querySelectorAll("[data-msg-abrir]").forEach(function(b){b.addEventListener("click",abrir)});
+$("msg-x").onclick=$("msg-c").onclick=function(){d.close()};d.addEventListener("click",function(e){if(e.target===d)d.close()});
+$("msg-f").addEventListener("submit",function(e){e.preventDefault();var tx=$("msg-tx").value.trim();if(tx.length<3){st.textContent="Escreva sua mensagem.";st.className="msg-st er";return}
+var h1=document.querySelector("h1"),o={tipo:"sugestao",origem:"Site · "+document.title,texto:tx,email:$("msg-em").value.trim(),pagina:location.pathname.replace(/\/acesso\/[^/]+/,"/acesso/…")};
+$("msg-ok").disabled=true;st.textContent="Enviando…";st.className="msg-st";
+fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;st.textContent="Recebido. Obrigado pela sugestão!";st.className="msg-st ok";$("msg-tx").value="";setTimeout(function(){d.close()},1800)}).catch(function(){$("msg-ok").disabled=false;st.textContent="Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (24) 99912-0047.";st.className="msg-st er"})});
+})();</script>
 </body>
 </html>

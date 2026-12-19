@@ -500,11 +500,11 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 </div></section>
 
 <footer><div class="wrap">
-  <div class="top"><span style="display:flex;gap:12px;align-items:center"><img src="img/logo.png" alt="Logo AO"><span><b style="color:#fff">Allan Oliveira</b><br>Advocacia e Consultoria Jurídica · OAB/SP 514.374</span></span><span>© 2026 Allan Oliveira</span></div>
+  <div class="top"><span style="display:flex;gap:12px;align-items:center"><img src="img/logo.png" alt="Logo AO"><span><b style="color:#fff">Allan Oliveira</b><br>Advocacia e Consultoria Jurídica · OAB/SP 514.374</span></span><span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button type="button" class="msg-lk" data-msg-abrir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Sugestões de melhoria</button><span>© 2026 Allan Oliveira</span></span></div>
   <p>Conteúdo de caráter informativo. As informações e ferramentas deste site não constituem consulta ou parecer jurídico e não representam promessa de resultado. As ferramentas digitais são produtos de tecnologia, separados da atuação advocatícia, e o uso ou a compra não inclui consulta, parecer ou contratação de serviços jurídicos. A atuação profissional observa o sigilo e as normas éticas da advocacia.</p>
   <details><summary>Política de privacidade</summary><div class="ans">
     <p><b>Quem cuida dos dados.</b> Allan Oliveira, advogado, OAB/SP 514.374. Contato: allanoliveiraadv@outlook.com.</p>
-    <p><b>Quais dados.</b> Este site não tem formulários, não pede cadastro e não usa cookies de publicidade ou de rastreamento. Só recebemos os dados que você mesmo envia ao entrar em contato pelo WhatsApp, por e-mail ou pelas redes sociais, como nome, telefone e a mensagem.</p>
+    <p><b>Quais dados.</b> Este site não pede cadastro e não usa cookies de publicidade ou de rastreamento. Só recebemos os dados que você mesmo envia ao entrar em contato pelo WhatsApp, por e-mail ou pelas redes sociais, como nome, telefone e a mensagem, ou ao mandar uma sugestão de melhoria (a mensagem e, se quiser, o seu e-mail).</p>
     <p><b>Para que usamos.</b> Apenas para responder ao seu contato e, se houver contratação, para prestar o serviço. Os dados não são vendidos nem compartilhados para fins de propaganda.</p>
     <p><b>Serviços de terceiros.</b> O site carrega fontes do Google Fonts e tem links para WhatsApp, Instagram, LinkedIn, TikTok e para as ferramentas digitais. Ao usar esses serviços, valem também as políticas de privacidade de cada um. As ferramentas digitais são produtos independentes e têm termos próprios.</p>
     <p><b>Sigilo.</b> As informações recebidas são tratadas com o sigilo profissional da advocacia.</p>
@@ -741,5 +741,41 @@ function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
 b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
 addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
 t=setTimeout(mostra,1200)})();</script>
+
+<dialog id="msg-dlg" aria-labelledby="msg-t"><form id="msg-f" method="dialog">
+<button type="button" class="msg-x" id="msg-x" aria-label="Fechar">&times;</button>
+<h3 id="msg-t">Sugestões de melhoria</h3><p class="msg-sub">O que poderia ficar melhor no site ou nas ferramentas? Toda sugestão é lida.</p>
+<label for="msg-tx">Sua sugestão</label><textarea id="msg-tx" rows="4" maxlength="3000" required placeholder="Ex.: senti falta de um conteúdo sobre…"></textarea>
+<label for="msg-em">Seu e-mail <small>(opcional, se quiser resposta)</small></label><input id="msg-em" type="email" autocomplete="email" maxlength="200">
+<p class="msg-st" id="msg-st" role="status"></p>
+<div class="msg-ac"><button type="button" class="msg-c" id="msg-c">Cancelar</button><button type="submit" class="msg-ok" id="msg-ok">Enviar sugestão</button></div>
+</form></dialog>
+<style>
+.msg-lk{background:none;border:0;padding:4px 2px;font:inherit;font-size:12.5px;color:inherit;opacity:.62;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:6px}
+.msg-lk:hover,.msg-lk:focus-visible{opacity:1}.msg-lk svg{width:13px;height:13px;flex:none}
+#msg-dlg{border:0;border-radius:16px;padding:0;width:min(460px,calc(100% - 32px));background:#fff;color:#19203a;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#msg-dlg::backdrop{background:rgba(10,14,30,.6)}
+#msg-f{padding:24px 22px 20px;position:relative;font-family:inherit}
+#msg-f h3{margin:0 30px 6px 0;font-size:19px;font-weight:600;color:#19203a;text-transform:none;letter-spacing:0}#msg-f h3:before,#msg-f h3:after{display:none}
+.msg-sub{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:#5a617a}
+#msg-f label{display:block;margin:12px 0 6px;font-size:13.5px;font-weight:600;color:#19203a}#msg-f label small{font-weight:400;color:#5a617a}
+#msg-f textarea,#msg-f input[type=email]{width:100%;box-sizing:border-box;border:1px solid #d9d4ca;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;color:#19203a;background:#fff;resize:vertical}
+#msg-f textarea:focus,#msg-f input:focus{outline:2px solid #dead76;outline-offset:1px}
+#msg-f .msg-ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:#5a617a}#msg-f .msg-ck input{margin-top:3px}
+.msg-st{min-height:18px;margin:10px 0 0;font-size:13.5px;color:#5a617a}.msg-st.ok{color:#1d7a46;font-weight:600}.msg-st.er{color:#b3372f}
+.msg-ac{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.msg-ac button{border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.msg-c{background:none;border:1px solid #d9d4ca;color:#19203a}.msg-ok{background:#dead76;border:0;color:#19203a}.msg-ok:disabled{opacity:.6;cursor:default}
+.msg-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1eee8;color:#19203a;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<script>(function(){var d=document.getElementById("msg-dlg");if(!d||!d.showModal)return;var $=function(i){return document.getElementById(i)},st=$("msg-st");
+function abrir(){st.textContent="";st.className="msg-st";$("msg-ok").disabled=false;d.showModal();setTimeout(function(){$("msg-tx").focus()},50)}
+document.querySelectorAll("[data-msg-abrir]").forEach(function(b){b.addEventListener("click",abrir)});
+$("msg-x").onclick=$("msg-c").onclick=function(){d.close()};d.addEventListener("click",function(e){if(e.target===d)d.close()});
+$("msg-f").addEventListener("submit",function(e){e.preventDefault();var tx=$("msg-tx").value.trim();if(tx.length<3){st.textContent="Escreva sua mensagem.";st.className="msg-st er";return}
+var h1=document.querySelector("h1"),o={tipo:"sugestao",origem:"Site · "+document.title,texto:tx,email:$("msg-em").value.trim(),pagina:location.pathname.replace(/\/acesso\/[^/]+/,"/acesso/…")};
+$("msg-ok").disabled=true;st.textContent="Enviando…";st.className="msg-st";
+fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;st.textContent="Recebido. Obrigado pela sugestão!";st.className="msg-st ok";$("msg-tx").value="";setTimeout(function(){d.close()},1800)}).catch(function(){$("msg-ok").disabled=false;st.textContent="Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (24) 99912-0047.";st.className="msg-st er"})});
+})();</script>
 </body>
 </html>
