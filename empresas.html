@@ -491,14 +491,14 @@ body.cb-on #rolagem{display:none}
 </div></header>
 
 <section class="emp" id="empresas"><div class="wrap">
-  <a class="cta1 cte" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener">
+  <a class="cta1 cte" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener">
     <span class="sil" data-l="riscos"></span>
     <span class="c1t"><small>Análise de Riscos Trabalhistas</small><b>Descubra onde a sua empresa está exposta</b><span class="c1m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 a 5 min · resultado na hora · relatório em PDF</span></span>
     <span class="c1b">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
   <p class="seclbl">Como o escritório pode ajudar</p>
   <div class="eg" id="eg"></div>
-  <div class="fim"><p>Quer saber quais riscos a sua empresa corre hoje?</p><div class="fimb"><a class="btn g" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20represento%20uma%20empresa%20e%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Prefiro falar com o escritório</a></div></div>
+  <div class="fim"><p>Quer saber quais riscos a sua empresa corre hoje?</p><div class="fimb"><a class="btn g" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20represento%20uma%20empresa%20e%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Prefiro falar com o escritório</a></div></div>
   <a class="bridge" href="direitos.html"><span>O escritório também atende trabalhadores.</span><b>Ver os direitos do trabalhador <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
 </div></section>
 
@@ -615,7 +615,7 @@ const show=(k)=>{
  <div class="alert">${ic('warn')}<span>${s.a}</span></div>
  <p class="law">Base legal: ${s.l}. Cada caso depende do contrato, da norma coletiva e dos fatos.</p>
  <div class="acts"><a class="btn g" href="${wa('Olá, gostaria de falar com o escritório sobre: '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre o meu caso</a>
- </div>${s.tool?(()=>{const q=s.tool==='Calculadora de Rescisão'?['calc','Quer ter uma ideia de quanto você tem a receber?','Faça uma estimativa na Calculadora de Rescisão, com as tabelas de INSS e Imposto de Renda de 2026.']:['simulador','Quer saber quais direitos podem se aplicar a você?','Responda algumas perguntas sobre o cargo e a rotina no Simulador de Direitos.'];return `<a class="toolbox" href="${LOJA}?ferramenta=${s.tool==='Calculadora de Rescisão'?'rescisao':'direitos'}#planos" target="_blank" rel="noopener"><span class="sil">${il(q[0])}</span><span class="tb"><small>Ferramenta online</small><b>${q[1]}</b><span>${q[2]}</span></span><span class="tbgo">Usar a ${s.tool.split(' ')[0]==='Calculadora'?'calculadora':'ferramenta'} ${ic('arrow')}</span></a>`})():''}</div>`;
+ </div>${s.tool?(()=>{const q=s.tool==='Calculadora de Rescisão'?['calc','Quer ter uma ideia de quanto você tem a receber?','Faça uma estimativa na Calculadora de Rescisão, com as tabelas de INSS e Imposto de Renda de 2026.']:['simulador','Quer saber quais direitos podem se aplicar a você?','Responda algumas perguntas sobre o cargo e a rotina no Simulador de Direitos.'];return `<a class="toolbox" href="${LOJA}?ferramenta=${s.tool==='Calculadora de Rescisão'?'rescisao':'direitos'}" target="_blank" rel="noopener"><span class="sil">${il(q[0])}</span><span class="tb"><small>Ferramenta online</small><b>${q[1]}</b><span>${q[2]}</span></span><span class="tbgo">Usar a ${s.tool.split(' ')[0]==='Calculadora'?'calculadora':'ferramenta'} ${ic('arrow')}</span></a>`})():''}</div>`;
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(b.dataset.k);if(matchMedia('(max-width:900px)').matches)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 {const k=location.hash.slice(1);show(S.some(s=>s.k===k)?k:'demitido');if(S.some(s=>s.k===k))setTimeout(()=>document.getElementById('tabs').scrollIntoView({block:'start'}),50)}
@@ -714,7 +714,7 @@ const sl=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const TCALC=['Férias','13º salário','Prazo da rescisão','Aviso prévio proporcional','FGTS e multa','Formas de desligamento','Acordo com a empresa','Justa causa','Seguro-desemprego','Termo de rescisão (TRCT)'];
 const TSIM=['Carteira assinada','Contrato de experiência','Jornada e descansos','Horas extras','Banco de horas','Teletrabalho','Adicional noturno','Insalubridade e periculosidade','Igualdade salarial'];
 const LK='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
-const gact=g=>{const t=TCALC.includes(g[1])?'Calculadora de Rescisão':TSIM.includes(g[1])?'Simulador de Direitos':'';return `<div class="gact"><a class="btn g sm" href="${wa('Olá, li no guia sobre '+g[1].toLowerCase()+' e gostaria de falar com o escritório.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre isso</a>${t?`<a class="btn o sm" href="${LOJA}?ferramenta=${t==='Calculadora de Rescisão'?'rescisao':'direitos'}#planos" target="_blank" rel="noopener">${ic('calc')}${t}</a>`:''}</div>`};
+const gact=g=>{const t=TCALC.includes(g[1])?'Calculadora de Rescisão':TSIM.includes(g[1])?'Simulador de Direitos':'';return `<div class="gact"><a class="btn g sm" href="${wa('Olá, li no guia sobre '+g[1].toLowerCase()+' e gostaria de falar com o escritório.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre isso</a>${t?`<a class="btn o sm" href="${LOJA}?ferramenta=${t==='Calculadora de Rescisão'?'rescisao':'direitos'}" target="_blank" rel="noopener">${ic('calc')}${t}</a>`:''}</div>`};
 const GASK=`<div class="gask"><div><b>Não encontrou o seu tema?</b><span>Conte a sua dúvida pelo WhatsApp, com as suas palavras.</span></div><a class="btn g" href="${wa('Olá, tenho uma dúvida trabalhista que não encontrei no guia.')}" target="_blank" rel="noopener">${ic('wa')}Perguntar pelo WhatsApp</a></div>`;
 const gq=document.getElementById('gq'),gl=document.getElementById('glist'),gt=document.getElementById('gtabs');
 gt.innerHTML=GT.map(([k,l])=>`<button role="tab" data-k="${k}" aria-selected="${k==='todos'}">${l}<span>${k==='todos'?GW.length:GW.filter(g=>g[0]===k).length}</span></button>`).join('');
@@ -767,7 +767,7 @@ function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
 b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
 addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
 t=setTimeout(mostra,1200)})();</script>
-<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener"><span><b>Fazer a análise de riscos</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener"><span><b>Fazer a análise de riscos</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <script>(function(){var cb=document.getElementById('ctabar'),sec=document.getElementById('empresas');if(!cb||!sec)return;var pend=false;
 function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight}
 function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(sec.querySelector('.cta1'))&&!vis(sec.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
