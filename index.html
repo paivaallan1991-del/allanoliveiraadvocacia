@@ -418,6 +418,17 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 .after.flB ol{position:relative}.after.flB ol:before{content:"";position:absolute;top:15px;left:15px;right:calc(33.33% - 15px);height:2px;background:linear-gradient(90deg,var(--gold),rgba(222,173,118,.25));}.after.flB li{flex-direction:column;gap:12px;position:relative}.after.flB li>span{position:relative;z-index:1;box-shadow:0 0 0 6px #222942}@media(max-width:760px){.after.flB ol:before{top:15px;bottom:40px;left:15px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(222,173,118,.25))}.after.flB li{flex-direction:row;gap:14px}.after.flB ol{gap:22px}}
 @media(max-width:480px){.brand{gap:10px}.brand img{height:36px}.brand small{display:block;font-size:10.5px;letter-spacing:.01em;margin-top:1px}}
 .photo.pf{border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(18,24,48,.55)}.photo.pf img{height:auto;border-radius:0;aspect-ratio:3/4;object-position:50% 40%;display:block}@media(max-width:900px){.photo.pf img{aspect-ratio:4/5}}.photo.pf:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(14,16,22,.35) 70%,rgba(14,16,22,.88) 100%);pointer-events:none}.photo.pf .cap{position:absolute;z-index:1;left:0;right:0;bottom:clamp(26px,6%,40px);text-align:center;color:#f3f1ec}.photo.pf .cap b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(28px,3.2vw,36px);letter-spacing:.005em;line-height:1.1}.photo.pf .cap span{display:block;margin-top:8px;font-size:13px;letter-spacing:.14em;color:#d8d4cc}.photo.pf .cap span:before{content:"";display:block;width:34px;height:1px;background:var(--gold);margin:0 auto 9px}
+/* botões do topo mais visíveis sobre o vídeo */
+.hero .btn.o{background:#fff;color:var(--navy);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.hero .btn.o:hover{background:#f3ece3}
+.hero .btn.g{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.hero .pick{border-top:0;margin-top:40px;padding:22px 24px 24px;border-radius:22px;background:rgba(12,17,36,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:max-content}
+.hero .aw{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.hero .awb{color:#fff}.hero .awb[aria-selected=true]{color:var(--navy)}
+.hero .pick b{color:#fff;font-weight:600}
+.hero .chip{background:rgba(255,255,255,.1);border:1px solid rgba(222,173,118,.55)}
+.hero .chip:hover{background:rgba(222,173,118,.22);border-color:var(--gold)}
+@media(max-width:900px){.hero .pick{max-width:none;padding:18px 0 18px 18px;margin-right:-4px}}
 </style>
 <style id="rolagem-css">
 #rolagem{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#dead76;font-family:inherit;font-size:11px;font-weight:700;line-height:1;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
