@@ -429,6 +429,45 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @media(min-width:1100px){#rolagem{left:26px;bottom:28px;transform:translateY(12px)}#rolagem.on{transform:none}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px}}
 @media print{#rolagem{display:none}}
 </style>
+<style id="cta-direitos-css">
+.cta1{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:24px 0 6px;padding:20px 22px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(222,173,118,.3),rgba(222,173,118,.1));border:1.5px solid rgba(222,173,118,.75);box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s,background .25s}
+.cta1:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(222,173,118,.38),rgba(222,173,118,.14));box-shadow:0 18px 40px rgba(0,0,0,.32)}
+.cta1 .sil{width:58px;height:58px}
+.c1t small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px}
+.c1t b{display:block;font-size:19px;line-height:1.25}
+.c1m{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:#cfd3e3}
+.c1m svg.i{width:15px;height:15px;color:var(--gold)}
+.c1b{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gold);color:var(--navy);font-weight:700;font-size:15.5px;padding:14px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(222,173,118,.35)}
+.c1b svg.i{width:18px;height:18px;transition:transform .25s}
+.cta1:hover .c1b svg.i{transform:translateX(4px)}
+@media(prefers-reduced-motion:no-preference){.fade .cta1{animation:up .5s .1s both}.fade .c1b{animation:ctaPulse 2.8s 1.2s ease-in-out infinite}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 8px 20px rgba(222,173,118,.35),0 0 0 0 rgba(222,173,118,.45)}50%{box-shadow:0 8px 20px rgba(222,173,118,.35),0 0 0 9px rgba(222,173,118,0)}}
+.seclbl{margin:26px 0 -12px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#9ea5c0;font-weight:600}
+.rights li.mais{display:none}
+.rights.aberto li.mais{display:flex}
+.vermais{display:inline-flex;align-items:center;gap:6px;margin:-10px 0 18px;padding:6px 0;background:none;border:0;color:var(--gold);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.vermais .vm svg.i{width:16px;height:16px;transform:rotate(90deg);transition:transform .25s}
+.vermais[aria-expanded=true] .vm svg.i{transform:rotate(-90deg)}
+.fim{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.fim p{font-weight:600;font-size:16px;margin-bottom:12px}
+.fimb{display:flex;flex-wrap:wrap;gap:10px}
+.fimb .btn.o{min-height:44px;font-size:14.5px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);color:#cfd3e3}
+#ctabar{display:none}
+@media(max-width:900px){
+.cta1{grid-template-columns:auto 1fr;gap:14px;padding:18px}
+.cta1 .sil{width:48px;height:48px}
+.c1t b{font-size:17px}
+.c1b{grid-column:1/-1;justify-content:center;padding:15px 20px;font-size:16px}
+.fimb .btn{width:100%;justify-content:center}
+#ctabar{display:flex;position:fixed;left:12px;right:86px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:58;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--gold);color:var(--navy);text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:translateY(140%);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#ctabar.on{transform:none;opacity:1}
+#ctabar b{display:block;font-size:15.5px;line-height:1.2}
+#ctabar small{display:block;font-size:12px;opacity:.75;margin-top:1px}
+#ctabar .cbgo{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+#ctabar .cbgo svg.i{width:18px;height:18px}
+body.cb-on #rolagem{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -608,12 +647,21 @@ tabs.innerHTML=S.map((s,n)=>`<button class="tab" role="tab" id="t-${s.k}" aria-s
 const show=(k)=>{
  const s=S.find(x=>x.k===k)||S[0];
  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===s.k));
+ const TL={calc:{f:'rescisao',il:'calc',nome:'Calculadora de Rescisão',min:'3 a 5 min',btn:'Calcular minha rescisão'},sim:{f:'direitos',il:'simulador',nome:'Simulador de Direitos',min:'5 a 10 min',btn:'Simular meus direitos'}};
+ const CH={demitido:'Descubra quanto você tem a receber',pedi:'Descubra quanto você recebe ao pedir demissão',atraso:'Calcule quanto receberia na rescisão indireta',horas:'Descubra o que pode estar faltando no seu pagamento',carteira:'Descubra quais direitos você pode ter',adicionais:'Descubra se você tem direito a adicionais',acidente:'Descubra quais direitos protegem você',gravida:'Descubra quais direitos protegem você',assedio:'Descubra quais direitos se aplicam ao seu caso'};
+ const t=(s.tool==='Calculadora de Rescisão'||s.k==='atraso')?TL.calc:TL.sim;
+ const url=`${LOJA}?ferramenta=${t.f}#planos`;
+ const VIS=3,resto=s.r.length-VIS;
  panel.innerHTML=`<div class="fade"><div class="pil">${il(s.k)}</div><p class="tag">${s.t}</p><h3>${s.h}</h3><p class="intro">${s.p}</p>
- <ul class="rights">${s.r.map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>
+ <a class="cta1" href="${url}" target="_blank" rel="noopener"><span class="sil">${il(t.il)}</span><span class="c1t"><small>${t.nome}</small><b>${CH[s.k]||'Descubra quais direitos se aplicam ao seu caso'}</b><span class="c1m">${ic('clock')}${t.min} · resultado na hora · relatório em PDF</span></span><span class="c1b">${t.btn} ${ic('arrow')}</span></a>
+ <p class="seclbl">O que a lei garante</p>
+ <ul class="rights" id="rlist">${s.r.map((x,n)=>`<li${n>=VIS?' class="mais"':''}>${ic('check')}<span>${x}</span></li>`).join('')}</ul>
+ ${resto>0?`<button type="button" class="vermais" aria-expanded="false" aria-controls="rlist">Ver todos os direitos (+${resto}) <span class="vm">${ic('arrow')}</span></button>`:''}
  <div class="alert">${ic('warn')}<span>${s.a}</span></div>
  <p class="law">Base legal: ${s.l}. Cada caso depende do contrato, da norma coletiva e dos fatos.</p>
- <div class="acts"><a class="btn g" href="${wa('Olá, gostaria de falar com o escritório sobre: '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener">${ic('wa')}Falar sobre o meu caso</a>
- </div>${s.tool?(()=>{const q=s.tool==='Calculadora de Rescisão'?['calc','Quer ter uma ideia de quanto você tem a receber?','Faça uma estimativa na Calculadora de Rescisão, com as tabelas de INSS e Imposto de Renda de 2026.']:['simulador','Quer saber quais direitos podem se aplicar a você?','Responda algumas perguntas sobre o cargo e a rotina no Simulador de Direitos.'];return `<a class="toolbox" href="${LOJA}?ferramenta=${s.tool==='Calculadora de Rescisão'?'rescisao':'direitos'}#planos" target="_blank" rel="noopener"><span class="sil">${il(q[0])}</span><span class="tb"><small>Ferramenta online</small><b>${q[1]}</b><span>${q[2]}</span></span><span class="tbgo">Usar a ${s.tool.split(' ')[0]==='Calculadora'?'calculadora':'ferramenta'} ${ic('arrow')}</span></a>`})():''}</div>`;
+ <div class="fim"><p>Pronto para ver os números do seu caso?</p><div class="fimb"><a class="btn g" href="${url}" target="_blank" rel="noopener">${t.btn} ${ic('arrow')}</a><a class="btn o" href="${wa('Olá, gostaria de falar com o escritório sobre: '+s.t.toLowerCase()+'.')}" target="_blank" rel="noopener">${ic('wa')}Prefiro falar com o escritório</a></div></div></div>`;
+ const vm=panel.querySelector('.vermais');if(vm)vm.addEventListener('click',()=>{const ab=panel.querySelector('#rlist').classList.toggle('aberto');vm.setAttribute('aria-expanded',ab);vm.firstChild.textContent=ab?'Mostrar menos ':`Ver todos os direitos (+${resto}) `});
+ const cb=document.getElementById('ctabar');if(cb){cb.href=url;cb.querySelector('b').textContent=t.btn;cb.querySelector('small').textContent=t.min+' · resultado na hora'}
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(b.dataset.k);if(matchMedia('(max-width:900px)').matches)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 {const k=location.hash.slice(1);show(S.some(s=>s.k===k)?k:'demitido');if(S.some(s=>s.k===k))setTimeout(()=>document.getElementById('tabs').scrollIntoView({block:'start'}),50)}
@@ -764,5 +812,11 @@ function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
 b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
 addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
 t=setTimeout(mostra,1200)})();</script>
+<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=rescisao#planos" target="_blank" rel="noopener"><span><b>Calcular minha rescisão</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<script>(function(){var cb=document.getElementById('ctabar'),p=document.getElementById('panel');if(!cb||!p)return;var pend=false,sec=p.closest('section')||p;
+function vis(el,m){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>(m||0)&&r.top<innerHeight}
+function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(p.querySelector('.cta1'),60)&&!vis(p.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
+function agenda(){if(!pend){pend=true;requestAnimationFrame(up)}}
+addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);p.addEventListener('click',function(){setTimeout(agenda,350)});setTimeout(up,800)})();</script>
 </body>
 </html>

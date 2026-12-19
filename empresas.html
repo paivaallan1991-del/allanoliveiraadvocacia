@@ -429,6 +429,41 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @media(min-width:1100px){#rolagem{left:26px;bottom:28px;transform:translateY(12px)}#rolagem.on{transform:none}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px}}
 @media print{#rolagem{display:none}}
 </style>
+<style id="cta-empresas-css">
+.cta1{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin:0 0 8px;padding:24px 26px;border-radius:22px;text-decoration:none;color:#fff;background:radial-gradient(circle at 90% 0,rgba(222,173,118,.3),transparent 55%),var(--navy);border:1.5px solid rgba(222,173,118,.7);box-shadow:0 18px 40px rgba(25,32,58,.28);transition:transform .25s,box-shadow .25s}
+.cta1:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(25,32,58,.36)}
+.cta1 .sil{width:64px;height:64px}
+.c1t small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+.c1t b{display:block;font-size:clamp(19px,2.2vw,24px);line-height:1.25}
+.c1m{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:#cfd3e3}
+.c1m svg.i{width:15px;height:15px;color:var(--gold)}
+.c1b{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gold);color:var(--navy);font-weight:700;font-size:16px;padding:15px 24px;border-radius:999px;box-shadow:0 8px 20px rgba(222,173,118,.35)}
+.c1b svg.i{width:18px;height:18px;transition:transform .25s}
+.cta1:hover .c1b svg.i{transform:translateX(4px)}
+@media(prefers-reduced-motion:no-preference){.c1b{animation:ctaPulse 2.8s 1.2s ease-in-out infinite}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 8px 20px rgba(222,173,118,.35),0 0 0 0 rgba(222,173,118,.45)}50%{box-shadow:0 8px 20px rgba(222,173,118,.35),0 0 0 9px rgba(222,173,118,0)}}
+.seclbl{margin:36px 0 14px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ec ul li.mais{display:none}.ec ul.aberto li.mais{display:block}
+.ec .vermais{margin-top:10px;padding:4px 0;background:none;border:0;color:var(--gold2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fim{margin-top:32px;padding:24px 0 4px;border-top:1px solid var(--line)}
+.fim p{font-weight:600;font-size:17px;margin-bottom:14px;color:var(--ink)}
+.fimb{display:flex;flex-wrap:wrap;gap:10px}
+.fimb .btn.o{min-height:44px;font-size:14.5px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+#ctabar{display:none}
+@media(max-width:900px){
+.cta1{grid-template-columns:auto 1fr;gap:14px;padding:20px 18px}
+.cta1 .sil{width:50px;height:50px}
+.c1b{grid-column:1/-1;justify-content:center;padding:15px 20px}
+.fimb .btn{width:100%;justify-content:center}
+#ctabar{display:flex;position:fixed;left:12px;right:86px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:58;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--gold);color:var(--navy);text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:translateY(140%);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#ctabar.on{transform:none;opacity:1}
+#ctabar b{display:block;font-size:15.5px;line-height:1.2}
+#ctabar small{display:block;font-size:12px;opacity:.75;margin-top:1px}
+#ctabar .cbgo{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+#ctabar .cbgo svg.i{width:18px;height:18px}
+body.cb-on #rolagem{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -456,13 +491,14 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 </div></header>
 
 <section class="emp" id="empresas"><div class="wrap">
-  <div class="eg" id="eg"></div>
-  <a class="toolstrip rv" href="https://loja.allanoliveiraadv.com.br/?para=empresa" target="_blank" rel="noopener">
+  <a class="cta1 cte" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener">
     <span class="sil" data-l="riscos"></span>
-    <span class="tb"><small>Ferramenta online para empresas</small><b>Descubra os pontos de risco trabalhista da sua empresa</b><span>A Análise de Riscos Trabalhistas avalia as práticas de gestão de pessoas e mostra onde vale a pena prevenir.</span></span>
-    <span class="tbgo">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="c1t"><small>Análise de Riscos Trabalhistas</small><b>Descubra onde a sua empresa está exposta</b><span class="c1m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 a 5 min · resultado na hora · relatório em PDF</span></span>
+    <span class="c1b">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
-  <div style="margin-top:32px;display:flex"><a class="btn n" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20represento%20uma%20empresa%20e%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Falar sobre a minha empresa <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <p class="seclbl">Como o escritório pode ajudar</p>
+  <div class="eg" id="eg"></div>
+  <div class="fim"><p>Quer saber quais riscos a sua empresa corre hoje?</p><div class="fimb"><a class="btn g" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20represento%20uma%20empresa%20e%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Prefiro falar com o escritório</a></div></div>
   <a class="bridge" href="direitos.html"><span>O escritório também atende trabalhadores.</span><b>Ver os direitos do trabalhador <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
 </div></section>
 
@@ -612,7 +648,8 @@ const E=[
  {i:'gavel',t:'Defesa',p:'Para quando o problema já chegou.',c:['Reclamações trabalhistas','Execução e defesa patrimonial','Acordos extrajudiciais','Fiscalizações e autos de infração','Defesas e recursos administrativos','Sindicâncias internas']},
  {i:'more',t:'Outros serviços',p:'Proteção do que a empresa cria.',c:['Registro de marcas e patentes (INPI)','Proteção de software','Recursos de multas da frota']}
 ];
-if(document.getElementById('eg'))document.getElementById('eg').innerHTML=E.map((e,n)=>`<div class="ec rv"><span class="sil">${il(EP[n])}</span><h3>${e.t}</h3><p>${e.p}</p><ul>${e.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+if(document.getElementById('eg'))document.getElementById('eg').innerHTML=E.map((e,n)=>`<div class="ec rv"><span class="sil">${il(EP[n])}</span><h3>${e.t}</h3><p>${e.p}</p><ul>${e.c.map((x,k)=>`<li${k>=4?' class="mais"':''}>${x}</li>`).join('')}</ul>${e.c.length>4?`<button type="button" class="vermais" aria-expanded="false">+${e.c.length-4} serviços</button>`:''}</div>`).join('');
+document.getElementById('eg').addEventListener('click',ev=>{const b=ev.target.closest('.vermais');if(!b)return;const ab=b.previousElementSibling.classList.toggle('aberto');b.setAttribute('aria-expanded',ab);b.textContent=ab?'Mostrar menos':'+'+b.previousElementSibling.querySelectorAll('.mais').length+' serviços'});
 
 const T=[
  {i:'calc',w:'Para trabalhadores',t:'Calculadora de Rescisão',p:'Estime os valores do fim do contrato, com tabelas de INSS e Imposto de Renda de 2026.'},
@@ -730,5 +767,11 @@ function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
 b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
 addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
 t=setTimeout(mostra,1200)})();</script>
+<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco#planos" target="_blank" rel="noopener"><span><b>Fazer a análise de riscos</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<script>(function(){var cb=document.getElementById('ctabar'),sec=document.getElementById('empresas');if(!cb||!sec)return;var pend=false;
+function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight}
+function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(sec.querySelector('.cta1'))&&!vis(sec.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
+function agenda(){if(!pend){pend=true;requestAnimationFrame(up)}}
+addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);setTimeout(up,800)})();</script>
 </body>
 </html>
