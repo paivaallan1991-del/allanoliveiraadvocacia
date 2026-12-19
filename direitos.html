@@ -651,7 +651,7 @@ const show=(k)=>{
  const CH={demitido:'Descubra quanto você tem a receber',pedi:'Descubra quanto você recebe ao pedir demissão',atraso:'Calcule quanto receberia na rescisão indireta',horas:'Descubra o que pode estar faltando no seu pagamento',carteira:'Descubra quais direitos você pode ter',adicionais:'Descubra se você tem direito a adicionais',acidente:'Descubra quais direitos protegem você',gravida:'Descubra quais direitos protegem você',assedio:'Descubra quais direitos se aplicam ao seu caso'};
  const t=(s.tool==='Calculadora de Rescisão'||s.k==='atraso')?TL.calc:TL.sim;
  const url=`${LOJA}?ferramenta=${t.f}#planos`;
- const VIS=3,resto=s.r.length-VIS;
+ const VIS=99,resto=s.r.length-VIS;
  panel.innerHTML=`<div class="fade"><div class="pil">${il(s.k)}</div><p class="tag">${s.t}</p><h3>${s.h}</h3><p class="intro">${s.p}</p>
  <a class="cta1" href="${url}" target="_blank" rel="noopener"><span class="sil">${il(t.il)}</span><span class="c1t"><small>${t.nome}</small><b>${CH[s.k]||'Descubra quais direitos se aplicam ao seu caso'}</b><span class="c1m">${ic('clock')}${t.min} · resultado na hora · relatório em PDF</span></span><span class="c1b">${t.btn} ${ic('arrow')}</span></a>
  <p class="seclbl">O que a lei garante</p>
