@@ -341,11 +341,11 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 .tc .go{justify-content:center;gap:10px;margin-top:4px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:600;box-shadow:0 6px 20px rgba(222,173,118,.18);transition:background .25s,box-shadow .25s}.tc .go svg.i{transition:transform .25s}.tc:hover .go,.tc:focus-visible .go{background:#e9bf8c;box-shadow:0 10px 28px rgba(222,173,118,.32)}.tc:hover .go svg.i{transform:translateX(5px)}
 
 /* paginas */
-.phero{background:radial-gradient(circle at 85% 0%,rgba(222,173,118,.18),transparent 45%),linear-gradient(160deg,#1f2746,var(--deep));color:#fff;padding:clamp(120px,14vw,170px) 0 clamp(48px,6vw,72px)}
+.phero{background:radial-gradient(circle at 85% 0%,rgba(222,173,118,.18),transparent 45%),linear-gradient(160deg,#1f2746,var(--deep));color:#fff;padding:clamp(104px,11vw,136px) 0 clamp(40px,5vw,60px)}
 .phero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:4px 0 0;max-width:20ch;letter-spacing:-.01em}
 .phero .lead{color:#c9cde0}
 .crumb{font-size:14px;color:#a9afc4;margin:0 0 18px}.crumb a{color:#a9afc4;text-decoration:none}.crumb a:hover{color:var(--gold)}.crumb span{margin:0 6px;opacity:.6}
-.phero+section{padding-top:clamp(48px,6vw,72px)}
+.phero+section{padding-top:clamp(32px,4vw,48px)}
 .phero+section.tools{padding-top:8px}.phero+section.tools .tg{margin-top:0}
 .go-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:40px}
 .gc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -359,7 +359,7 @@ svg.il .f{fill:rgba(222,173,118,.38);stroke:none}
 .back{display:flex;width:max-content;align-items:center;gap:8px;font-size:15.5px;font-weight:600;color:var(--navy);background:var(--gold);text-decoration:none;padding:10px 20px 10px 14px;border-radius:999px;border:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(222,173,118,.2);margin-bottom:22px;transition:color .2s,border-color .2s,background .2s}
 .back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .back:hover{background:#e9bf8c;border-color:#e9bf8c}.back:hover svg{transform:translateX(-4px)}
-.backbot{padding:8px 0 56px}.back.b2{margin:0}
+.backbot{padding:8px 0 36px}.back.b2{margin:0}
 .tools+.backbot{background:var(--deep);padding-top:0}
 .emp+.backbot{background:var(--alt)}
 .brand span{white-space:nowrap}
@@ -647,7 +647,7 @@ tabs.innerHTML=S.map((s,n)=>`<button class="tab" role="tab" id="t-${s.k}" aria-s
 const show=(k)=>{
  const s=S.find(x=>x.k===k)||S[0];
  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===s.k));
- const TL={calc:{f:'rescisao',il:'calc',nome:'Calculadora de Rescisão',min:'3 min',btn:'Calcular minha rescisão'},sim:{f:'direitos',il:'simulador',nome:'Simulador de Direitos',min:'5 min',btn:'Simular meus direitos'}};
+ const TL={calc:{f:'rescisao',il:'calc',nome:'Calculadora de Rescisão',min:'3 a 5 min',btn:'Calcular minha rescisão'},sim:{f:'direitos',il:'simulador',nome:'Simulador de Direitos',min:'5 a 10 min',btn:'Simular meus direitos'}};
  const CH={demitido:'Descubra quanto você tem a receber',pedi:'Descubra quanto você recebe ao pedir demissão',atraso:'Calcule quanto receberia na rescisão indireta',horas:'Descubra o que pode estar faltando no seu pagamento',carteira:'Descubra quais direitos você pode ter',adicionais:'Descubra se você tem direito a adicionais',acidente:'Descubra quais direitos protegem você',gravida:'Descubra quais direitos protegem você',assedio:'Descubra quais direitos se aplicam ao seu caso'};
  const t=(s.tool==='Calculadora de Rescisão'||s.k==='atraso')?TL.calc:TL.sim;
  const url=`${LOJA}?ferramenta=${t.f}#planos`;
@@ -812,7 +812,7 @@ function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
 b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
 addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
 t=setTimeout(mostra,1200)})();</script>
-<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=rescisao#planos" target="_blank" rel="noopener"><span><b>Calcular minha rescisão</b><small>3 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=rescisao#planos" target="_blank" rel="noopener"><span><b>Calcular minha rescisão</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <script>(function(){var cb=document.getElementById('ctabar'),p=document.getElementById('panel');if(!cb||!p)return;var pend=false,sec=p.closest('section')||p;
 function vis(el,m){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>(m||0)&&r.top<innerHeight}
 function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(p.querySelector('.cta1'),60)&&!vis(p.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
