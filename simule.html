@@ -417,16 +417,16 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @media(max-width:480px){.brand{gap:10px}.brand img{height:36px}.brand small{display:block;font-size:10.5px;letter-spacing:.01em;margin-top:1px}}
 </style>
 <style id="rolagem-css">
-#rolagem{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;color:#e7c08f;font-family:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
-#rolagem.on{opacity:.9;pointer-events:auto}
-#rolagem.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
-#rolagem .rl-c{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,26,52,.82);border:1px solid rgba(222,173,118,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-#rolagem svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#rolagem .rl-t{color:#c99459}
-@media(prefers-reduced-motion:no-preference){#rolagem.on .rl-c{animation:rlDesce 2.2s ease-in-out infinite}}
-@keyframes rlDesce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-#rolagem .rl-t{display:none}
-@media(min-width:1100px){#rolagem{left:24px;bottom:28px;transform:none;gap:10px}#rolagem.off{transform:translateY(10px)}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.3em}}
+#rolagem{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#dead76;font-family:inherit;font-size:11px;font-weight:700;line-height:1;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+#rolagem.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#rolagem .rl-c{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#dead76;color:#141a34;box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 4px rgba(222,173,118,.22)}
+#rolagem .rl-c::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(222,173,118,.7);opacity:0}
+#rolagem svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rolagem .rl-t{display:none;color:#c99459;letter-spacing:.3em;text-transform:uppercase}
+@media(prefers-reduced-motion:no-preference){#rolagem.on .rl-c{animation:rlDesce 1.8s ease-in-out infinite}#rolagem.on .rl-c::after{animation:rlOnda 1.8s ease-out infinite}}
+@keyframes rlDesce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes rlOnda{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+@media(min-width:1100px){#rolagem{left:26px;bottom:28px;transform:translateY(12px)}#rolagem.on{transform:none}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px}}
 @media print{#rolagem{display:none}}
 </style>
 </head>
@@ -720,11 +720,13 @@ document.querySelectorAll('.rv,.ngrid').forEach(el=>io.observe(el));
 {const n=document.getElementById('nav'),b=document.getElementById('hb'),m=document.getElementById('menu');const u=()=>document.documentElement.classList.toggle('lock',n.classList.contains('open'));b.addEventListener('click',()=>setTimeout(u));m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(u)});addEventListener('resize',()=>{if(innerWidth>900){n.classList.remove('open');u()}})}
 </script>
 <button id="rolagem" type="button" aria-label="Rolar para ver mais"><span class="rl-t">Role</span><span class="rl-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
-<script>(function(){var b=document.getElementById('rolagem');if(!b)return;var feito=false;
-function sai(){if(feito)return;feito=true;b.classList.add('off');setTimeout(function(){b.remove()},600);removeEventListener('scroll',ve)}
-function ve(){if(scrollY>40)sai()}
-b.addEventListener('click',function(){scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'});sai()});
-addEventListener('scroll',ve,{passive:true});
-setTimeout(function(){if(!feito&&scrollY<=40&&document.documentElement.scrollHeight>innerHeight*1.25)b.classList.add('on');else sai()},1400)})();</script>
+<script>(function(){var b=document.getElementById('rolagem');if(!b)return;var t=null,ESPERA=1200;
+function temMais(){var d=document.documentElement;return d.scrollHeight-(scrollY+innerHeight)>200}
+function mostra(){if(temMais())b.classList.add('on');else b.classList.remove('on')}
+function esconde(){b.classList.remove('on')}
+function rolou(){esconde();clearTimeout(t);t=setTimeout(mostra,ESPERA)}
+b.addEventListener('click',function(){esconde();scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'})});
+addEventListener('scroll',rolou,{passive:true});addEventListener('resize',rolou);
+t=setTimeout(mostra,1200)})();</script>
 </body>
 </html>
