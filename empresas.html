@@ -601,6 +601,7 @@ html[data-escolha] body{overflow:hidden}
   <details><summary>Política de privacidade</summary><div class="ans">
     <p><b>Quem cuida dos dados.</b> Allan Oliveira, advogado, OAB/SP 514.374. Contato: allanoliveiraadv@outlook.com.</p>
     <p><b>Quais dados.</b> Este site não pede cadastro e não usa cookies de publicidade ou de rastreamento. Só recebemos os dados que você mesmo envia ao entrar em contato pelo WhatsApp, por e-mail ou pelas redes sociais, como nome, telefone e a mensagem, ou ao mandar uma sugestão de melhoria (a mensagem e, se quiser, o seu e-mail).</p>
+    <p><b>Contagem de visitas.</b> Contamos quantas vezes cada página é aberta e quantos cliques os botões de contato e de compra recebem, para melhorar o site. A contagem é nossa, não usa cookies e guarda só totais por dia (página, público, site de origem e tipo de aparelho), sem nome, endereço IP ou qualquer dado que identifique você.</p>
     <p><b>Para que usamos.</b> Apenas para responder ao seu contato e, se houver contratação, para prestar o serviço. Os dados não são vendidos nem compartilhados para fins de propaganda.</p>
     <p><b>Serviços de terceiros.</b> O site carrega fontes do Google Fonts e tem links para WhatsApp, Instagram, LinkedIn, TikTok e para as ferramentas digitais. Ao usar esses serviços, valem também as políticas de privacidade de cada um. As ferramentas digitais são produtos independentes e têm termos próprios.</p>
     <p><b>Sigilo.</b> As informações recebidas são tratadas com o sigilo profissional da advocacia.</p>
@@ -901,5 +902,6 @@ rotulos();
 })();</script>
 <script>(function(){var b=document.querySelector('.rk .tl');if(!b||!('IntersectionObserver' in window))return;var red=matchMedia('(prefers-reduced-motion: reduce)').matches;var ems=b.querySelectorAll('em[data-n]');if(red)return;ems.forEach(function(e){e.textContent='0'});var feito=false;
 new IntersectionObserver(function(es,o){es.forEach(function(x){if(!x.isIntersecting||feito)return;feito=true;o.disconnect();var t0=performance.now();(function passo(t){var k=Math.min(1,(t-t0)/1400),f=1-Math.pow(1-k,3);ems.forEach(function(e){e.textContent=Math.round(+e.dataset.n*f).toLocaleString('pt-BR')});if(k<1)requestAnimationFrame(passo)})(t0)})},{threshold:.25}).observe(b)})();</script>
+<script src="contador.js" defer></script>
 </body>
 </html>

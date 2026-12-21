@@ -136,5 +136,6 @@ var h1=document.querySelector("h1"),o={tipo:"sugestao",origem:"Site · "+documen
 $("msg-ok").disabled=true;st.textContent="Enviando…";st.className="msg-st";
 fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;st.textContent="Recebido. Obrigado pela sugestão!";st.className="msg-st ok";$("msg-tx").value="";setTimeout(function(){d.close()},1800)}).catch(function(){$("msg-ok").disabled=false;st.textContent="Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (24) 99912-0047.";st.className="msg-st er"})});
 })();</script>
+<script src="contador.js" defer></script>
 </body>
 </html>
