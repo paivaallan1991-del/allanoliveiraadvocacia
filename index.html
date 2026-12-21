@@ -786,7 +786,7 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
 }
 
 const N=[[30,'dias','de férias por ano, com 1/3 a mais no pagamento'],[50,'%','é o adicional mínimo da hora extra'],[40,'%','de multa sobre o FGTS na dispensa sem justa causa'],[8,'%','do salário é o depósito mensal de FGTS'],[90,'dias','é o limite do aviso prévio proporcional'],[120,'dias','de licença-maternidade, no mínimo']];
-const NE=[[8,'%','do salário de cada empregado vai para o FGTS todo mês'],[40,'%','de multa sobre o FGTS na dispensa sem justa causa'],[10,'dias','é o prazo para pagar as verbas da rescisão'],[1,'salário','é a multa por atrasar o pagamento da rescisão'],[2,'anos','após a saída, é o prazo para o ex-empregado entrar com ação'],[5,'anos','para trás de direitos podem ser cobrados na Justiça']];
+const NE=[[3,'mil reais','de multa por empregado sem registro (800 reais para ME e EPP)'],[20,'do mês','é o prazo para depositar o FGTS do mês anterior (FGTS Digital)'],[10,'dias','é o prazo para pagar as verbas da rescisão'],[1,'salário','é a multa por atrasar o pagamento da rescisão'],[5,'a 15%','dos cargos que exigem formação devem ter aprendizes'],[5,'anos','para trás de verbas podem ser cobrados em um processo']];
 [['ngrid',N],['ngrid-e',NE]].forEach(([id,L])=>{const g=document.getElementById(id);if(g)g.innerHTML=L.map(n=>`<div class="nm"><div class="v"><span data-to="${n[0]}">${n[0]}</span><small>${n[1]}</small></div><p>${n[2]}</p></div>`).join('')});
 
 const F=[
