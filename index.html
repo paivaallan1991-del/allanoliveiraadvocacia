@@ -496,17 +496,48 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @keyframes fxPulso{0%,100%{box-shadow:0 0 0 0 rgba(222,173,118,.6)}50%{box-shadow:0 0 0 6px rgba(222,173,118,0)}}
 }
 </style>
+<style id="guias-css">
+.guias .gd-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.gd-c{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gd-top{background:var(--navy);height:170px;padding-top:18px;display:flex;justify-content:center;overflow:hidden}
+.gd-top img{width:120px;height:auto;border-radius:5px 5px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.4);outline:1px solid rgba(222,173,118,.45)}
+.gd-b{padding:16px;display:flex;flex-direction:column;flex:1}
+.gd-b h3{font-size:15.5px;line-height:1.3;font-weight:600;margin:0;color:var(--ink)}
+.gd-meta{margin-top:8px;font-size:12px;color:var(--muted)}
+.gd-pr{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gd-pr b{font-size:20px;color:var(--ink);white-space:nowrap}
+.gd-btn{background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.gd-c{transition:opacity .7s ease,transform .7s ease,box-shadow .25s,border-color .25s}.gd-c.in:hover{transition-delay:0s;transform:translateY(-4px);box-shadow:0 14px 34px rgba(25,32,58,.12);border-color:rgba(222,173,118,.6)}.gd-btn{transition:background .2s}.gd-btn:hover{background:#ebbe86}
+.gd-nota{margin:24px auto 0;max-width:760px;text-align:center;font-size:13.5px;color:var(--muted)}
+@media(min-width:981px){.guias .gd-g[data-p=e]{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:980px){.guias .gd-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.guias .gd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd-top{height:136px}.gd-top img{width:96px}.gd-b{padding:12px}.gd-b h3{font-size:14px}.gd-pr{flex-direction:column;align-items:stretch;gap:8px}.gd-btn{text-align:center}}
+</style>
 <style id="perfil-css">
 @media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}
-html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] a.gc[href="guia.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
+html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
 html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href="empresas.html"],html[data-perfil=t] a.tc[href*="ferramenta=risco"],html[data-perfil=t] [data-p=e]{display:none!important}
-.perfil-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 18px;font-size:14px;color:#c9cddb}
-.perfil-bar b{color:#fff;font-weight:600}
-.perfil-bar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;cursor:pointer}
-.perfil-bar button:hover{background:var(--gold);color:var(--navy)}
+.menu a.pfsw{font-size:13px;color:var(--gold);border:1px dashed rgba(222,173,118,.6);border-radius:999px;padding:5px 12px}.menu a.pfsw:after{display:none}
+.menu a.pfsw span{display:inline-block;margin-left:4px}
+html[data-escolha] body{overflow:hidden}
+#escolha{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at top,#232c52,#121830 70%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#escolha .in{max-width:760px;width:100%;text-align:center;color:#fff}
+#escolha{animation:escF .5s ease both}#escolha .in{animation:escU .6s .1s ease both}#escolha button{animation:escU .6s ease backwards}#escolha button+button{animation-delay:.12s}
+@keyframes escF{from{opacity:0}to{opacity:1}}@keyframes escU{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#escolha,#escolha .in,#escolha button{animation:none}}
+#escolha img{display:block;width:64px;height:auto;margin:0 auto 14px}
+#escolha h2{color:#fff;font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+#escolha p.s{color:#c9cddb;margin:0 0 28px;font-size:16px}
+#escolha .op{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#escolha button{font:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.06);border:1.5px solid rgba(222,173,118,.45);border-radius:20px;padding:26px 24px;color:#fff;transition:transform .2s,background .2s,border-color .2s}
+#escolha button:hover,#escolha button:focus-visible{transform:translateY(-3px);background:rgba(222,173,118,.12);border-color:var(--gold);outline:none}
+#escolha button b{display:block;font-size:22px;font-weight:600;margin-bottom:6px}
+#escolha button span{display:block;color:#c9cddb;font-size:14.5px;line-height:1.5}
+#escolha button i{display:inline-block;margin-top:16px;font-style:normal;font-weight:600;color:var(--gold)}
+@media(max-width:640px){#escolha .op{grid-template-columns:1fr}#escolha button{padding:20px}}
 .guias-nota{text-align:center;margin:26px 0 0;font-size:15px;color:#c9cddb}.guias-nota a{color:var(--gold);font-weight:600}
 </style>
-<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop();if(pg==='empresas.html')p='e';else if(pg==='direitos.html'||pg==='guia.html')p='t';if(p!=='e')p='t';try{localStorage.setItem('perfil',p)}catch(e){}document.documentElement.setAttribute('data-perfil',p)})();</script>
+<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop()||'index.html';if(pg==='empresas.html')p='e';else if(pg==='direitos.html')p='t';if(p==='e'||p==='t'){try{localStorage.setItem('perfil',p)}catch(e){}}else{document.documentElement.setAttribute('data-escolha','1');p='t'}document.documentElement.setAttribute('data-perfil',p)})();</script>
 </head>
 <body>
 
@@ -517,7 +548,7 @@ html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href=
     <a href="direitos.html">Seus direitos</a>
     <a href="empresas.html">Empresas</a>
     <a href="simule.html" class="mt">Ferramentas</a>
-    <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">Guias em PDF</a>
+    <a class="mg" href="guia.html">Guias em PDF</a>
     <a href="index.html#sobre">Sobre mim</a>
     <a class="mwa" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Fale conosco pelo WhatsApp</a>
   </div>
@@ -553,10 +584,12 @@ html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href=
     <h2>Encontre o que você procura</h2>
   </div>
   <div class="go-grid">
-    <a class="gc hl rv" href="simule.html"><span class="sil" data-l="calc"></span><h3>Simule</h3><p>Calculadora de rescisão, simulador de direitos e análise de riscos.</p><span class="more">Ver ferramentas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="gc rv" href="direitos.html"><span class="sil" data-l="carteira"></span><h3>Seus direitos</h3><p>Escolha a sua situação e veja o que a lei prevê, os prazos e como funciona o atendimento.</p><span class="more">Ver meus direitos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="gc rv" href="guia.html"><span class="sil" data-l="confira"></span><h3>Guia de direitos</h3><p>Os principais temas do trabalho, em uma linha cada, com busca e base legal.</p><span class="more">Abrir o guia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="gc rv" href="empresas.html"><span class="sil" data-l="prevencao"></span><h3>Para empresas</h3><p>Prevenção, consultoria e defesa para relações de trabalho mais seguras.</p><span class="more">Ver serviços <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc hl rv" href="simule.html" data-p="t"><span class="sil" data-l="calc"></span><h3>Ferramentas digitais</h3><p>Calculadora de Rescisão e Simulador de Direitos, com resultado na hora e relatório em PDF.</p><span class="more">Ver ferramentas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc rv" href="direitos.html" data-p="t"><span class="sil" data-l="carteira"></span><h3>Seus direitos</h3><p>Escolha a sua situação e veja o que a lei prevê, os prazos e como funciona o atendimento.</p><span class="more">Ver meus direitos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc rv" href="guia.html" data-p="t"><span class="sil" data-l="confira"></span><h3>Guias em PDF</h3><p>Rescisão, horas extras, gestante, afastamento e mais, com checklists. R$ 8,90 cada.</p><span class="more">Ver os guias <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc hl rv" href="simule.html" data-p="e"><span class="sil" data-l="calc"></span><h3>Análise de Riscos</h3><p>Descubra onde a sua empresa está exposta, com índice de risco e relatório em PDF.</p><span class="more">Conhecer a ferramenta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc rv" href="empresas.html" data-p="e"><span class="sil" data-l="prevencao"></span><h3>Serviços para empresas</h3><p>Prevenção, consultoria e defesa para relações de trabalho mais seguras.</p><span class="more">Ver serviços <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="gc rv" href="guia.html" data-p="e"><span class="sil" data-l="confira"></span><h3>Guias em PDF</h3><p>Contratar, demitir, PGR e NR-1, escala 5x2 e mais, com checklists. R$ 8,90 cada.</p><span class="more">Ver os guias <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </div></section>
 
@@ -568,7 +601,18 @@ html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href=
     <p class="lead">Ferramentas online criadas pelo escritório para deixar a informação trabalhista mais acessível.</p>
   </div>
   <div class="tg" id="tg"></div>
-  <p class="guias-nota">Complemento das ferramentas: <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">guias em PDF com checklists, por R$ 8,90</a>.</p>
+</div></section>
+
+<section class="guias" id="guias"><div class="wrap">
+  <div class="rv">
+    <p class="kick">Guias em PDF</p>
+    <h2 data-p="t">Guias práticos para quem trabalha</h2>
+    <h2 data-p="e">Guias práticos para a sua empresa</h2>
+    <p class="lead">Um complemento das ferramentas: material direto ao ponto, com checklists. R$ 8,90 cada, pagamento único pelo Mercado Pago, acesso sem prazo.</p>
+  </div>
+  <div class="gd-g" data-p="t"><div class="gd-c rv" style="--d:0.00s"><div class="gd-top"><img src="img/guias/rescisao.jpg" alt="Capa do guia O que conferir na sua rescisão" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>O que conferir na sua rescisão</h3><span class="gd-meta">PDF · 9 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-rescisao" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.06s"><div class="gd-top"><img src="img/guias/horas-extras.jpg" alt="Capa do guia Horas extras, banco de horas e adicional noturno" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Horas extras, banco de horas e adicional noturno</h3><span class="gd-meta">PDF · 12 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-horas-extras" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.12s"><div class="gd-top"><img src="img/guias/adicionais.jpg" alt="Capa do guia Insalubridade e periculosidade" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Insalubridade e periculosidade</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-adicionais" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.18s"><div class="gd-top"><img src="img/guias/gestante-licencas.jpg" alt="Capa do guia Gestante, maternidade e paternidade" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Gestante, maternidade e paternidade</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-gestante-licencas" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.24s"><div class="gd-top"><img src="img/guias/afastamento-inss.jpg" alt="Capa do guia Doença, acidente e afastamento pelo INSS" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Doença, acidente e afastamento pelo INSS</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-afastamento-inss" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.30s"><div class="gd-top"><img src="img/guias/assedio.jpg" alt="Capa do guia Assédio no trabalho" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Assédio no trabalho</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-assedio" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.36s"><div class="gd-top"><img src="img/guias/escala-5x2.jpg" alt="Capa do guia Nova escala 5x2" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Nova escala 5x2</h3><span class="gd-meta">PDF · 13 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-escala-5x2" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.42s"><div class="gd-top"><img src="img/guias/direitos-trabalhistas.jpg" alt="Capa do guia Direitos trabalhistas do começo ao fim" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Direitos trabalhistas do começo ao fim</h3><span class="gd-meta">PDF · 17 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-direitos-trabalhistas" target="_blank" rel="noopener">Comprar</a></div></div></div></div>
+  <div class="gd-g" data-p="e"><div class="gd-c rv" style="--d:0.00s"><div class="gd-top"><img src="img/guias/contratar.jpg" alt="Capa do guia Como contratar certo" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Como contratar certo</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-contratar" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.06s"><div class="gd-top"><img src="img/guias/demitir.jpg" alt="Capa do guia Como demitir sem gerar passivo" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Como demitir sem gerar passivo</h3><span class="gd-meta">PDF · 11 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-demitir" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.12s"><div class="gd-top"><img src="img/guias/pgr-nr1.jpg" alt="Capa do guia PGR, NR-1 e riscos psicossociais" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>PGR, NR-1 e riscos psicossociais</h3><span class="gd-meta">PDF · 10 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-pgr-nr1" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.18s"><div class="gd-top"><img src="img/guias/escala-5x2.jpg" alt="Capa do guia Nova escala 5x2" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Nova escala 5x2</h3><span class="gd-meta">PDF · 13 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-escala-5x2" target="_blank" rel="noopener">Comprar</a></div></div></div><div class="gd-c rv" style="--d:0.24s"><div class="gd-top"><img src="img/guias/direitos-trabalhistas.jpg" alt="Capa do guia Direitos trabalhistas do começo ao fim" width="140" height="198" loading="lazy"></div><div class="gd-b"><h3>Direitos trabalhistas do começo ao fim</h3><span class="gd-meta">PDF · 17 páginas · edição dez/2026</span><div class="gd-pr"><b>R$ 8,90</b><a class="gd-btn" href="https://pagamento.allanoliveiraadv.com.br/comprar/guia-direitos-trabalhistas" target="_blank" rel="noopener">Comprar</a></div></div></div></div>
+  <p class="gd-nota">Cada guia é a edição de dezembro de 2026 e não recebe atualizações posteriores. Conteúdo informativo, que não substitui a análise de um profissional sobre o caso concreto.</p>
 </div></section>
 
 <section class="nums"><div class="wrap">
@@ -590,7 +634,7 @@ html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href=
       <div><dt>Atuação</dt><dd>Advocacia trabalhista para trabalhadores e empresas</dd></div>
       <div><dt>Formação</dt><dd>Pós-graduação em Gestão e Compliance Trabalhista</dd></div>
       <div><dt>Experiência</dt><dd>Indústrias e Recursos Humanos</dd></div>
-      <div class="hl"><dt>Diferencial</dt><dd>Ferramentas online criadas por mim:<br><a href="simule.html">Calculadora de Rescisão, Simulador de Direitos e Análise de Riscos Trabalhistas <svg viewBox="0 0 24 24" class="ar" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div>
+      <div class="hl"><dt>Diferencial</dt><dd>Ferramentas online criadas por mim:<br><a href="simule.html" data-p="e">Análise de Riscos Trabalhistas <svg viewBox="0 0 24 24" class="ar" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="simule.html" data-p="t">Calculadora de Rescisão e Simulador de Direitos <svg viewBox="0 0 24 24" class="ar" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div>
     </dl>
   </div>
 </div></section>
@@ -901,19 +945,21 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.about .quote,.about .ficha').forEach(function(el){io.observe(el)})})();</script>
 <script>(function(){
 var H=document.documentElement,pg=location.pathname.split('/').pop()||'index.html';
-var LOJA='https://loja.allanoliveiraadv.com.br/';
 function perfil(){return H.getAttribute('data-perfil')==='e'?'e':'t'}
-function links(){var p=perfil();document.querySelectorAll('a.mg').forEach(function(a){a.href=LOJA+'?para='+(p==='e'?'empresa':'trabalhador')+'#guias'})}
-function bar(){document.querySelectorAll('.perfil-bar').forEach(function(b){var e=perfil()==='e';b.innerHTML='<span>Você está vendo o conteúdo para <b>'+(e?'empresas':'trabalhadores')+'</b>.</span><button type="button">'+(e?'Sou trabalhador':'Sou empresa')+'</button>'})}
-function definir(p){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}links();bar()}
-var dest={'empresas.html':'direitos.html','direitos.html':'empresas.html','guia.html':'empresas.html'};
-var hero=document.querySelector('.phero .wrap .back');
-if(hero){var d=document.createElement('div');d.className='perfil-bar';hero.insertAdjacentElement('afterend',d)}
-document.addEventListener('click',function(ev){var b=ev.target.closest('.perfil-bar button');if(!b)return;var n=perfil()==='e'?'t':'e';definir(n);if(dest[pg])location.href=dest[pg]});
+function rotulos(){var e=perfil()==='e';document.querySelectorAll('a.pfsw').forEach(function(a){a.innerHTML=(e?'Sou trabalhador':'Sou empresa')+'<span aria-hidden="true">⇄</span>';a.setAttribute('aria-label','Trocar para a versão '+(e?'para trabalhadores':'para empresas'))})}
+function definir(p){H.setAttribute('data-perfil',p);H.removeAttribute('data-escolha');try{localStorage.setItem('perfil',p)}catch(e){}rotulos();var b=document.querySelector('.aw [data-a="'+p+'"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
+var menu=document.getElementById('menu');
+if(menu){var a=document.createElement('a');a.href='#';a.className='pfsw';var w=menu.querySelector('.mwa');menu.insertBefore(a,w||null)}
+document.addEventListener('click',function(ev){var a=ev.target.closest('a.pfsw');if(!a)return;ev.preventDefault();var n=perfil()==='e'?'t':'e';definir(n);
+ if(pg==='empresas.html'||pg==='direitos.html')location.href='index.html';else window.scrollTo({top:0,behavior:'smooth'})});
 var aw=document.querySelector('.aw');
-if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b)definir(b.dataset.a==='e'?'e':'t')});
+if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b){var p=b.dataset.a==='e'?'e':'t';if(p!==perfil()){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}rotulos()}}});
  if(perfil()==='e'){var be=aw.querySelector('[data-a="e"]');if(be)be.click()}}
-links();bar();
+if(H.hasAttribute('data-escolha')&&!aw)H.removeAttribute('data-escolha');
+if(H.hasAttribute('data-escolha')){var d=document.createElement('div');d.id='escolha';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','esc-t');
+ d.innerHTML='<div class="in"><img src="img/logo.png" alt="Logo AO"><h2 id="esc-t">Como podemos ajudar?</h2><p class="s">Escolha uma opção para ver o site feito para você. Dá para trocar depois, no menu.</p><div class="op"><button type="button" data-v="t"><b>Sou trabalhador</b><span>Seus direitos, ferramentas para calcular a rescisão e conferir direitos, e guias práticos.</span><i>Entrar →</i></button><button type="button" data-v="e"><b>Sou empresa</b><span>Prevenção e defesa trabalhista, a análise de riscos da sua empresa e guias para gestores.</span><i>Entrar →</i></button></div></div>';
+ document.body.appendChild(d);d.addEventListener('click',function(ev){var b=ev.target.closest('button[data-v]');if(!b)return;definir(b.dataset.v);d.remove()});var f=d.querySelector('button');if(f)f.focus()}
+rotulos();
 })();</script>
 </body>
 </html>

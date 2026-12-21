@@ -466,15 +466,29 @@ body.cb-on #rolagem{display:none}
 </style>
 <style id="perfil-css">
 @media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}
-html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] a.gc[href="guia.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
+html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
 html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href="empresas.html"],html[data-perfil=t] a.tc[href*="ferramenta=risco"],html[data-perfil=t] [data-p=e]{display:none!important}
-.perfil-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 18px;font-size:14px;color:#c9cddb}
-.perfil-bar b{color:#fff;font-weight:600}
-.perfil-bar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;cursor:pointer}
-.perfil-bar button:hover{background:var(--gold);color:var(--navy)}
+.menu a.pfsw{font-size:13px;color:var(--gold);border:1px dashed rgba(222,173,118,.6);border-radius:999px;padding:5px 12px}.menu a.pfsw:after{display:none}
+.menu a.pfsw span{display:inline-block;margin-left:4px}
+html[data-escolha] body{overflow:hidden}
+#escolha{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at top,#232c52,#121830 70%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#escolha .in{max-width:760px;width:100%;text-align:center;color:#fff}
+#escolha{animation:escF .5s ease both}#escolha .in{animation:escU .6s .1s ease both}#escolha button{animation:escU .6s ease backwards}#escolha button+button{animation-delay:.12s}
+@keyframes escF{from{opacity:0}to{opacity:1}}@keyframes escU{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#escolha,#escolha .in,#escolha button{animation:none}}
+#escolha img{display:block;width:64px;height:auto;margin:0 auto 14px}
+#escolha h2{color:#fff;font-size:clamp(26px,4vw,38px);margin:0 0 8px}
+#escolha p.s{color:#c9cddb;margin:0 0 28px;font-size:16px}
+#escolha .op{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#escolha button{font:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.06);border:1.5px solid rgba(222,173,118,.45);border-radius:20px;padding:26px 24px;color:#fff;transition:transform .2s,background .2s,border-color .2s}
+#escolha button:hover,#escolha button:focus-visible{transform:translateY(-3px);background:rgba(222,173,118,.12);border-color:var(--gold);outline:none}
+#escolha button b{display:block;font-size:22px;font-weight:600;margin-bottom:6px}
+#escolha button span{display:block;color:#c9cddb;font-size:14.5px;line-height:1.5}
+#escolha button i{display:inline-block;margin-top:16px;font-style:normal;font-weight:600;color:var(--gold)}
+@media(max-width:640px){#escolha .op{grid-template-columns:1fr}#escolha button{padding:20px}}
 .guias-nota{text-align:center;margin:26px 0 0;font-size:15px;color:#c9cddb}.guias-nota a{color:var(--gold);font-weight:600}
 </style>
-<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop();if(pg==='empresas.html')p='e';else if(pg==='direitos.html'||pg==='guia.html')p='t';if(p!=='e')p='t';try{localStorage.setItem('perfil',p)}catch(e){}document.documentElement.setAttribute('data-perfil',p)})();</script>
+<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop()||'index.html';if(pg==='empresas.html')p='e';else if(pg==='direitos.html')p='t';if(p==='e'||p==='t'){try{localStorage.setItem('perfil',p)}catch(e){}}else{document.documentElement.setAttribute('data-escolha','1');p='t'}document.documentElement.setAttribute('data-perfil',p)})();</script>
 </head>
 <body>
 
@@ -485,7 +499,7 @@ html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href=
     <a href="direitos.html">Seus direitos</a>
     <a href="empresas.html" class="act" aria-current="page">Empresas</a>
     <a href="simule.html" class="mt">Ferramentas</a>
-    <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">Guias em PDF</a>
+    <a class="mg" href="guia.html">Guias em PDF</a>
     <a href="index.html#sobre">Sobre mim</a>
     <a class="mwa" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Fale conosco pelo WhatsApp</a>
   </div>
@@ -822,19 +836,21 @@ fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",header
 })();</script>
 <script>(function(){
 var H=document.documentElement,pg=location.pathname.split('/').pop()||'index.html';
-var LOJA='https://loja.allanoliveiraadv.com.br/';
 function perfil(){return H.getAttribute('data-perfil')==='e'?'e':'t'}
-function links(){var p=perfil();document.querySelectorAll('a.mg').forEach(function(a){a.href=LOJA+'?para='+(p==='e'?'empresa':'trabalhador')+'#guias'})}
-function bar(){document.querySelectorAll('.perfil-bar').forEach(function(b){var e=perfil()==='e';b.innerHTML='<span>Você está vendo o conteúdo para <b>'+(e?'empresas':'trabalhadores')+'</b>.</span><button type="button">'+(e?'Sou trabalhador':'Sou empresa')+'</button>'})}
-function definir(p){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}links();bar()}
-var dest={'empresas.html':'direitos.html','direitos.html':'empresas.html','guia.html':'empresas.html'};
-var hero=document.querySelector('.phero .wrap .back');
-if(hero){var d=document.createElement('div');d.className='perfil-bar';hero.insertAdjacentElement('afterend',d)}
-document.addEventListener('click',function(ev){var b=ev.target.closest('.perfil-bar button');if(!b)return;var n=perfil()==='e'?'t':'e';definir(n);if(dest[pg])location.href=dest[pg]});
+function rotulos(){var e=perfil()==='e';document.querySelectorAll('a.pfsw').forEach(function(a){a.innerHTML=(e?'Sou trabalhador':'Sou empresa')+'<span aria-hidden="true">⇄</span>';a.setAttribute('aria-label','Trocar para a versão '+(e?'para trabalhadores':'para empresas'))})}
+function definir(p){H.setAttribute('data-perfil',p);H.removeAttribute('data-escolha');try{localStorage.setItem('perfil',p)}catch(e){}rotulos();var b=document.querySelector('.aw [data-a="'+p+'"]');if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
+var menu=document.getElementById('menu');
+if(menu){var a=document.createElement('a');a.href='#';a.className='pfsw';var w=menu.querySelector('.mwa');menu.insertBefore(a,w||null)}
+document.addEventListener('click',function(ev){var a=ev.target.closest('a.pfsw');if(!a)return;ev.preventDefault();var n=perfil()==='e'?'t':'e';definir(n);
+ if(pg==='empresas.html'||pg==='direitos.html')location.href='index.html';else window.scrollTo({top:0,behavior:'smooth'})});
 var aw=document.querySelector('.aw');
-if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b)definir(b.dataset.a==='e'?'e':'t')});
+if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b){var p=b.dataset.a==='e'?'e':'t';if(p!==perfil()){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}rotulos()}}});
  if(perfil()==='e'){var be=aw.querySelector('[data-a="e"]');if(be)be.click()}}
-links();bar();
+if(H.hasAttribute('data-escolha')&&!aw)H.removeAttribute('data-escolha');
+if(H.hasAttribute('data-escolha')){var d=document.createElement('div');d.id='escolha';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','esc-t');
+ d.innerHTML='<div class="in"><img src="img/logo.png" alt="Logo AO"><h2 id="esc-t">Como podemos ajudar?</h2><p class="s">Escolha uma opção para ver o site feito para você. Dá para trocar depois, no menu.</p><div class="op"><button type="button" data-v="t"><b>Sou trabalhador</b><span>Seus direitos, ferramentas para calcular a rescisão e conferir direitos, e guias práticos.</span><i>Entrar →</i></button><button type="button" data-v="e"><b>Sou empresa</b><span>Prevenção e defesa trabalhista, a análise de riscos da sua empresa e guias para gestores.</span><i>Entrar →</i></button></div></div>';
+ document.body.appendChild(d);d.addEventListener('click',function(ev){var b=ev.target.closest('button[data-v]');if(!b)return;definir(b.dataset.v);d.remove()});var f=d.querySelector('button');if(f)f.focus()}
+rotulos();
 })();</script>
 </body>
 </html>
