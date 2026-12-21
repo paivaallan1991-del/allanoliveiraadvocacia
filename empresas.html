@@ -480,7 +480,7 @@ body.cb-on #rolagem{display:none}
 @media(max-width:640px){.rk-l li{gap:12px}.rk-n{width:38px;height:38px;font-size:14px}.rk-b i{width:calc(var(--w) * .62)}}
 @media(prefers-reduced-motion:reduce){.rk-b i{transform:none;transition:none}}
 </style>
-<style id="espaco-css">
+<style id="espaco-css">section.etool{padding-bottom:6px!important}
 /* Seções mais próximas */
 section{padding-top:clamp(26px,3.4vw,44px)!important;padding-bottom:clamp(26px,3.4vw,44px)!important}
 .go-grid,.cg{margin-top:24px}.eg,.ngrid,.sit,.steps,.tl{margin-top:28px}.faq{margin-top:24px}
@@ -538,6 +538,14 @@ html[data-escolha] body{overflow:hidden}
   <p class="lead">Assessoria preventiva, consultoria e defesa jurídica para relações de trabalho mais seguras.</p>
 </div></header>
 
+<section class="emp etool" id="ferramenta"><div class="wrap">
+  <a class="cta1 cte" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener">
+    <span class="sil" data-l="riscos"></span>
+    <span class="c1t"><small>Análise de Riscos Trabalhistas</small><b>Descubra onde a sua empresa está exposta</b><span class="c1m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 a 5 min · resultado na hora · relatório em PDF</span></span>
+    <span class="c1b">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</div></section>
+
 <section class="time rk" id="ranking"><div class="wrap">
   <div class="rv">
     <p class="kick">Onde nascem os processos</p>
@@ -552,11 +560,6 @@ html[data-escolha] body{overflow:hidden}
 </div></section>
 
 <section class="emp" id="empresas"><div class="wrap">
-  <a class="cta1 cte" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener">
-    <span class="sil" data-l="riscos"></span>
-    <span class="c1t"><small>Análise de Riscos Trabalhistas</small><b>Descubra onde a sua empresa está exposta</b><span class="c1m"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 a 5 min · resultado na hora · relatório em PDF</span></span>
-    <span class="c1b">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
   <p class="seclbl">Como o escritório pode ajudar</p>
   <div class="eg" id="eg"></div>
   <div class="fim"><p>Quer saber quais riscos a sua empresa corre hoje?</p><div class="fimb"><a class="btn g" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener">Fazer a análise <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="https://wa.me/5524999120047?text=Ol%C3%A1%2C%20represento%20uma%20empresa%20e%20gostaria%20de%20falar%20com%20o%20escrit%C3%B3rio." target="_blank" rel="noopener">Prefiro falar com o escritório</a></div></div>
@@ -829,7 +832,7 @@ t=setTimeout(mostra,1200)})();</script>
 <a id="ctabar" href="https://loja.allanoliveiraadv.com.br/?ferramenta=risco" target="_blank" rel="noopener"><span><b>Fazer a análise de riscos</b><small>3 a 5 min · resultado na hora</small></span><span class="cbgo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <script>(function(){var cb=document.getElementById('ctabar'),sec=document.getElementById('empresas');if(!cb||!sec)return;var pend=false;
 function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight}
-function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(sec.querySelector('.cta1'))&&!vis(sec.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
+function up(){pend=false;var pr=sec.getBoundingClientRect();var on=pr.top<innerHeight*.5&&pr.bottom>innerHeight*.5&&!vis(document.querySelector('.cta1'))&&!vis(sec.querySelector('.fimb'))&&!vis(document.querySelector('footer'));cb.classList.toggle('on',on);document.body.classList.toggle('cb-on',on)}
 function agenda(){if(!pend){pend=true;requestAnimationFrame(up)}}
 addEventListener('scroll',agenda,{passive:true});addEventListener('resize',agenda);setTimeout(up,800)})();</script>
 
