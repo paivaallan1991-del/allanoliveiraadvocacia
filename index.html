@@ -496,7 +496,17 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @keyframes fxPulso{0%,100%{box-shadow:0 0 0 0 rgba(222,173,118,.6)}50%{box-shadow:0 0 0 6px rgba(222,173,118,0)}}
 }
 </style>
-<style>@media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}</style>
+<style id="perfil-css">
+@media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}
+html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] a.gc[href="guia.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
+html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href="empresas.html"],html[data-perfil=t] a.tc[href*="ferramenta=risco"],html[data-perfil=t] [data-p=e]{display:none!important}
+.perfil-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 18px;font-size:14px;color:#c9cddb}
+.perfil-bar b{color:#fff;font-weight:600}
+.perfil-bar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;cursor:pointer}
+.perfil-bar button:hover{background:var(--gold);color:var(--navy)}
+.guias-nota{text-align:center;margin:26px 0 0;font-size:15px;color:#c9cddb}.guias-nota a{color:var(--gold);font-weight:600}
+</style>
+<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop();if(pg==='empresas.html')p='e';else if(pg==='direitos.html'||pg==='guia.html')p='t';if(p!=='e')p='t';try{localStorage.setItem('perfil',p)}catch(e){}document.documentElement.setAttribute('data-perfil',p)})();</script>
 </head>
 <body>
 
@@ -505,7 +515,6 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
   <div class="menu" id="menu">
     <a href="index.html" class="act" aria-current="page">Início</a>
     <a href="direitos.html">Seus direitos</a>
-    <a href="guia.html">Guia</a>
     <a href="empresas.html">Empresas</a>
     <a href="simule.html" class="mt">Ferramentas</a>
     <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">Guias em PDF</a>
@@ -521,10 +530,13 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
   <img class="poster" src="img/hero.jpg" alt="">
   <video id="hv" muted loop playsinline autoplay poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
-    <h1>Seus direitos no trabalho, explicados de um jeito simples.</h1>
-    <p class="sub">Informação clara para trabalhadores e orientação jurídica para empresas, com apoio de tecnologia.</p>
+    <h1 data-p="t">Seus direitos no trabalho, explicados de um jeito simples.</h1>
+    <h1 data-p="e">Relações de trabalho mais seguras para a sua empresa.</h1>
+    <p class="sub" data-p="t">Informação clara sobre os seus direitos, com ferramentas que ajudam a entender a sua situação.</p>
+    <p class="sub" data-p="e">Prevenção, consultoria e defesa trabalhista, com uma ferramenta que mede os riscos da sua empresa.</p>
     <div class="acts">
-      <a class="btn g" href="direitos.html">Ver meus direitos <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn g" href="empresas.html" data-p="e">Ver serviços para empresas <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn g" href="direitos.html" data-p="t">Ver meus direitos <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn o" href="https://wa.me/5524999120047" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
     </div>
     <div class="pick">
@@ -541,20 +553,13 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
     <h2>Encontre o que você procura</h2>
   </div>
   <div class="go-grid">
+    <a class="gc hl rv" href="simule.html"><span class="sil" data-l="calc"></span><h3>Simule</h3><p>Calculadora de rescisão, simulador de direitos e análise de riscos.</p><span class="more">Ver ferramentas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="gc rv" href="direitos.html"><span class="sil" data-l="carteira"></span><h3>Seus direitos</h3><p>Escolha a sua situação e veja o que a lei prevê, os prazos e como funciona o atendimento.</p><span class="more">Ver meus direitos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="gc rv" href="guia.html"><span class="sil" data-l="confira"></span><h3>Guia de direitos</h3><p>Os principais temas do trabalho, em uma linha cada, com busca e base legal.</p><span class="more">Abrir o guia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="gc rv" href="empresas.html"><span class="sil" data-l="prevencao"></span><h3>Para empresas</h3><p>Prevenção, consultoria e defesa para relações de trabalho mais seguras.</p><span class="more">Ver serviços <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="gc hl rv" href="simule.html"><span class="sil" data-l="calc"></span><h3>Simule</h3><p>Calculadora de rescisão, simulador de direitos e análise de riscos.</p><span class="more">Ver ferramentas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </div></section>
 
-<section class="nums"><div class="wrap">
-  <div class="rv">
-    <p class="kick" style="color:var(--gold)">Direitos em números</p>
-    <h2>O básico que todo trabalhador deveria saber</h2>
-  </div>
-  <div class="ngrid" id="ngrid"></div>
-</div></section>
 
 <section class="tools" id="ferramentas"><div class="wrap">
   <div class="rv">
@@ -563,6 +568,15 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
     <p class="lead">Ferramentas online criadas pelo escritório para deixar a informação trabalhista mais acessível.</p>
   </div>
   <div class="tg" id="tg"></div>
+  <p class="guias-nota">Complemento das ferramentas: <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">guias em PDF com checklists, por R$ 8,90</a>.</p>
+</div></section>
+
+<section class="nums"><div class="wrap">
+  <div class="rv">
+    <p class="kick" style="color:var(--gold)">Direitos em números</p>
+    <h2>O básico que todo trabalhador deveria saber</h2>
+  </div>
+  <div class="ngrid" id="ngrid"></div>
 </div></section>
 
 <section id="sobre"><div class="wrap about">
@@ -576,7 +590,7 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
       <div><dt>Atuação</dt><dd>Advocacia trabalhista para trabalhadores e empresas</dd></div>
       <div><dt>Formação</dt><dd>Pós-graduação em Gestão e Compliance Trabalhista</dd></div>
       <div><dt>Experiência</dt><dd>Indústrias e Recursos Humanos</dd></div>
-      <div class="hl"><dt>Diferencial</dt><dd>Ferramentas online criadas por mim:<br><a href="simule.html">Calculadora de Rescisão e Simulador de Direitos <svg viewBox="0 0 24 24" class="ar" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div>
+      <div class="hl"><dt>Diferencial</dt><dd>Ferramentas online criadas por mim:<br><a href="simule.html">Calculadora de Rescisão, Simulador de Direitos e Análise de Riscos Trabalhistas <svg viewBox="0 0 24 24" class="ar" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></dd></div>
     </dl>
   </div>
 </div></section>
@@ -885,5 +899,21 @@ fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",header
 document.documentElement.classList.add('js-fx');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.3});
 document.querySelectorAll('.about .quote,.about .ficha').forEach(function(el){io.observe(el)})})();</script>
+<script>(function(){
+var H=document.documentElement,pg=location.pathname.split('/').pop()||'index.html';
+var LOJA='https://loja.allanoliveiraadv.com.br/';
+function perfil(){return H.getAttribute('data-perfil')==='e'?'e':'t'}
+function links(){var p=perfil();document.querySelectorAll('a.mg').forEach(function(a){a.href=LOJA+'?para='+(p==='e'?'empresa':'trabalhador')+'#guias'})}
+function bar(){document.querySelectorAll('.perfil-bar').forEach(function(b){var e=perfil()==='e';b.innerHTML='<span>Você está vendo o conteúdo para <b>'+(e?'empresas':'trabalhadores')+'</b>.</span><button type="button">'+(e?'Sou trabalhador':'Sou empresa')+'</button>'})}
+function definir(p){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}links();bar()}
+var dest={'empresas.html':'direitos.html','direitos.html':'empresas.html','guia.html':'empresas.html'};
+var hero=document.querySelector('.phero .wrap .back');
+if(hero){var d=document.createElement('div');d.className='perfil-bar';hero.insertAdjacentElement('afterend',d)}
+document.addEventListener('click',function(ev){var b=ev.target.closest('.perfil-bar button');if(!b)return;var n=perfil()==='e'?'t':'e';definir(n);if(dest[pg])location.href=dest[pg]});
+var aw=document.querySelector('.aw');
+if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b)definir(b.dataset.a==='e'?'e':'t')});
+ if(perfil()==='e'){var be=aw.querySelector('[data-a="e"]');if(be)be.click()}}
+links();bar();
+})();</script>
 </body>
 </html>

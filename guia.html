@@ -429,7 +429,17 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
 @media(min-width:1100px){#rolagem{left:26px;bottom:28px;transform:translateY(12px)}#rolagem.on{transform:none}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px}}
 @media print{#rolagem{display:none}}
 </style>
-<style>@media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}</style>
+<style id="perfil-css">
+@media(min-width:901px) and (max-width:1120px){.menu a.mg{display:none}}
+html[data-perfil=e] .menu a[href="direitos.html"],html[data-perfil=e] a.gc[href="direitos.html"],html[data-perfil=e] a.gc[href="guia.html"],html[data-perfil=e] .nums,html[data-perfil=e] a.tc[href*="ferramenta=rescisao"],html[data-perfil=e] a.tc[href*="ferramenta=direitos"],html[data-perfil=e] [data-p=t],
+html[data-perfil=t] .menu a[href="empresas.html"],html[data-perfil=t] a.gc[href="empresas.html"],html[data-perfil=t] a.tc[href*="ferramenta=risco"],html[data-perfil=t] [data-p=e]{display:none!important}
+.perfil-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 18px;font-size:14px;color:#c9cddb}
+.perfil-bar b{color:#fff;font-weight:600}
+.perfil-bar button{font:inherit;font-size:13.5px;font-weight:600;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;cursor:pointer}
+.perfil-bar button:hover{background:var(--gold);color:var(--navy)}
+.guias-nota{text-align:center;margin:26px 0 0;font-size:15px;color:#c9cddb}.guias-nota a{color:var(--gold);font-weight:600}
+</style>
+<script>(function(){var p=null;try{p=localStorage.getItem('perfil')}catch(e){}var pg=location.pathname.split('/').pop();if(pg==='empresas.html')p='e';else if(pg==='direitos.html'||pg==='guia.html')p='t';if(p!=='e')p='t';try{localStorage.setItem('perfil',p)}catch(e){}document.documentElement.setAttribute('data-perfil',p)})();</script>
 </head>
 <body>
 
@@ -438,7 +448,6 @@ details.hl{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(222,173,
   <div class="menu" id="menu">
     <a href="index.html">Início</a>
     <a href="direitos.html">Seus direitos</a>
-    <a href="guia.html" class="act" aria-current="page">Guia</a>
     <a href="empresas.html">Empresas</a>
     <a href="simule.html" class="mt">Ferramentas</a>
     <a class="mg" href="https://loja.allanoliveiraadv.com.br/#guias">Guias em PDF</a>
@@ -778,6 +787,22 @@ $("msg-f").addEventListener("submit",function(e){e.preventDefault();var tx=$("ms
 var h1=document.querySelector("h1"),o={tipo:"sugestao",origem:"Site · "+document.title,texto:tx,email:$("msg-em").value.trim(),pagina:location.pathname.replace(/\/acesso\/[^/]+/,"/acesso/…")};
 $("msg-ok").disabled=true;st.textContent="Enviando…";st.className="msg-st";
 fetch("https://pagamento.allanoliveiraadv.com.br/mensagem",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0;st.textContent="Recebido. Obrigado pela sugestão!";st.className="msg-st ok";$("msg-tx").value="";setTimeout(function(){d.close()},1800)}).catch(function(){$("msg-ok").disabled=false;st.textContent="Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (24) 99912-0047.";st.className="msg-st er"})});
+})();</script>
+<script>(function(){
+var H=document.documentElement,pg=location.pathname.split('/').pop()||'index.html';
+var LOJA='https://loja.allanoliveiraadv.com.br/';
+function perfil(){return H.getAttribute('data-perfil')==='e'?'e':'t'}
+function links(){var p=perfil();document.querySelectorAll('a.mg').forEach(function(a){a.href=LOJA+'?para='+(p==='e'?'empresa':'trabalhador')+'#guias'})}
+function bar(){document.querySelectorAll('.perfil-bar').forEach(function(b){var e=perfil()==='e';b.innerHTML='<span>Você está vendo o conteúdo para <b>'+(e?'empresas':'trabalhadores')+'</b>.</span><button type="button">'+(e?'Sou trabalhador':'Sou empresa')+'</button>'})}
+function definir(p){H.setAttribute('data-perfil',p);try{localStorage.setItem('perfil',p)}catch(e){}links();bar()}
+var dest={'empresas.html':'direitos.html','direitos.html':'empresas.html','guia.html':'empresas.html'};
+var hero=document.querySelector('.phero .wrap .back');
+if(hero){var d=document.createElement('div');d.className='perfil-bar';hero.insertAdjacentElement('afterend',d)}
+document.addEventListener('click',function(ev){var b=ev.target.closest('.perfil-bar button');if(!b)return;var n=perfil()==='e'?'t':'e';definir(n);if(dest[pg])location.href=dest[pg]});
+var aw=document.querySelector('.aw');
+if(aw){aw.addEventListener('click',function(ev){var b=ev.target.closest('.awb');if(b)definir(b.dataset.a==='e'?'e':'t')});
+ if(perfil()==='e'){var be=aw.querySelector('[data-a="e"]');if(be)be.click()}}
+links();bar();
 })();</script>
 </body>
 </html>
