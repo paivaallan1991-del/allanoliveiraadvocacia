@@ -566,6 +566,25 @@ html[data-escolha] body{overflow:hidden}
 </div></section>
 
 
+<section id="como"><div class="wrap">
+  <div class="rv">
+    <p class="kick">Como funciona</p>
+    <h2>Do primeiro contato à orientação</h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><span class="sil" data-l="passo1"></span><span class="num">01</span><h3>A empresa conta a situação</h3><p>Pelo WhatsApp, por e-mail ou pelas redes sociais, com o que está acontecendo ou o que precisa organizar.</p></div>
+    <div class="step rv"><span class="sil" data-l="passo2"></span><span class="num">02</span><h3>Análise da situação</h3><p>Rotinas, documentos e riscos são avaliados a partir da realidade da empresa.</p></div>
+    <div class="step rv"><span class="sil" data-l="passo3"></span><span class="num">03</span><h3>Orientação e próximos passos</h3><p>A empresa entende as opções possíveis para decidir com mais segurança.</p></div>
+  </div>
+  <p class="note">O primeiro contato não substitui a análise jurídica do caso. Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado.</p>
+
+  <div class="rv" style="margin-top:72px">
+    <p class="kick">Dúvidas rápidas</p>
+    <h2>Perguntas frequentes</h2>
+  </div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
 <section class="contact" id="contato"><div class="wrap">
   <div class="rv">
     <p class="kick" style="color:var(--gold)">Contato</p>
@@ -697,11 +716,12 @@ const N=[[30,'dias','de férias por ano, com 1/3 a mais no pagamento'],[50,'%','
 if(document.getElementById('ngrid'))document.getElementById('ngrid').innerHTML=N.map(n=>`<div class="nm"><div class="v"><span data-to="${n[0]}">${n[0]}</span><small>${n[1]}</small></div><p>${n[2]}</p></div>`).join('');
 
 const F=[
- ['Posso entrar com ação ainda trabalhando na empresa?','Sim. Durante o contrato é possível cobrar direitos dos últimos 5 anos. Cada situação deve ser avaliada com cuidado antes de qualquer decisão.'],
- ['A homologação no sindicato ainda é obrigatória?','Não. Desde a reforma trabalhista ela não é obrigatória, mas é importante conferir o termo de rescisão e os valores antes de assinar.'],
- ['Fui demitido por justa causa. Posso contestar?','Sim. A justa causa exige falta grave prevista em lei, proporcional e aplicada logo após o fato. Ela pode ser discutida na Justiça do Trabalho.'],
- ['O que é bom ter em mãos para falar do meu caso?','Carteira de trabalho, contracheques, termo de rescisão, extrato do FGTS e, se houver, registros de ponto e mensagens. Não envie documentos antes de combinar o meio adequado.'],
- ['As ferramentas digitais substituem um advogado?','Não. Elas fazem estimativas a partir dos dados que você informa e servem para você entender melhor a sua situação.']
+ ['Qual é o prazo para pagar a rescisão?','10 dias a partir do fim do contrato, para entregar os documentos e pagar as verbas rescisórias. O atraso gera multa a favor do empregado no valor de um salário dele (CLT, art. 477, §§ 6º e 8º).'],
+ ['O controle de ponto é obrigatório?','É obrigatório para estabelecimentos com mais de 20 trabalhadores (CLT, art. 74, § 2º). Mesmo quando não é exigido, o registro da jornada ajuda a empresa a se defender em um pedido de horas extras.'],
+ ['Por quanto tempo devo guardar os documentos dos empregados?','O ex-empregado tem até 2 anos depois do fim do contrato para entrar com ação e pode cobrar os últimos 5 anos. Por isso, guarde pelo menos os documentos desse período. Alguns, como os de saúde e segurança do trabalho, têm prazos de guarda maiores.'],
+ ['Um acordo feito direto com o empregado tem validade?','Para dar segurança à empresa, o acordo pode ser levado à Justiça do Trabalho para homologação, em pedido conjunto. Nesse caso, cada parte precisa ter o seu próprio advogado (CLT, arts. 855-B a 855-E).'],
+ ['A empresa pode ser processada mesmo pagando tudo em dia?','Sim. Qualquer pessoa pode entrar com ação. O que faz diferença na defesa são os documentos: recibos assinados, controles de ponto, exames médicos, fichas de entrega de EPI e advertências registradas.'],
+ ['A Análise de Riscos substitui uma consultoria?','Não. A ferramenta mostra um panorama a partir das respostas da empresa e ajuda a enxergar onde estão os pontos de atenção. Ela não substitui a análise jurídica da situação.']
 ];
 if(document.getElementById('faq'))document.getElementById('faq').innerHTML=F.map(f=>`<details class="rv"><summary>${f[0]}</summary><div class="ans">${f[1]}</div></details>`).join('');
 
