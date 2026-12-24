@@ -76,7 +76,7 @@ for a in A:
 <div><span class="meta">{meta(a)}</span></div>
 <h1>{a['titulo']}</h1>
 <p class="lead">{a['lead']}</p>
-<div class="by"><img class="face" src="/img/allan-sobre.jpg" alt="Allan Oliveira"><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{a['data']}">{dt(a['data'])}</time></span></div>
+<div class="by"><img class="face" src="/img/allan-autor.jpg" alt="Allan Oliveira"><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{a['data']}">{dt(a['data'])}</time></span></div>
 <img class="cover" src="{img}" alt="{a['alt']}" width="1080" height="668">
 </div></div></header>
 <article class="wrap"><div class="text">
