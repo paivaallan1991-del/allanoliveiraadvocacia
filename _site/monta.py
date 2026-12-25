@@ -120,7 +120,7 @@ fig=lambda s,alt,w,h:f'<figure><span class="or" aria-hidden="true"></span><img c
 from PIL import Image
 def foto(n,alt):
     w,h=Image.open(f'{OUT}/img/{n}').size;return fig('img/'+n,alt,w,h)
-d=heroi('Seus direitos,<br>sem *enrolação*',None,'Escolha o que aconteceu e veja o que a lei prevê.',None,[('O que aconteceu?','#situacao'),('Ver os prazos','#prazos')],None,foto('pg-direitos.webp','Allan Oliveira de óculos e camisa clara'))
+d=heroi('Seus direitos,<br>sem *enrolação*',None,'Escolha o que aconteceu e veja o que a lei prevê.',None,[('O que aconteceu?','#situacao'),('Ver os prazos','#prazos')],None,foto('pg-direitos-2.webp','Allan Oliveira de camisa rosa e braços cruzados'))
 d+=sit('','O que <span class="s">aconteceu</span> com você?')
 d+='<section class="navy" id="prazos"><h2>O relógio <span class="s">corre</span></h2><div class="lin"><div><i></i><b>5 anos</b><span>para trás podem ser cobrados</span></div><div><i></i><b>2 anos</b><span>para agir depois de sair</span></div></div><div class="du"><div class="gl"><h3>10 dias</h3><p>para a empresa pagar a rescisão. O atraso gera multa de um salário.</p></div><div class="gl"><h3>7 a 120 dias</h3><p>após a dispensa, para pedir o seguro-desemprego.</p></div><div class="gl"><h3>Antes de assinar</h3><p>O termo de rescisão só dá quitação aos valores escritos nele.</p></div></div><p class="ft">Constituição Federal, art. 7º, XXIX; CLT, art. 477; Lei 7.998/1990.</p></section>'
 d+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>O passo a passo está <span class="s">nos guias</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
@@ -183,7 +183,7 @@ def lista(p):
     return ''.join(f'<a{" class=pr1" if um and k==0 else ""} href="na-pratica/{x["slug"]}.html">{fo(x,"")}<span><small>{mins(x)} min de leitura</small><h2>{x["titulo"]}</h2><p>{x["linha"]}</p></span></a>' for k,x in enumerate(L))
 n+='<section class="lt" id="artigos">'+''.join(f'<div class="ar2" data-p="{p}">'+lista(p)+'</div>' for p in 'te')+'</section>'
 ld={"@context":"https://schema.org","@type":"Blog","name":"Na prática","description":desc,"url":U+"/na-pratica.html","inLanguage":"pt-BR","author":AUT}
-pagina('na-pratica.html','na-pratica',n,meta=metas('Na prática',desc,'/na-pratica.html','/img/og-allan.jpg',ld,'website'))
+pagina('na-pratica.html','na-pratica',n,meta=metas('Na prática',desc,'/na-pratica.html','/img/og-allan-2.jpg',ld,'website'))
 for k,x in enumerate(A):
     pubart=PUB(x);r='../';ct=x['cta'];path=f'/na-pratica/{x["slug"]}.html';img=f'/img/blog/{x["foto"]}.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":x['titulo'],"description":x['linha'],"image":U+img,"datePublished":x['data'],"inLanguage":"pt-BR","author":AUT,"mainEntityOfPage":U+path}
