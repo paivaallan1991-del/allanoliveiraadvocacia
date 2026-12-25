@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='5';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='6';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
