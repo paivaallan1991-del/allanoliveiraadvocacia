@@ -129,7 +129,7 @@ pagina('direitos.html','direitos',d,vivo='direitos.html')
 
 # ---------- empresas
 m=RANK[0][1]
-e=heroi(None,'Prevenir custa menos que *remediar*',None,'Veja onde a sua empresa está exposta e o que fazer.',None,[('Do que você precisa?','#situacao'),('Medir os meus riscos',SH+'?ferramenta=risco')],foto('pg-empresas.webp','Allan Oliveira de terno, braços cruzados'))
+e=heroi(None,'Prevenir custa menos que *remediar*',None,'Veja onde a sua empresa está exposta e o que fazer.',None,[('Do que você precisa?','#situacao'),('Medir os meus riscos',SH+'?ferramenta=risco')],foto('pg-empresas.webp','Allan Oliveira de terno preto e camisa branca'))
 e+=sit('','Do que a sua empresa <span class="s">precisa</span>?')
 e+='<section class="lt" style="background:var(--c2)"><h2>O que mais leva empresas à <span class="s">Justiça</span></h2><ol class="rk">'+''.join(f'<li><b>{n}</b><em>{v:,}</em><i style="--w:{v/m*100:.0f}%"></i><span>{x}</span></li>'.replace(',','.') if False else f'<li><b>{n}</b><em>{format(v,",").replace(",",".")}</em><i style="--w:{v/m*100:.0f}%"></i><span>{x}</span></li>' for n,v,x in RANK)+'</ol><p class="ft">Processos novos em que o tema aparece; um mesmo processo pode tratar de mais de um. Fonte: Tribunal Superior do Trabalho, Coordenadoria de Estatística, “Assuntos mais recorrentes nas Varas do Trabalho”, 1º/1 a 31/12/2025. Sem o item “horas extras de servidor público”, que não se aplica a empresas privadas.</p></section>'
 e+=tools()
@@ -175,9 +175,9 @@ M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novem
 dt=lambda d:f"{int(d[8:])} de {M[int(d[5:7])-1]} de {d[:4]}"
 fo=lambda x,r,lz=' loading="lazy"':f'<img src="{r}img/blog/{x["foto"]}.jpg" alt="{q(x["alt"])}" width="1080" height="668"{lz}>'
 desc='O direito do trabalho visto no dia a dia, com o que a lei diz e o que fazer.'
-n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><img class="gt" data-p="t" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de terno verde e óculos" width="100" height="100"></figure>',True)
+n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><img class="gt" data-p="t" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de blazer azul e óculos" width="100" height="100"></figure>',True)
 for k in 'te':
-    w,h=Image.open(f'{OUT}/img/pg-pratica-{k}.webp').size;n=n.replace(f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "terno verde e óculos"}" width="100" height="100"',f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "terno verde e óculos"}" width="{w}" height="{h}"')
+    w,h=Image.open(f'{OUT}/img/pg-pratica-{k}.webp').size;n=n.replace(f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="100" height="100"',f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="{w}" height="{h}"')
 def lista(p):
     L=[x for x in A if PUB(x)==p];um=len(L)%2
     return ''.join(f'<a{" class=pr1" if um and k==0 else ""} href="na-pratica/{x["slug"]}.html">{fo(x,"")}<span><small>{mins(x)} min de leitura</small><h2>{x["titulo"]}</h2><p>{x["linha"]}</p></span></a>' for k,x in enumerate(L))
@@ -188,7 +188,7 @@ for k,x in enumerate(A):
     pubart=PUB(x);r='../';ct=x['cta'];path=f'/na-pratica/{x["slug"]}.html';img=f'/img/blog/{x["foto"]}.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":x['titulo'],"description":x['linha'],"image":U+img,"datePublished":x['data'],"inLanguage":"pt-BR","author":AUT,"mainEntityOfPage":U+path}
     ou=[y for y in A[k+1:]+A[:k] if PUB(y)==pubart][:3]
-    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=2" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
+    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=3" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
 <div class="tx0" style="padding-inline:var(--x)">{fo(x,r,'').replace('<img ','<img class="cp" ')}<div class="at">
 {x['corpo']}
 <div class="sum"><h2>Em resumo</h2><ul>{''.join(f'<li>{y}</li>' for y in x['resumo'])}</ul></div>
