@@ -77,8 +77,8 @@
       try {
         var alvo = ev.target && ev.target.closest ? ev.target : null;
         if (!alvo) return;
-        var escolha = alvo.closest('#escolha button[data-v]');
-        if (escolha) return mandar('escolha', '', escolha.dataset.v === 'e' ? 'e' : 't');
+        var escolha = alvo.closest('.sw button[data-a]');
+        if (escolha) return mandar('escolha', '', escolha.dataset.a === 'e' ? 'e' : 't');
         var compra = alvo.closest('[data-buy]');
         if (compra && compra.getAttribute('href') !== '#planos') {
           var k = compra.dataset.buy;
