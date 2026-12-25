@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='6';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='7';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -45,7 +45,7 @@ def nav(pg,r):
 <div class="l" id="menu">{sw('ms')}<a href="{r}index.html"{at('inicio')}>Início</a><a data-p="t" href="{r}direitos.html"{at('direitos')}>Seus direitos</a><a data-p="e" href="{r}empresas.html"{at('empresas')}>Sua empresa</a><a class="b fx" href="{r}simule.html"{at('simule')}>Ferramentas</a><a href="{r}guia.html"{at('guia')}>Guias</a><a href="{r}na-pratica.html"{at('na-pratica','artigo')}>Na prática</a><a href="{r}index.html#sobre">Sobre mim</a><a class="b" href="#contato">Contato</a></div>
 <button id="mb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button></div><span id="pr" aria-hidden="true"></span></nav>
 '''
-VID=lambda r:f'<div class="pa vc"><div><h2>Vamos <span class="s">conversar</span>?</h2><p>Conte o que aconteceu, com as suas palavras.</p></div><a class="b" data-wa href="{WA}" {NB}>Falar pelo WhatsApp</a></div>'
+VID=lambda r:f'<div class="pa vc"><div><h2>Vamos <span class="s">conversar</span>?</h2><p>Conte o que aconteceu, com as suas palavras.</p></div><a class="b" data-wa href="{WA}" {NB}>Falar pelo WhatsApp</a><a class="b o" href="mailto:allanoliveiraadv@outlook.com">Prefiro e-mail</a></div>'
 PLAY='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.200v13.600L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>'
 EMW={'calc':794,'sim':556,'ris':715}
 def breve():
@@ -59,8 +59,8 @@ def contato(r):
     s=re.sub(r'</ol><div class="row">.*?</div>','</ol>',s,flags=re.S)
     s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img src="{r}img/contato.webp" alt="Allan Oliveira de tricô azul, mãos apoiadas" width="900" height="1105" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
     assert 'Me acompanhe' in s
-    s=s.replace('Me acompanhe','Escolha o canal')
-    return s.replace('<div class="so2" data-so></div>','<div class="so2" data-so></div><p class="ft">Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado. O primeiro contato não substitui a análise jurídica do caso.</p>')
+    # as redes ficam só no rodapé, para não repetir
+    return s.replace('<h3 class="sr">Me acompanhe</h3><div class="so2" data-so></div>','<p class="ft">Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado. O primeiro contato não substitui a análise jurídica do caso.</p>')
 def fim(pg,r):
     wa=entre('<a class="wa" data-wa','</a>');dl=entre('<dialog id="dl"','</dialog>');ft=entre('<footer>','</footer>').replace('src="img/',f'src="{r}img/')
     ft=ft.replace('As ferramentas digitais são produtos de tecnologia, separados da atuação advocatícia.','As ferramentas digitais são produtos de tecnologia, separados da atuação advocatícia, e o uso ou a compra não inclui consulta, parecer ou contratação de serviços jurídicos. A atuação profissional observa o sigilo e as normas éticas da advocacia.')
