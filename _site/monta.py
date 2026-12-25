@@ -2,13 +2,14 @@
 Artigos: _blog/artigos.py do repositório. Estilo: base.css + paginas.css. Script: novo.js."""
 import re,json,os,sys,html
 AQ=os.path.dirname(os.path.abspath(__file__));sys.dont_write_bytecode=True
-REPO=os.path.dirname(AQ);ORI=AQ+'/origem' # origem: páginas antigas, de onde saem metadados, 30 temas e textos das avaliações
+REPO=os.path.dirname(AQ);ORI=AQ+'/origem' # origem: páginas antigas, de onde saem metadados, textos das avaliações
 sys.path[:0]=[AQ,REPO+'/_blog']
 from artigos import A
 from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
-VS='1';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+from urllib.parse import quote
+VS='2';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -98,7 +99,7 @@ heroI=entre('<section class="navy hero"','</section>').replace('href="#ferrament
 tk=entre('<div class="tk"','</div></div>')
 gui=''.join(f'<div data-p="{p}"><div class="rl" id="gs{p}" tabindex="0" aria-label="Guias em PDF">'+''.join(f'<a href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}><img src="img/g-{k}.jpg" alt="Capa do guia" width="280" height="397" loading="lazy"><h3>{t}</h3></a>' for k,t,_,_ in L)+f'</div>{tira("gs"+p)}</div>' for p,L in GUIAS.items())
 home=heroI+tk+tools()+breve()
-home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Ver todos os direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
+home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Conhecer seus direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
 home+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>Guias para ler e <span class="s">guardar</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
 home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h2><div id="nm"></div></section>'
 sob=entre('<section class="eu" id="sobre">','</section>')
@@ -114,15 +115,6 @@ home+=faq(FAQ_T,' data-p="t" style="background:var(--c2)"')+faq(FAQ_E,' data-p="
 pagina('index.html','inicio',home,vivo='index.html')
 
 # ---------- seus direitos
-G=[]
-t=max(re.findall(r'<script(?: [^>]*)?>(.*?)</script>',idx,re.S),key=len);g=t[t.index("const G=["):];g=g[:g.index('\n];')]
-for m in re.finditer(r"^ \[((?:'(?:[^'\\]|\\.)*',?)+)\]",g,re.M):G.append(re.findall(r"'((?:[^'\\]|\\.)*)'",m[1]))
-W=[x for x in G if x[0]!='empresa'];assert len(W)==30 and all(len(x)==5 for x in W),len(W)
-from urllib.parse import quote
-def tema(x):
-    f=('rescisao','Calculadora de Rescisão') if x[1] in CALC else ('direitos','Simulador de Direitos') if x[1] in SIM else None
-    b=(f'<a class="b" href="{SH}?ferramenta={f[0]}" {NB}>{f[1]}</a>' if f else '')+f'<a class="b o" href="{WA}?text={quote("Olá, li no site sobre "+x[1].lower()+" e gostaria de falar com o escritório.")}" {NB}>Falar sobre isso</a>'
-    return f'<details id="{slug(x[1])}" data-c="{x[0]}"><summary><span><b>{x[1]}</b><small>{x[2]}</small></span></summary><div class="an">{x[3]}<cite>{x[4]}</cite><div class="row">{b}</div></div></details>'
 fig=lambda s,alt,w,h:f'<figure><span class="or" aria-hidden="true"></span><img class="gt" src="{s}" alt="{alt}" width="{w}" height="{h}"></figure>'
 from PIL import Image
 def foto(n,alt):
@@ -130,7 +122,6 @@ def foto(n,alt):
 d=heroi('Seus direitos,<br>sem *enrolação*',None,'Escolha o que aconteceu e veja o que a lei prevê.',None,[('O que aconteceu?','#situacao'),('Ver os prazos','#prazos')],None,foto('pg-direitos.webp','Allan Oliveira de óculos e camisa clara'))
 d+=sit('','O que <span class="s">aconteceu</span> com você?')
 d+='<section class="navy" id="prazos"><h2>O relógio <span class="s">corre</span></h2><div class="lin"><div><i></i><b>5 anos</b><span>para trás podem ser cobrados</span></div><div><i></i><b>2 anos</b><span>para agir depois de sair</span></div></div><div class="du"><div class="gl"><h3>10 dias</h3><p>para a empresa pagar a rescisão. O atraso gera multa de um salário.</p></div><div class="gl"><h3>7 a 120 dias</h3><p>após a dispensa, para pedir o seguro-desemprego.</p></div><div class="gl"><h3>Antes de assinar</h3><p>O termo de rescisão só dá quitação aos valores escritos nele.</p></div></div><p class="ft">Constituição Federal, art. 7º, XXIX; CLT, art. 477; Lei 7.998/1990.</p></section>'
-d+='<section class="lt" id="temas"><h2>Procure o seu <span class="s">tema</span></h2><div class="bu"><input id="bus" type="search" placeholder="Ex.: férias, FGTS, atestado" aria-label="Buscar um tema"></div><div class="ca" id="cat" role="group" aria-label="Assunto">'+''.join(f'<button type="button" data-c="{k}" aria-pressed="{str(k=="todos").lower()}">{n}</button>' for k,n in CATS)+'</div><div id="te30" style="margin-top:30px">'+''.join(map(tema,W))+f'<p class="vz" id="nada" hidden>Não achei esse tema. <a href="{WA}?text={quote("Olá, tenho uma dúvida trabalhista que não encontrei no site.")}" {NB}>Pergunte pelo WhatsApp</a>.</p><button class="b o" id="mais" type="button" hidden>Ver os 30 temas</button></div></section>'
 d+='<section class="navy"><h2>Direitos em <span class="s">números</span></h2><div id="nm" data-t="1"></div></section>'+faq(FAQ_T)
 pagina('direitos.html','direitos',d,vivo='direitos.html')
 

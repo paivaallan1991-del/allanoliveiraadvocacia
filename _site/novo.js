@@ -94,11 +94,8 @@ $('dl').addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=f.qu
 $('dl').addEventListener('click',e=>{if(e.target===$('dl')||e.target.closest('.fx2'))$('dl').close()});
 const psu=()=>document.querySelectorAll('.ps').forEach(p=>{const r=$(p.dataset.s),m=r.scrollWidth-r.clientWidth;p.hidden=m<8;if(m<8)return;const w=Math.max(.14,r.clientWidth/r.scrollWidth);p.style.setProperty('--w',w*100+'%');p.style.setProperty('--l',r.scrollLeft/m*(1-w)*100+'%');p.classList.toggle('ja',r.scrollLeft>30);r.classList.toggle('fim',r.scrollLeft>m-8)});
 ['fr','gst','gse','av'].forEach(i=>se(i,x=>x.addEventListener('scroll',psu,{passive:true})));addEventListener('resize',psu);addEventListener('load',psu);psu();
-/* temas de direitos: categoria, busca e link direto (#ferias, #demitido) */
-se('te30',l=>{const D=[...l.querySelectorAll('details')],n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let ct='todos',tudo=false;
-const f=()=>{const q=n($('bus').value.trim());let k=0;D.forEach(d=>{const ok=(q||ct==='todos'||d.dataset.c===ct)&&(!q||n(d.textContent).includes(q));if(ok)k++;d.hidden=!ok||(!tudo&&!q&&ct==='todos'&&k>8)});$('mais').hidden=tudo||!!q||ct!=='todos';$('nada').hidden=k>0};
-$('cat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct=b.dataset.c;[...$('cat').children].forEach(x=>x.setAttribute('aria-pressed',x===b));f()});$('bus').addEventListener('input',f);$('mais').addEventListener('click',()=>{tudo=true;f()});
-const ir=()=>{const h=location.hash.slice(1),i=S.findIndex(s=>s.k===h),d=D.find(x=>x.id===h);if(i>=0){pick(i);$('situacao').scrollIntoView()}else if(d){tudo=true;f();d.open=true;d.scrollIntoView({block:'center'})}};f();if(location.hash)setTimeout(ir,60);addEventListener('hashchange',ir)});
+/* link direto para uma situação (#demitido) */
+if(PG==='direitos'){const ir=()=>{const i=S.findIndex(s=>s.k===location.hash.slice(1));if(i>=0){pick(i);$('situacao').scrollIntoView()}};if(location.hash)setTimeout(ir,60);addEventListener('hashchange',ir)}
 /* no celular a lâmpada acende quando o rodapé passa pela tela */
 if('IntersectionObserver'in window&&!matchMedia('(hover:hover)').matches)document.querySelectorAll('.lz').forEach(x=>{let t;new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(t);if(e.isIntersecting)t=setTimeout(()=>x.classList.add('ac'),450);else x.classList.remove('ac')}),{threshold:1}).observe(x)});
 if(!rm&&'IntersectionObserver'in window){document.documentElement.classList.add('mv');
