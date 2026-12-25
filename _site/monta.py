@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='2';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='3';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -122,6 +122,7 @@ def foto(n,alt):
 d=heroi('Seus direitos,<br>sem *enrolação*',None,'Escolha o que aconteceu e veja o que a lei prevê.',None,[('O que aconteceu?','#situacao'),('Ver os prazos','#prazos')],None,foto('pg-direitos.webp','Allan Oliveira de óculos e camisa clara'))
 d+=sit('','O que <span class="s">aconteceu</span> com você?')
 d+='<section class="navy" id="prazos"><h2>O relógio <span class="s">corre</span></h2><div class="lin"><div><i></i><b>5 anos</b><span>para trás podem ser cobrados</span></div><div><i></i><b>2 anos</b><span>para agir depois de sair</span></div></div><div class="du"><div class="gl"><h3>10 dias</h3><p>para a empresa pagar a rescisão. O atraso gera multa de um salário.</p></div><div class="gl"><h3>7 a 120 dias</h3><p>após a dispensa, para pedir o seguro-desemprego.</p></div><div class="gl"><h3>Antes de assinar</h3><p>O termo de rescisão só dá quitação aos valores escritos nele.</p></div></div><p class="ft">Constituição Federal, art. 7º, XXIX; CLT, art. 477; Lei 7.998/1990.</p></section>'
+d+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>O passo a passo está <span class="s">nos guias</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
 d+='<section class="navy"><h2>Direitos em <span class="s">números</span></h2><div id="nm" data-t="1"></div></section>'+faq(FAQ_T)
 pagina('direitos.html','direitos',d,vivo='direitos.html')
 
