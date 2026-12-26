@@ -198,7 +198,7 @@ for k,x in enumerate(A):
     pubart=PUB(x);r='../';ct=x['cta'];path=f'/na-pratica/{x["slug"]}.html';img=f'/img/blog/{x["foto"]}.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":x['titulo'],"description":x['linha'],"image":U+img,"datePublished":x['data'],"inLanguage":"pt-BR","author":AUT,"mainEntityOfPage":U+path}
     ou=[y for y in A[k+1:]+A[:k] if PUB(y)==pubart][:3]
-    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=4" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
+    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=5" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
 <div class="tx0" style="padding-inline:var(--x)">{fo(x,r,'').replace('<img ','<img class="cp" ')}<div class="at">
 {x['corpo']}
 <div class="sum"><h2>Em resumo</h2><ul>{''.join(f'<li>{y}</li>' for y in x['resumo'])}</ul></div>
