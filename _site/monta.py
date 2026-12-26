@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='10';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='11';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -116,6 +116,7 @@ home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h
 sob=entre('<section class="eu" id="sobre">','</section>')
 for a_,b_ in (('Advogado trabalhista, com prática em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista, com prática em indústrias e no RH.'),('Advogado trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.')):
     assert a_ in sob;sob=sob.replace(a_,b_)
+sob=sob.replace('</div></div></section>','<div class="mvv"><div class="sw" role="group" aria-label="Missão, visão e valores">'+''.join(f'<button aria-pressed="{str(k==0).lower()}" data-m="{k}">{x}</button>' for k,x in enumerate(('Missão','Visão','Valores')))+'</div><div class="mvf" aria-live="polite">'+''.join(f'<p{"" if k==0 else " hidden"}>{x}</p>' for k,x in enumerate(('Descomplicar o <i>direito do trabalho.</i>','Pessoas <i>+ tecnologia.</i>','Clareza, ética <i>e cuidado.</i>')))+'</div></div></div></div></section>')
 home+=sob
 home+='<section class="lt" id="pratica"><div class="hd rv"><h2>A lei, na <span class="s">prática</span></h2><a class="b o" href="na-pratica.html">Ver todos os artigos</a></div><div class="np" id="np">'+''.join(f'<a data-p="{PUB(x)}" href="na-pratica/{x["slug"]}.html"><span>{x.get("curto") or CURTO.get(x["slug"],x["titulo"])}</span><i aria-hidden="true">→</i></a>' for x in A)+'</div></section>'
 idx=open(ORI+'/index.html').read()
@@ -185,7 +186,7 @@ M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novem
 dt=lambda d:f"{int(d[8:])} de {M[int(d[5:7])-1]} de {d[:4]}"
 fo=lambda x,r,lz=' loading="lazy"':f'<img src="{r}img/blog/{x["foto"]}.jpg" alt="{q(x["alt"])}" width="1080" height="668"{lz}>'
 desc='O direito do trabalho visto no dia a dia, com o que a lei diz e o que fazer.'
-n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><img class="gt" data-p="t" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de blazer azul e óculos" width="100" height="100"></figure>',True)
+n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><span class="msa" data-p="t"><img class="gt" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"></span><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de blazer azul e óculos" width="100" height="100"></figure>',True)
 for k in 'te':
     w,h=Image.open(f'{OUT}/img/pg-pratica-{k}.webp').size;n=n.replace(f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="100" height="100"',f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="{w}" height="{h}"')
 def lista(p):

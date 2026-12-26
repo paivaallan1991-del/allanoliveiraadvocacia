@@ -79,3 +79,15 @@ footer{padding-bottom:34px}nav>div:before{box-shadow:inset 0 1px 0 #ffffff8c,ins
 @media(max-width:350px){.bi{right:var(--m)}.wa{bottom:88px;width:56px;height:56px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bi{background:#1b2347}}@media(prefers-reduced-transparency:reduce){.bi{background:#1b2347}}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
+/* mesa da foto: o tampo é a própria página e vai até as bordas */
+.msa{position:relative;display:block;flex:none;animation:en 1s cubic-bezier(.2,.7,.2,1) both}.hero figure .msa img{display:block;animation:none}
+.hero:has(.msa)+section{position:relative;margin-top:-2px;background:var(--c)}
+@media(max-width:860px){html:not([data-perfil=e]) .hero.in figure:has(.msa){height:min(114vw,500px)}}
+.msa:before,.msa:after{content:"";position:absolute;top:0;bottom:0;width:1400px;background:var(--c)}
+.msa:before{right:calc(100% - 3px);clip-path:polygon(100% 87.85%,0 calc(87.85% + 192.8px),0 100%,100% 100%)}
+.msa:after{left:calc(100% - 3px);clip-path:polygon(0 74.881%,100% calc(74.881% - 192.8px),100% 100%,0 100%)}
+/* missão, visão e valores: uma frase por vez */
+.mvv{margin-top:14px;padding-top:30px;border-top:1px solid #ffffff24}.mvv .sw{margin-bottom:20px}.mvv .sw button{padding:0 18px}
+.mvf{display:grid;min-height:2.4em;font-size:clamp(30px,2.7vw,44px)}.eu .mvf p{grid-area:1/1;margin:0;font:400 1em/1.16 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:#fff;text-wrap:balance;animation:mvf .5s cubic-bezier(.2,.7,.2,1) both}.mvf p[hidden]{display:none}.mvf i{color:#dfb97f}
+@keyframes mvf{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.msa,.eu .mvf p{animation:none}}
