@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='7';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='8';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -57,10 +57,20 @@ def contato(r):
     s=entre('<section class="navy co" id="contato">','</section>')
     s=re.sub(r'<h2>.*?</h2>',lambda m:VID(r),s,count=1,flags=re.S)
     s=re.sub(r'</ol><div class="row">.*?</div>','</ol>',s,flags=re.S)
-    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img src="{r}img/contato.webp" alt="Allan Oliveira de tricô azul, mãos apoiadas" width="900" height="1105" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
+    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img data-p="t" src="{r}img/contato.webp" alt="Allan Oliveira de tricô azul, mãos apoiadas" width="900" height="1105" loading="lazy"><img data-p="e" src="{r}img/contato-e.webp" alt="Allan Oliveira de terno bege, com o celular na mão" width="900" height="1146" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
     assert 'Me acompanhe' in s
     # as redes ficam só no rodapé, para não repetir
     return s.replace('<h3 class="sr">Me acompanhe</h3><div class="so2" data-so></div>','<p class="ft">Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado. O primeiro contato não substitui a análise jurídica do caso.</p>')
+# barra de vidro do celular: segurar, deslizar e soltar na página (o movimento está em novo.js)
+BI=[('inicio','index.html','Início','','M4 11.4 12 4.800l8 6.600V19a1.200 1.200 0 0 1-1.200 1.200h-4.300v-5.400h-5v5.400H5.200A1.200 1.200 0 0 1 4 19z'),
+ ('direitos','direitos.html','Direitos','t','M12 4v16.200M8 20.200h8M4.800 7.200h14.400M4.800 7.200 2.300 13a2.700 2.700 0 0 0 5 0zM19.200 7.200 16.700 13a2.700 2.700 0 0 0 5 0z'),
+ ('empresas','empresas.html','Empresa','e','M4.800 20.200V5.400a1.400 1.400 0 0 1 1.400-1.400h7.400A1.400 1.400 0 0 1 15 5.400v14.800M15 10.200h3a1.400 1.400 0 0 1 1.400 1.400v8.600M3 20.200h18M8.300 8h3.200M8.300 12h3.200M8.300 16h3.200'),
+ ('simule','simule.html','Ferramentas','','M7.200 3.600h9.600a2 2 0 0 1 2 2v12.800a2 2 0 0 1-2 2H7.200a2 2 0 0 1-2-2V5.600a2 2 0 0 1 2-2zM8.600 7.600h6.800M8.700 12h.01M12 12h.01M15.300 12h.01M8.700 16.200h.01M12 16.200h.01M15.300 16.200h.01'),
+ ('guia','guia.html','Guias','','M12 6.600C10 5.100 7 4.700 3.600 5v13.200c3.400-.300 6.400.100 8.400 1.600 2-1.500 5-1.900 8.400-1.600V5C17 4.700 14 5.100 12 6.600zM12 6.600v13.200'),
+ ('na-pratica','na-pratica.html','Na prática','','M6.800 3.800h7.700l4.300 4.300v10.500a1.600 1.600 0 0 1-1.600 1.600H6.800a1.600 1.600 0 0 1-1.600-1.600V5.400a1.600 1.600 0 0 1 1.600-1.600zM8.700 12.200h6.600M8.700 15.800h4.400M14.300 4v4.300h4.300')]
+def barra(pg,r):
+    eu='na-pratica' if pg=='artigo' else pg
+    return '<div class="bi" id="bi" role="navigation" aria-label="Páginas"><i class="le0" aria-hidden="true"></i>'+''.join(f'<a href="{r}{h}" draggable="false"{f' data-p="{p}"' if p else ''}{' aria-current="page"' if k==eu else ''}{' class="fe"' if k=='simule' else ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg><span>{n}</span></a>' for k,h,n,p,d in BI)+'</div>'
 def fim(pg,r):
     wa=entre('<a class="wa" data-wa','</a>');dl=entre('<dialog id="dl"','</dialog>');ft=entre('<footer>','</footer>').replace('src="img/',f'src="{r}img/')
     ft=ft.replace('As ferramentas digitais são produtos de tecnologia, separados da atuação advocatícia.','As ferramentas digitais são produtos de tecnologia, separados da atuação advocatícia, e o uso ou a compra não inclui consulta, parecer ou contratação de serviços jurídicos. A atuação profissional observa o sigilo e as normas éticas da advocacia.')
@@ -69,7 +79,7 @@ def fim(pg,r):
     dk=f'<div class="sw dk" role="group" aria-label="Trocar o público"><button aria-pressed="{str(f=="t").lower()}" data-a="t">Trabalhador</button><button aria-pressed="{str(f=="e").lower()}" data-a="e">Empresa</button></div>'
     pol=entre('<template id="pol">','</template>')
     if pg=='links':wa=dk=ft=''
-    return f'''{'' if pg in('links','404') else '<a class="ct" id="ct" href="#" '+NB+'></a>'}{dk}{wa}{dl}{ft}{pol}
+    return f'''{dk}{wa}{barra(pg,r) if pg!='links' else ''}{dl}{ft}{pol}
 <script src="{r}novo.js?v={VS}"></script>
 {'' if PREV else f'<script src="{r}contador.js" defer></script>'}</body></html>
 '''
@@ -188,7 +198,7 @@ for k,x in enumerate(A):
     pubart=PUB(x);r='../';ct=x['cta'];path=f'/na-pratica/{x["slug"]}.html';img=f'/img/blog/{x["foto"]}.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":x['titulo'],"description":x['linha'],"image":U+img,"datePublished":x['data'],"inLanguage":"pt-BR","author":AUT,"mainEntityOfPage":U+path}
     ou=[y for y in A[k+1:]+A[:k] if PUB(y)==pubart][:3]
-    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=3" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
+    b=f'''<article><header class="navy at0" id="inicio"><a class="vo" href="{r}na-pratica.html">← Na prática</a><h1>{x['titulo']}</h1><p class="le">{x['lead']}</p><div class="by"><img src="{r}img/allan-autor.jpg?v=4" alt=""><span><b>Allan Oliveira</b>Advogado trabalhista, OAB/SP 514.374<br><time datetime="{x['data']}">{dt(x['data'])}</time> · {mins(x)} min de leitura</span></div></header>
 <div class="tx0" style="padding-inline:var(--x)">{fo(x,r,'').replace('<img ','<img class="cp" ')}<div class="at">
 {x['corpo']}
 <div class="sum"><h2>Em resumo</h2><ul>{''.join(f'<li>{y}</li>' for y in x['resumo'])}</ul></div>

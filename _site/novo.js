@@ -48,7 +48,7 @@ const T=[['calc','Calculadora de Rescisão','Saiu do emprego? Faça a conta.','t
 const M={calc:['rescisao',6343,'Cada verba com a <em>conta aberta</em>',['INSS, IR e FGTS','Aviso, férias e 13º','O que conferir antes de assinar']],sim:['direitos',7372,'Mais de 90 cargos, <em>cada um com suas regras</em>',['13 a 30 perguntas','O que a lei prevê','Quais provas guardar']],ris:['risco',5732,'15 perguntas viram um <em>plano de ação</em>',['Índice de 0 a 100%','Comparação com o setor','Exposição estimada']]};
 const mostra=k=>{const m=M[k];return `<div class="vt"><div class="cl" data-rel="${k}"><div><img src="${R}img/r-${m[0]}.webp" width="660" height="${m[1]}" alt="Relatório de exemplo da ferramenta, com dados fictícios" style="--t:${Math.round(m[1]/110)}s"></div></div><div class="tx"><h3>${m[2]}</h3><ul>${m[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`};
 let cur=0,tm;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const il=k=>`<svg class="il" viewBox="0 0 64 64" aria-hidden="true">${IL[k]}</svg>`,seta='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const il=k=>`<svg class="il" viewBox="0 0 64 64" aria-hidden="true">${IL[k]}</svg>`;
 const cel=()=>innerWidth<=860;
 const tool=(i,man)=>{if(!$('te'))return;cur=i;clearTimeout(tm);const L=T.map((t,k)=>[t,k]).filter(x=>x[0][3]===a),um=L.length<2;$('te').classList.toggle('um',um);
 $('tb').innerHTML=um?`<div class="uno">${il(T[i][5])}<h3>${T[i][1]}</h3><p>${T[i][2]}</p><ol><li>Responda sobre a rotina</li><li>Veja os pontos de atenção</li><li>Baixe o relatório em PDF</li></ol></div>`:L.map(([t,k])=>`<button data-i="${k}" aria-pressed="${k===i}">${il(t[5])}<h3>${t[1]}</h3>${t[2]}</button>`).join('');
@@ -62,7 +62,7 @@ const cont=i=>{const s=S[i],e=E[i];return a==='t'?[s.t,s.h,s.p,s.r,s.a,s.l]:[e[0
 const pick=i=>{[...$('fr').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const s=S[i],e=E[i],d=cont(i);
 $('rs').innerHTML=PG==='inicio'?`<h3>${d[1]}</h3><ul>${(a==='t'?C[s.k]:e[2]).map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><button class="b" data-dl="${i}">Entender melhor</button>`:`<h3>${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><p class="al">${d[4]}</p>${acoes(i)}<small>${d[5]}. Conteúdo informativo, cada caso é um caso.</small>`};
 const abre=i=>{const d=cont(i);$('db').innerHTML=`<button class="fx2" aria-label="Fechar">×</button><span class="si">${il(a==='t'?S[i].k:E[i][3])}</span><h3 id="dh">${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="al">${d[4]}</p>${acoes(i)}<small>${d[5]}. Conteúdo informativo, cada caso é um caso.</small>`;$('dl').showModal();$('dl').scrollTop=0};
-const pub=()=>{const t=T[a==='t'?0:2];if($('ct'))$('ct').href=SH+'?ferramenta='+t[4];if($('ct'))$('ct').innerHTML=`<span>${t[6]}<small>3 a 5 min · resultado na hora</small></span><i>${seta}</i>`;document.querySelectorAll('[data-wa]').forEach(x=>x.href=wl(a==='t'?'Olá, vim pelo site e gostaria de conversar sobre a minha situação no trabalho.':'Olá, vim pelo site e gostaria de conversar sobre a minha empresa.'))};
+const pub=()=>{document.querySelectorAll('[data-wa]').forEach(x=>x.href=wl(a==='t'?'Olá, vim pelo site e gostaria de conversar sobre a minha situação no trabalho.':'Olá, vim pelo site e gostaria de conversar sobre a minha empresa.'))};
 const draw=()=>{H.dataset.perfil=a;pub();document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
 se('fr',f=>{f.innerHTML=(a==='t'?S.map(s=>s.t):E.map(e=>e[0])).map((t,i)=>`<button data-i="${i}"><span class="si">${il(a==='t'?S[i].k:E[i][3])}</span>${t}</button>`).join('');f.scrollLeft=0;pick(0)});
 se('nm',n=>n.innerHTML=(n.dataset.t?NX:NU)[a].map(n=>`<div><div class="big"><span data-n="${n[0]}">${n[0]}</span><small>${n[1]}</small></div><p>${n[2]}</p></div>`).join(''));document.querySelectorAll('.rl').forEach(r=>r.scrollLeft=0)};
@@ -81,9 +81,26 @@ $('mb').addEventListener('click',()=>op(!nv.classList.contains('op')));document.
 $('menu').addEventListener('click',e=>{const l=e.target.closest('a');if(!l)return;op(false)});
 }
 let uy=0,ty;const vis=(i,t,m)=>{const x=$(i);if(!x)return false;const b=x.getBoundingClientRect();return b.top<t&&b.bottom>m};const pg=()=>{const h=document.documentElement;$('pr').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;const y=h.scrollTop,cel=1;if(Math.abs(y-uy)>6||!cel){document.querySelector('.dk').classList.toggle('vi',y>innerHeight*.7&&(!cel||y<uy)&&!['sobre','contato'].some(i=>vis(i,160,90))&&!nv.classList.contains('op'));uy=y;clearTimeout(ty);if(cel)ty=setTimeout(()=>document.querySelector('.dk').classList.remove('vi'),2600)}
-document.querySelector('.wa').classList.toggle('sm',$('contato').getBoundingClientRect().top<innerHeight*.75);
-if($('ct'))$('ct').classList.toggle('vi',y>innerHeight*.8&&!['ferramentas','situacao','contato'].some(i=>vis(i,innerHeight-60,120))&&y<h.scrollHeight-innerHeight*1.5)};if(nv&&$('contato'))addEventListener('scroll',pg,{passive:true});
+document.querySelector('.wa').classList.toggle('sm',$('contato').getBoundingClientRect().top<innerHeight*.75);};if(nv&&$('contato'))addEventListener('scroll',pg,{passive:true});
 draw();tool(a==='e'?2:0);
+/* barra de vidro do celular: toque leva à página; segurando, o botão segue o dedo e abre onde soltar */
+se('bi',b=>{const L=b.querySelector('.le0'),abas=()=>[...b.querySelectorAll('a')].filter(x=>x.offsetWidth),casa=()=>abas().find(x=>x.getAttribute('aria-current'));
+let x=0,w=0,k=1,tx=0,tw=0,tk=1,pid=null,alvo=null,raf=0,ult=0,trat=0;
+const pinta=v=>{const e=Math.min(.2,Math.abs(v)/70);L.style.width=w+'px';L.style.transform=`translateX(${x-w/2}px) scale(${k*(1+e)},${k*(1-e*.5)})`};
+const anda=t=>{const d=Math.min(40,t-ult)||16,f=1-Math.exp(-d/(pid===null?75:38)),ax=x;ult=t;x+=(tx-x)*f;w+=(tw-w)*f;k+=(tk-k)*f;const fim=Math.abs(tx-x)<.3&&Math.abs(tw-w)<.3&&Math.abs(tk-k)<.004;if(fim){x=tx;w=tw;k=tk}pinta(fim?0:(x-ax)*16/d);raf=fim?0:requestAnimationFrame(anda)};
+const move=()=>{if(rm){x=tx;w=tw;k=tk;pinta(0)}else if(!raf){ult=performance.now();raf=requestAnimationFrame(anda)}};
+const mira=(c,px)=>{alvo=c;abas().forEach(y=>y.classList.toggle('al',y===c));L.classList.toggle('on',!!c);if(!c)return;tw=c.offsetWidth;tx=px===undefined?c.offsetLeft+tw/2:px;move()};
+const volta=ja=>{tk=1;b.classList.remove('seg');const c=casa();mira(c||null);if(ja&&c){x=tx;w=tw;k=1;pinta(0)}};
+const vai=c=>{const h=c.getAttribute('href');mira(c);tk=1;move();b.classList.remove('seg');if(c===casa()&&PG!=='artigo'){scrollTo({top:0,behavior:rm?'auto':'smooth'});return}setTimeout(()=>location.href=h,rm?0:170)};
+const onde=e=>{const r=b.getBoundingClientRect(),A=abas(),p=e.clientX-r.left-b.clientLeft,ini=A[0],fim=A[A.length-1];
+if(e.clientY<r.top-90){tk=1;mira(casa()||null);alvo=null;return}
+tk=1.13;const px=Math.max(ini.offsetLeft+ini.offsetWidth/2,Math.min(fim.offsetLeft+fim.offsetWidth/2,p));mira(A.reduce((m,y)=>Math.abs(y.offsetLeft+y.offsetWidth/2-px)<Math.abs(m.offsetLeft+m.offsetWidth/2-px)?y:m),px)};
+b.addEventListener('pointerdown',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||pid!==null)return;pid=e.pointerId;b.setPointerCapture(pid);b.classList.add('seg');if(!casa()&&!alvo){x=e.clientX-b.getBoundingClientRect().left;w=50}onde(e)});
+b.addEventListener('pointermove',e=>{if(e.pointerId===pid)onde(e)});
+b.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;trat=Date.now();alvo?vai(alvo):volta()});
+b.addEventListener('pointercancel',e=>{if(e.pointerId!==pid)return;pid=null;volta()});
+b.addEventListener('click',e=>{if(e.detail&&Date.now()-trat<600)e.preventDefault()});b.addEventListener('contextmenu',e=>{if(pid!==null)e.preventDefault()});
+if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(pid===null)volta(1)});ro.observe(b);b.querySelectorAll('a').forEach(y=>ro.observe(y))}addEventListener('pageshow',()=>{pid=null;volta(1)});volta(1)});
 const RS=[['whatsapp','WhatsApp','(24) 99912-0047',WA],['instagram','Instagram','@allanoliveiraadv_','https://www.instagram.com/allanoliveiraadv_/'],['linkedin','LinkedIn','allan-paiva','https://www.linkedin.com/in/allan-paiva/'],['tiktok','TikTok','@allanoliveiraadv','https://www.tiktok.com/@allanoliveiraadv'],['threads','Threads','@allanoliveiraadv_','https://www.threads.com/@allanoliveiraadv_'],['email','E-mail','allanoliveiraadv@outlook.com','mailto:allanoliveiraadv@outlook.com']];BR.email='M3 6h18v12.500H3zM3.500 6.500 12 13.500l8.500-7';
 document.querySelectorAll('[data-so]').forEach(x=>x.innerHTML=RS.map(r=>`<a href="${r[3]}" ${lk} aria-label="${r[1]}"><i class="lg ${r[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${BR[r[0]]}"/></svg></i><span>${r[1]}<small>${r[2]}</small></span></a>`).join(''));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b)abre(+b.dataset.dl)});

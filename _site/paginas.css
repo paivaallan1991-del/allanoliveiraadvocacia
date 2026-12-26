@@ -58,3 +58,22 @@ footer{padding-bottom:34px}nav>div:before{box-shadow:inset 0 1px 0 #ffffff8c,ins
 @media(max-width:860px){.mesa img{width:min(290px,78vw);margin:26px auto -27px}.co .mesa .ps3{padding-top:52px}}
 .eu .t{gap:20px}.eu .t q{color:#fff;font-size:clamp(30px,3.3vw,56px);line-height:1.16;text-wrap:balance}.eu .t q b{font-weight:400;color:#dfb97f}.eu .ln{display:block;width:64px;height:2px;background:#dfb97f;margin:8px 0}.eu .t h2{font-size:clamp(26px,2vw,34px)}
 .vc .b.o{margin-left:12px}.co .mesa .ps3{margin-bottom:0}.mesa+.ft{margin-top:26px}@media(max-width:860px){.vc .b.o{margin:12px 0 0}}
+
+/* foto da empresa: o corpo sai de trás do cartão, então a sombra não passa da borda */
+.mesa img[data-p=e]{width:390px;margin-bottom:0;clip-path:inset(-60px -60px 0)}@media(max-width:860px){.mesa img[data-p=e]{width:min(290px,78vw)}}
+
+/* barra de vidro do celular */
+.bi{display:none}
+@media(max-width:1100px){
+.bi{--m:max(12px,50% - 270px);display:flex;position:fixed;left:var(--m);right:calc(var(--m) + 72px);bottom:14px;z-index:15;height:64px;padding:4px;border-radius:34px;color:#fff;background:linear-gradient(135deg,#2b3870c4,#141a35cc);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff24,0 14px 34px #0a0e2452;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:right .45s cubic-bezier(.2,.8,.2,1)}
+.bi a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:44px;padding:0 1px;border-radius:28px;text-decoration:none;font-size:10.5px;font-weight:500;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;position:relative;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
+.bi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.bi a,.bi svg{transition-property:transform,color}.bi .fe,.bi .al{color:#f1d6a4}.bi.seg .al svg{transform:scale(1.16)}
+.le0{position:absolute;left:0;top:4px;bottom:4px;width:60px;border-radius:28px;opacity:0;background:linear-gradient(135deg,#ffffff47,#ffffff17);border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff99,0 4px 14px #0a0e2433;transition:opacity .25s,background .25s,box-shadow .25s;will-change:transform}.le0.on{opacity:1}
+.bi.seg .le0{background:linear-gradient(135deg,#ffffff38,#ffffff0a 45%,#f1d6a42e);border-color:#ffffff80;box-shadow:inset 0 1.500px 0 #ffffffd9,inset 0 -1px 0 #f1d6a480,0 10px 26px #0a0e2466}
+.wa{right:max(12px,50% - 270px);bottom:14px;width:64px;height:64px;min-height:0;padding:0;justify-content:center;border-radius:50%}.wa span{display:none}.wa.sm+.bi{right:var(--m)}
+.bi a:focus-visible{outline:2px solid #f1d6a4;outline-offset:-3px}footer{padding-bottom:108px}}
+@media(max-width:379px){.bi{right:calc(var(--m) + 64px)}.wa{width:58px;height:58px;bottom:17px}.bi a{font-size:10.2px;letter-spacing:-.02em}}
+@media(max-width:350px){.bi{right:var(--m)}.wa{bottom:88px;width:56px;height:56px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bi{background:#1b2347}}@media(prefers-reduced-transparency:reduce){.bi{background:#1b2347}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
