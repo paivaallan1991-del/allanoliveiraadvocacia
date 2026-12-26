@@ -63,6 +63,8 @@ footer{padding-bottom:34px}nav>div:before{box-shadow:inset 0 1px 0 #ffffff8c,ins
 .mesa img[data-p=e]{width:390px;margin-bottom:0;clip-path:inset(-60px -60px 0)}@media(max-width:860px){.mesa img[data-p=e]{width:min(290px,78vw)}}
 
 /* barra de vidro do celular */
+.dz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}.dz a,.dz button{-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}.dzm,.dzc{position:absolute;left:0;top:0;z-index:1;opacity:0;pointer-events:none}.dzm{will-change:transform}.dzc{right:0;bottom:0;z-index:2}.dzc>span{position:absolute;box-sizing:border-box;align-items:center;justify-content:center;text-align:center}.dzm.dzo,.dzc.dzo{opacity:1}
+.sw.dz [aria-pressed=true]{background:none;box-shadow:none;color:#fff}.sw .dzc{color:var(--n)}.sw .dzm{border-radius:24px;background:linear-gradient(135deg,#f3dcae,#dfb97f);box-shadow:inset 0 1px 0 #fff9,0 4px 14px #0004;transition:box-shadow .25s}.sw.dzs .dzm{box-shadow:inset 0 1.5px 0 #ffffffd9,inset 0 -1px 0 #ffffff66,0 10px 26px #0a0e2466}
 .bi{display:none}
 @media(max-width:1100px){
 .bi{--m:max(12px,50% - 270px);display:flex;position:fixed;left:var(--m);right:calc(var(--m) + 72px);bottom:14px;z-index:15;height:64px;padding:4px;border-radius:34px;color:#fff;background:linear-gradient(135deg,#2b3870c4,#141a35cc);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid #ffffff4d;box-shadow:inset 0 1px 0 #ffffff80,inset 0 -1px 0 #ffffff24,0 14px 34px #0a0e2452;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:right .45s cubic-bezier(.2,.8,.2,1)}

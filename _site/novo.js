@@ -83,6 +83,37 @@ $('menu').addEventListener('click',e=>{const l=e.target.closest('a');if(!l)retur
 let uy=0,ty;const vis=(i,t,m)=>{const x=$(i);if(!x)return false;const b=x.getBoundingClientRect();return b.top<t&&b.bottom>m};const pg=()=>{const h=document.documentElement;$('pr').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;const y=h.scrollTop,cel=1;if(Math.abs(y-uy)>6||!cel){document.querySelector('.dk').classList.toggle('vi',y>innerHeight*.7&&(!cel||y<uy)&&!['sobre','contato'].some(i=>vis(i,160,90))&&!nv.classList.contains('op'));uy=y;clearTimeout(ty);if(cel)ty=setTimeout(()=>document.querySelector('.dk').classList.remove('vi'),2600)}
 document.querySelector('.wa').classList.toggle('sm',$('contato').getBoundingClientRect().top<innerHeight*.75);};if(nv&&$('contato'))addEventListener('scroll',pg,{passive:true});
 draw();tool(a==='e'?2:0);
+/* botões que deslizam: toque escolhe; segurando e arrastando, a marca segue o dedo e escolhe onde soltar */
+function desliza(b,fixo){
+if(!b||b.querySelector('.dzm'))return;
+var L=document.createElement('i'),T=document.createElement('span'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,x=0,w=0,k=1,tx=0,tw=0,tk=1,pid=null,arr=false,mov=false,x0=0,off=0,alvo=null,raf=0,ult=0,trat=0,livre=false,ux=0,ut=0,vel=0,raio=24;
+if(getComputedStyle(b).position==='static')b.style.position='relative';L.className='dzm';T.className='dzc';[L,T].forEach(function(y){y.setAttribute('aria-hidden','true');b.appendChild(y)});b.classList.add('dz');
+function itens(){return[].filter.call(b.querySelectorAll('a,button'),function(y){return y.offsetWidth})}
+function casa(){return itens().filter(function(y){return y.getAttribute('aria-pressed')==='true'||y.hasAttribute('aria-current')})[0]}
+function meio(y){return y.offsetLeft+y.offsetWidth/2}
+function perto(p){return itens().reduce(function(m,y){return Math.abs(meio(y)-p)<Math.abs(meio(m)-p)?y:m})}
+/* cópia do texto na cor de cima, recortada no formato do botão */
+function copia(){var r=b.getBoundingClientRect();T.textContent='';itens().forEach(function(y){var s=document.createElement('span'),c=getComputedStyle(y),q=y.getBoundingClientRect(),g=/grid|flex/.test(c.display)&&y.tagName==='A'&&y.querySelector('svg');s.innerHTML=y.innerHTML;['fontFamily','fontSize','fontWeight','letterSpacing','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','whiteSpace','gap','justifyItems'].forEach(function(k){s.style[k]=c[k]});s.style.lineHeight=parseFloat(c.lineHeight)/parseFloat(c.fontSize)||c.lineHeight;s.style.display=g?'grid':y.tagName==='A'?'block':'flex';s.style.left=q.left-r.left-b.clientLeft+'px';s.style.top=q.top-r.top-b.clientTop+'px';s.style.width=q.width+'px';s.style.height=q.height+'px';T.appendChild(s)})}
+function pinta(v){var e=Math.min(.12,Math.abs(v)/110);L.style.width=w+'px';var sx=k*(1+e),sy=k*(1-e*.5),h=L.offsetHeight,m=L.offsetTop+h/2;L.style.transform='translateX('+(x-w/2)+'px) scale('+sx+','+sy+')';T.style.clipPath=T.style.webkitClipPath='inset('+(m-h*sy/2)+'px '+(b.clientWidth-x-w*sx/2)+'px '+(b.clientHeight-m-h*sy/2)+'px '+(x-w*sx/2)+'px round '+raio+'px)'}
+function anda(t){var d=Math.min(40,t-ult)||16,f=1-Math.exp(-d/(arr?38:70)),ax=x;ult=t;x+=(tx-x)*f;w+=(tw-w)*f;k+=(tk-k)*f;var fim=Math.abs(tx-x)<.3&&Math.abs(tw-w)<.3&&Math.abs(tk-k)<.004;if(fim){x=tx;w=tw;k=tk}pinta(fim?0:(x-ax)*16/d);raf=fim?0:requestAnimationFrame(anda)}
+function move(){if(rm){x=tx;w=tw;k=tk;pinta(0)}else if(!raf){ult=performance.now();raf=requestAnimationFrame(anda)}}
+function mira(c,px){alvo=c;[L,T].forEach(function(y){y.classList.toggle('dzo',!!c)});if(!c)return;L.style.top=c.offsetTop+'px';L.style.height=c.offsetHeight+'px';tw=c.offsetWidth;tx=px===undefined?meio(c):px;move()}
+function volta(ja){if(ja){copia();raio=parseFloat(getComputedStyle(L).borderTopLeftRadius)||24}tk=1;b.classList.remove('dzs');var c=casa();mira(c||null);if(ja&&c){x=tx;w=tw;k=1;pinta(0)}}
+function vai(c){mira(c);tk=1;move();b.classList.remove('dzs');if(mov&&c===casa())return;setTimeout(function(){livre=true;c.click();livre=false},rm?0:170)}
+function onde(e){var r=b.getBoundingClientRect(),A=itens(),p=e.clientX-r.left-b.clientLeft-off;if(fixo&&e.clientY<r.top-90){tk=1;mira(casa()||null);alvo=null;return}
+tk=1.07;p=Math.max(meio(A[0]),Math.min(meio(A[A.length-1]),p));mira(perto(p),p)}
+function pega(e){var p=e.clientX-b.getBoundingClientRect().left-b.clientLeft;off=Math.abs(p-x)<w/2?p-x:0;arr=true;try{b.setPointerCapture(pid)}catch(z){}b.classList.add('dzs');onde(e)}
+function sai(){pid=null;arr=false}
+b.addEventListener('pointerdown',function(e){if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||pid!==null||!casa())return;pid=e.pointerId;x0=ux=e.clientX;ut=e.timeStamp;vel=0;mov=arr=false;if(fixo)pega(e)});
+b.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;if(Math.abs(e.clientX-x0)>6)mov=true;var d=e.timeStamp-ut;if(d>0){vel=vel*.4+(e.clientX-ux)/d*.6;ux=e.clientX;ut=e.timeStamp}if(arr)onde(e);else if(mov)pega(e)});
+b.addEventListener('pointerup',function(e){if(e.pointerId!==pid)return;var a=arr;if(!a){sai();return}trat=Date.now();if(!fixo&&alvo&&e.timeStamp-ut<70&&Math.abs(e.clientX-x0)>24)alvo=perto(tx+Math.max(-90,Math.min(90,vel*120)));var c=alvo;sai();c?vai(c):volta()});
+b.addEventListener('pointercancel',function(e){if(e.pointerId!==pid)return;sai();volta()});
+b.addEventListener('click',function(e){if(livre)return;var c=e.target.closest('a,button');if(e.detail&&Date.now()-trat<600){e.preventDefault();e.stopPropagation();return}if(!e.detail||e.ctrlKey||e.metaKey||e.shiftKey||e.button||!c||!b.contains(c))return;e.preventDefault();e.stopPropagation();mov=false;vai(c)},true);
+b.addEventListener('dragstart',function(e){e.preventDefault()});b.addEventListener('contextmenu',function(e){if(arr)e.preventDefault()});
+new MutationObserver(function(){if(pid===null)volta()}).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current']});
+if('ResizeObserver'in window){var ro=new ResizeObserver(function(){if(pid===null)volta(1)});ro.observe(b);[].forEach.call(b.querySelectorAll('a,button'),function(y){ro.observe(y)})}
+addEventListener('pageshow',function(){sai();volta(1)});volta(1)}
+document.querySelectorAll('.sw').forEach(x=>desliza(x));
 /* barra de vidro do celular: toque leva à página; segurando, o botão segue o dedo e abre onde soltar */
 se('bi',b=>{const L=b.querySelector('.le0'),abas=()=>[...b.querySelectorAll('a')].filter(x=>x.offsetWidth),casa=()=>abas().find(x=>x.getAttribute('aria-current'));
 let x=0,w=0,k=1,tx=0,tw=0,tk=1,pid=null,alvo=null,raf=0,ult=0,trat=0;
