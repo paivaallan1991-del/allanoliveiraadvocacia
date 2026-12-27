@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='13';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='14';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -51,7 +51,7 @@ EMW={'calc':794,'sim':556,'ris':715}
 def breve():
     V=[('t','calc','Calculadora de Rescisão','Allan Oliveira sentado, mãos juntas'),('t','sim','Simulador de Direitos','Allan Oliveira de perfil, de óculos'),('e','ris','Análise de Riscos','Allan Oliveira de terno, braços cruzados')]
     AV={'calc':'calculadora','sim':'simulador','ris':'riscos'}
-    um=lambda k,n,alt:f'<a class="ev ev-{k}" href="video/{AV[k]}.mp4" data-vd="{n}" aria-label="Assistir ao vídeo: {n}"><img src="img/em-{k}.webp" alt="{alt}" width="{EMW[k]}" height="{1000 if k=="ris" else 900}">{PLAY}<div><h3>{n}</h3><p>Como usar e ler o resultado</p></div></a>'
+    um=lambda k,n,alt:f'<a class="ev ev-{k}" href="video/{AV[k]}.mp4" data-vd="{n}" aria-label="Assistir ao vídeo: {n}"><img src="img/em-{k}.webp" alt="{alt}" width="{EMW[k]}" height="{1000 if k=="ris" else 900}"><span class="vt">{PLAY}<b>Vídeo</b></span><div><h3>{n}</h3><p>Como usar e ler o resultado</p><span class="vb">Assista ao vídeo<i>1 minuto</i></span></div></a>'
     return '<section class="lt" id="videos"><div class="hd"><h2><span data-p="t">Eu te mostro <span class="s">como usar</span></span><span data-p="e">Eu mostro <span class="s">como usar</span></span></h2></div>'+''.join(f'<div class="evs" data-p="{p}">'+''.join(um(k,n,a) for q,k,n,a in V if q==p)+'</div>' for p in 'te')+'</section>'
 LAMPADA='<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle class="hl" cx="16" cy="13" r="12"/><path class="vi" d="M11.500 20.500c0-2-3-3.700-3-7.700a7.500 7.500 0 0 1 15 0c0 4-3 5.700-3 7.700z"/><path class="fi" d="M13.600 13.200l2.400 2.300 2.400-2.300M16 15.500v5"/><path class="so1" d="M12.500 23.700h7M13.600 26.700h4.800"/></svg>'
 def contato(r):
