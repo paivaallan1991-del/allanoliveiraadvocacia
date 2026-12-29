@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='17';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='18';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -109,7 +109,14 @@ sit=lambda id0,h2:f'<section class="lt" id="direitos"><h2>{h2}</h2>'+entre('<div
 i0=c.index('<section class="navy hero"')
 heroI=entre('<section class="navy hero"','</section>').replace('href="#ferramentas"','href="simule.html"')
 tk=entre('<div class="tk"','</div></div>')
-gui=''.join(f'<div data-p="{p}"><div class="rl" id="gs{p}" tabindex="0" aria-label="Guias em PDF">'+''.join(f'<a href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}><img src="img/g-{k}.jpg" alt="Capa do guia" width="280" height="397" loading="lazy"><h3>{t}</h3></a>' for k,t,_,_ in L)+f'</div>{tira("gs"+p)}</div>' for p,L in GUIAS.items())
+def guias(p,L):
+    # um guia por vez na capa; a lista (computador) ou os pontos (celular) acompanham
+    u=f'href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}'
+    v=''.join(f'<a class="gdd{" on" if i==0 else ""}" {u}{"" if i==0 else " aria-hidden=true tabindex=-1"}><img src="img/g-{k}.jpg" alt="Capa do guia {t}" width="280" height="397" loading="lazy"><span><small>Guia em PDF</small><h3>{t}</h3><p>{d}</p><em class="b">Ver o guia</em></span></a>' for i,(k,t,d,_) in enumerate(L))
+    n=''.join(f'<a {u}{" class=ag" if i==0 else ""}><span>{x[1]}</span><i aria-hidden="true">→</i></a>' for i,x in enumerate(L))
+    o=''.join(f'<button aria-label="Guia {x[1]}" aria-pressed="{str(i==0).lower()}"></button>' for i,x in enumerate(L))
+    return f'<div class="gd" data-p="{p}"><div class="gdv">{v}</div><div class="np">{n}</div><div class="avd">{o}</div></div>'
+gui=''.join(guias(p,L) for p,L in GUIAS.items())
 home=heroI+tk+tools()+breve()
 home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Conhecer seus direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
 home+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>Guias para ler e <span class="s">guardar</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
