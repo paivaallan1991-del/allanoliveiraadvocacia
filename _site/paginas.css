@@ -187,3 +187,19 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 @media(max-width:860px){.te:not(.um) .tb{gap:10px;padding:20px 14px 24px}.te:not(.um) .tb button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px}.te:not(.um) .tb button svg.il{width:46px;height:46px;padding:7px;border-radius:15px}.te:not(.um) .tb h3{font-size:21px!important;align-self:auto;margin:2px 0 0}.te:not(.um) .tb button span{font-size:14px;line-height:1.35}.te:not(.um) .sg{padding:24px 20px 26px;gap:20px}.te:not(.um) .cl{height:350px;width:min(100%,250px)}.te:not(.um) .vt ul{display:none}@keyframes rel2{to{transform:translateY(calc(-100% + 330px))}}}
 .pq{margin:12px 0 0;font-size:18px;line-height:1.45;color:#fff;opacity:.9}
 @media(max-width:860px){.pq{order:-1;margin:-12px 0 0;padding:0 6px;font-size:16px}.te:not(.um) .tb h3{font-size:20px!important;line-height:1.2;text-wrap:balance}.te:not(.um) .tb button{justify-content:flex-start}}
+/* início: situação, resposta e demonstração da ferramenta em um cartão só */
+.lzs{display:flex;gap:26px}.aco a.lz{display:inline-flex;align-items:center}
+#dm p{margin:0;font-size:14px;line-height:1.5;color:#fff;opacity:.92}#dm p b{display:block;font:400 22px/1.25 "Playfair Display",serif;color:#f1d6a4}
+#dm .cl{display:block;appearance:none;text-align:left;font:inherit;overflow:hidden}
+.mv #dm .cl img{animation-name:rel3}
+@media(min-width:861px){[data-pg=inicio] .sit{grid-template-columns:minmax(0,.92fr) minmax(0,1.1fr) minmax(0,.86fr)}
+[data-pg=inicio] #fr button{font-size:21px}[data-pg=inicio] #rs{padding:34px clamp(22px,2.8vw,44px)}[data-pg=inicio] #rs h3{font-size:clamp(28px,2.5vw,36px)}
+[data-pg=inicio] .aco{flex-direction:column;align-items:flex-start;gap:8px}
+#dm{padding:34px 28px 0 0;display:flex;flex-direction:column;gap:18px;overflow:hidden}#dm .cl{flex:1;width:100%;height:auto;min-height:0;margin-bottom:-30px;contain:size}
+@keyframes rel3{to{transform:translateY(calc(-100% + 480px))}}}
+@media(min-width:861px) and (max-width:1080px){[data-pg=inicio] .sit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#dm{display:none}}
+@media(max-width:860px){.aco .b{margin:0}.lzs{width:100%;justify-content:space-around;gap:10px}
+[data-pg=inicio] #rs{padding-bottom:14px}
+#dm{border-top:1px solid #ffffff2e;padding:22px 22px 0;text-align:center}#dm .cl{width:min(100%,260px);height:270px;margin:16px auto -34px}
+@keyframes rel3{to{transform:translateY(calc(-100% + 230px))}}}
+.aco .lz{white-space:nowrap}@media(max-width:380px){.lzs{gap:6px}.aco .lz{font-size:14px}#dm p b{font-size:20px}#dm p{font-size:13px}}
