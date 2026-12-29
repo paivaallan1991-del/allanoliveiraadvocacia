@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='22';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='23';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -117,7 +117,8 @@ def guias(p,L):
     o=''.join(f'<button aria-label="Guia {x[1]}" aria-pressed="{str(i==0).lower()}"></button>' for i,x in enumerate(L))
     return f'<div class="gd" data-p="{p}"><div class="gdv">{v}</div><div class="np">{n}</div><div class="avd">{o}</div></div>'
 gui=''.join(guias(p,L) for p,L in GUIAS.items())
-home=heroI+tk+'<section class="tl" id="direitos"><h2>'+re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]+'</h2><p class="tq"><span data-p="t">Toque na sua situação e veja o que fazer.</span><span data-p="e">Toque no que você precisa e veja o que fazer.</span></p><div id="situacao"><div class="esc" id="esc"></div></div></section>'+breve()
+home=heroI+tk+tools()+breve()
+home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Conhecer seus direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
 home+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>Guias para ler e <span class="s">guardar</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
 home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h2><div id="nm"></div></section>'
 sob=entre('<section class="eu" id="sobre">','</section>')
