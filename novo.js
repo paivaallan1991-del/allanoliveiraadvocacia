@@ -57,17 +57,32 @@ se('sg',x=>x.addEventListener('click',e=>{const b=e.target.closest('[data-rel]')
 const NU={t:[[10,'dias','para receber a rescisão'],[50,'%','a mais na hora extra'],[90,'dias','de aviso prévio, no máximo']],e:[[10,'dias','para pagar a rescisão'],[20,'todo mês','é o dia de depositar o FGTS'],[5,'anos','de verbas em um processo']]};
 const NX={t:[[30,'dias','de férias por ano, com 1/3 a mais'],[50,'%','a mais na hora extra, no mínimo'],[40,'%','de multa do FGTS na dispensa sem justa causa'],[8,'%','do salário vai para o FGTS todo mês'],[90,'dias','é o limite do aviso prévio'],[120,'dias','de licença-maternidade, no mínimo']],e:[[3,'mil reais','de multa por empregado sem registro (800 reais para ME e EPP)'],[20,'do mês','é o dia de depositar o FGTS'],[10,'dias','para pagar a rescisão'],[1,'salário','de multa se a rescisão atrasar'],[5,'a 15%','dos cargos que exigem formação são para aprendizes'],[5,'anos','de verbas podem ser cobrados em um processo']]};
 const WA='https://wa.me/5524999120047',wl=t=>WA+'?text='+encodeURIComponent(t);
-const acoes=(i)=>{const s=S[i],e=E[i],t=a==='t',f=t?T[/Calculadora/.test(s.tool||'')?0:1]:T[2],q=t?s.t:e[0];return `<div class="row"><a class="b" href="${SH}?ferramenta=${f[4]}" ${lk}>${f[1]}</a><a class="b o" href="${wl(t?`Olá, li no site sobre "${q}" e gostaria de conversar.`:`Olá, sou de uma empresa e li no site sobre "${q}". Gostaria de conversar.`)}" ${lk}>Falar sobre isso</a></div>`};
+/* a ferramenta certa para cada situação */
+const ferr=i=>a==='t'?T[/Calculadora/.test(S[i].tool||'')?0:1]:T[2];
+const acoes=(i)=>{const s=S[i],e=E[i],t=a==='t',f=ferr(i),q=t?s.t:e[0];return `<div class="row"><a class="b" href="${SH}?ferramenta=${f[4]}" ${lk}>${f[1]}</a><a class="b o" href="${wl(t?`Olá, li no site sobre "${q}" e gostaria de conversar.`:`Olá, sou de uma empresa e li no site sobre "${q}". Gostaria de conversar.`)}" ${lk}>Falar sobre isso</a></div>`};
 const cont=i=>{const s=S[i],e=E[i];return a==='t'?[s.t,s.h,s.p,s.r,s.a,s.l]:[e[0],e[1],e[4],e[5],e[6],e[7]]};
 const pick=i=>{[...$('fr').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const s=S[i],e=E[i],d=cont(i);
-$('rs').innerHTML=PG==='inicio'?`<h3>${d[1]}</h3><ul>${(a==='t'?C[s.k]:e[2]).map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><button class="b" data-dl="${i}">Entender melhor</button>`:`<h3>${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><p class="al">${d[4]}</p>${acoes(i)}<small>${d[5]}. Conteúdo informativo, cada caso é um caso.</small>`};
+$('rs').innerHTML=PG==='inicio'?`<i class="tp"></i><h3>${d[1]}</h3><ul>${(a==='t'?C[s.k]:e[2]).map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><div class="aco"><a class="b" href="${SH}?ferramenta=${ferr(i)[4]}" ${lk}>${ferr(i)[6]||'Simular meus direitos'}</a><button class="lz" data-dl="${i}">Entender melhor</button></div>`:`<h3>${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul><p class="al">${d[4]}</p>${acoes(i)}<small>${d[5]}. Conteúdo informativo, cada caso é um caso.</small>`};
 const abre=i=>{const d=cont(i);$('db').innerHTML=`<button class="fx2" aria-label="Fechar">×</button><span class="si">${il(a==='t'?S[i].k:E[i][3])}</span><h3 id="dh">${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="al">${d[4]}</p>${acoes(i)}<small>${d[5]}. Conteúdo informativo, cada caso é um caso.</small>`;$('dl').showModal();$('dl').scrollTop=0};
 const pub=()=>{document.querySelectorAll('[data-wa]').forEach(x=>x.href=wl(a==='t'?'Olá, vim pelo site e gostaria de conversar sobre a minha situação no trabalho.':'Olá, vim pelo site e gostaria de conversar sobre a minha empresa.'))};
 const draw=()=>{H.dataset.perfil=a;pub();document.querySelectorAll('.sw button[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
-se('fr',f=>{f.innerHTML=(a==='t'?S.map(s=>s.t):E.map(e=>e[0])).map((t,i)=>`<button data-i="${i}"><span class="si">${il(a==='t'?S[i].k:E[i][3])}</span>${t}</button>`).join('');f.scrollLeft=0;pick(0)});
+se('fr',f=>{f.innerHTML=(a==='t'?S.map(s=>s.t):E.map(e=>e[0])).map((t,i)=>`<button data-i="${i}"><span class="si">${il(a==='t'?S[i].k:E[i][3])}</span>${t}</button>`).join('');f.scrollLeft=0;pick(0);if(PG==='inicio')alto()});
 se('nm',n=>n.innerHTML=(n.dataset.t?NX:NU)[a].map(n=>`<div><div class="big"><span data-n="${n[0]}">${n[0]}</span><small>${n[1]}</small></div><p>${n[2]}</p></div>`).join(''));document.querySelectorAll('.rl').forEach(r=>r.scrollLeft=0)};
 document.querySelectorAll('[data-il]').forEach(x=>x.innerHTML=il(x.dataset.il));
-se('fr',f=>f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);if(PG!=='inicio'&&cel())$('rs').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}));
+/* página inicial: as situações passam sozinhas. A linha dourada é o relógio: quando enche, vem a próxima.
+   Tocar, arrastar ou usar o teclado encerra o automático; ele volta quando a seção sai da tela e aparece de novo */
+const meio=b=>{const f=$('fr');if(cel())f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:rm?'auto':'smooth'})};
+const solo=v=>{$('situacao').classList.toggle('au',v&&!rm);$('rs').setAttribute('aria-live',v&&!rm?'off':'polite')};
+const prox=()=>{const L=[...$('fr').children],n=(L.findIndex(b=>b.getAttribute('aria-pressed')==='true')+1)%L.length;pick(n);meio(L[n])};
+/* reserva a altura da maior resposta, para a página não pular a cada troca */
+const alto=()=>{const L=[...$('fr').children],n=Math.max(0,L.findIndex(b=>b.getAttribute('aria-pressed')==='true')),q=$('rs');q.style.minHeight='';let h=0;L.forEach((_,k)=>{pick(k);h=Math.max(h,q.offsetHeight)});q.style.minHeight=h+'px';pick(n)};
+if(PG==='inicio')se('situacao',x=>{const s=document.createElement('button');s.className='px';s.setAttribute('aria-label','Próxima situação');s.innerHTML='<i>→</i>';x.querySelector('.fw').append(s);
+s.addEventListener('click',()=>{prox();solo(false)});
+$('rs').addEventListener('animationend',e=>{if(e.target.className==='tp')prox()});
+['pointerdown','keydown'].forEach(e=>x.addEventListener(e,()=>solo(false)));$('fr').addEventListener('wheel',()=>solo(false),{passive:true});
+new IntersectionObserver(e=>solo(e[e.length-1].isIntersecting),{threshold:.45}).observe(x);
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;alto()}});document.fonts&&document.fonts.ready.then(alto)});
+se('fr',f=>f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);if(PG==='inicio'){meio(b);solo(false)}if(PG!=='inicio'&&cel())$('rs').scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}));
 /* páginas de um público só: trocar leva à página do outro */
 const go=v=>{if(v===a)return;guarda(v);if(FIXO){location.href=R+(PG==='direitos'?'empresas.html':PG==='empresas'?'direitos.html':'na-pratica.html');return}const f=()=>{a=v;se('te',x=>x.classList.remove('st'));draw();tik();tool(a==='e'?2:0);psu();scrollTo({top:0,behavior:'instant'})};if(document.startViewTransition&&!rm)document.startViewTransition(f);else f()};document.querySelectorAll('.sw').forEach(x=>x.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){op(false);go(b.dataset.a)}}));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(b){const r=$(b.dataset.rl);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'})}});
@@ -80,7 +95,7 @@ if(nv){
 $('mb').addEventListener('click',()=>op(!nv.classList.contains('op')));document.addEventListener('keydown',e=>{if(e.key==='Escape')op(false)});
 $('menu').addEventListener('click',e=>{const l=e.target.closest('a');if(!l)return;op(false)});
 }
-let uy=0,ty;const vis=(i,t,m)=>{const x=$(i);if(!x)return false;const b=x.getBoundingClientRect();return b.top<t&&b.bottom>m};const pg=()=>{const h=document.documentElement;$('pr').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;const y=h.scrollTop,cel=1;if(Math.abs(y-uy)>6||!cel){document.querySelector('.dk').classList.toggle('vi',y>innerHeight*.7&&(!cel||y<uy)&&!['sobre','contato'].some(i=>vis(i,160,90))&&!nv.classList.contains('op'));uy=y;clearTimeout(ty);if(cel)ty=setTimeout(()=>document.querySelector('.dk').classList.remove('vi'),2600)}
+let uy=0,ty;const vis=(i,t,m)=>{const x=$(i);if(!x)return false;const b=x.getBoundingClientRect();return b.top<t&&b.bottom>m};const pg=()=>{const h=document.documentElement;$('pr').style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`;const y=h.scrollTop,cel=1;if(Math.abs(y-uy)>6||!cel){document.querySelector('.dk').classList.toggle('vi',y>innerHeight*.7&&(!cel||y<uy)&&!['sobre','contato',...PG==='inicio'?['situacao']:[]].some(i=>vis(i,i==='situacao'?innerHeight*.5:160,90))&&!nv.classList.contains('op'));uy=y;clearTimeout(ty);if(cel)ty=setTimeout(()=>document.querySelector('.dk').classList.remove('vi'),2600)}
 document.querySelector('.wa').classList.toggle('sm',$('contato').getBoundingClientRect().top<innerHeight*.75);};if(nv&&$('contato'))addEventListener('scroll',pg,{passive:true});
 draw();tool(a==='e'?2:0);
 /* botões que deslizam: toque escolhe; segurando e arrastando, a marca segue o dedo e escolhe onde soltar */
@@ -113,7 +128,6 @@ b.addEventListener('dragstart',function(e){e.preventDefault()});b.addEventListen
 new MutationObserver(function(){if(pid===null)volta()}).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current']});
 if('ResizeObserver'in window){var ro=new ResizeObserver(function(){if(pid===null)volta(1)});ro.observe(b);[].forEach.call(b.querySelectorAll('a,button'),function(y){ro.observe(y)})}
 addEventListener('pageshow',function(){sai();volta(1)});volta(1)}
-document.querySelectorAll('.mvv').forEach(v=>v.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;v.querySelectorAll('[data-m]').forEach(y=>y.setAttribute('aria-pressed',y===b));v.querySelectorAll('.mvf p').forEach((p,i)=>p.hidden=i!=b.dataset.m)}));
 document.querySelectorAll('.sw').forEach(x=>desliza(x));
 /* barra de vidro do celular: toque leva à página; segurando, o botão segue o dedo e abre onde soltar */
 se('bi',b=>{const L=b.querySelector('.le0'),abas=()=>[...b.querySelectorAll('a')].filter(x=>x.offsetWidth),casa=()=>abas().find(x=>x.getAttribute('aria-current'));
