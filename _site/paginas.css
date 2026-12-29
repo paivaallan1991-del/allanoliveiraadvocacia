@@ -123,54 +123,9 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 @keyframes enche{from{background-size:0 100%}}
 @media(prefers-reduced-motion:reduce){.gira .avd [aria-pressed=true]:before{animation:none}}
 
-/* página inicial: a escolha e a resposta em um cartão só, ligadas por uma seta */
-[data-pg=inicio] .sit{gap:0;margin-top:34px;border-radius:32px;overflow:clip;background:linear-gradient(140deg,#33427a,#1d2650 55%,#141a35);box-shadow:0 30px 70px #141a3540}
-[data-pg=inicio] #rs{position:relative;top:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
-[data-pg=inicio] #fr [aria-pressed=true]:after{content:"";position:absolute;width:20px;height:20px;background:#d9b073;border-radius:4px;transform:rotate(45deg)}
-[data-pg=inicio] #fr button{position:relative}
-@media(min-width:861px){
-[data-pg=inicio] .sit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;border:1px solid #ffffff4d}
-[data-pg=inicio] .fw{background:#fffdf8;padding:18px 0 18px 18px}
-[data-pg=inicio] #fr{align-items:stretch;gap:2px}
-[data-pg=inicio] #fr button{font-size:25px;padding:6px 22px 6px 8px;border-radius:20px 0 0 20px}
-[data-pg=inicio] #fr button:hover{transform:none;background:#141a350d}
-[data-pg=inicio] #fr [aria-pressed=true],[data-pg=inicio] #fr [aria-pressed=true]:hover{border-radius:20px 0 0 20px;background:linear-gradient(135deg,#f1d6a4,#d9b073)}
-[data-pg=inicio] #fr [aria-pressed=true]:after{right:-10px;top:calc(50% - 10px)}
-[data-pg=inicio] #fr .si{width:46px;height:46px;border-radius:15px}
-[data-pg=inicio] .fw .ps{display:none}
-[data-pg=inicio] .fw,[data-pg=inicio] #fr{overflow:visible;position:relative;z-index:1}
-[data-pg=inicio] #rs{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(34px,4vw,60px)}
-[data-pg=inicio] #rs ul{width:100%}[data-pg=inicio] #rs h3{font-size:clamp(34px,3.2vw,46px)}
-}
-@media(max-width:860px){
-[data-pg=inicio] .sit{margin-top:24px;border-radius:28px}
-[data-pg=inicio] .fw{width:100%;min-width:0;border-bottom:1px solid #ffffff2e}
-[data-pg=inicio] .fw .ps{display:none}
-[data-pg=inicio] #fr{gap:8px;padding:18px 18px 30px;scroll-padding:18px;position:relative}
-[data-pg=inicio] #fr button{width:auto;min-height:52px;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:5px 18px 5px 6px;border-radius:26px;white-space:nowrap;font-size:16px;color:#fff;background:#ffffff1a;border-color:#ffffff40;box-shadow:none}
-[data-pg=inicio] #fr [aria-pressed=true]{color:var(--n);background:linear-gradient(135deg,#f1d6a4,#d9b073);border-color:#0000}
-[data-pg=inicio] #fr [aria-pressed=true]:after{left:calc(50% - 9px);bottom:-7px;width:18px;height:18px;z-index:-1;background:#e5c38b}
-[data-pg=inicio] #fr .si{width:40px;height:40px;padding:7px;border-radius:50%}
-[data-pg=inicio] #rs{padding:22px 22px 24px}[data-pg=inicio] #rs h3{font-size:30px}
-[data-pg=inicio] #rs ul{margin:16px 0 20px;font-size:17px}[data-pg=inicio] #rs li{padding:12px 0}
-}
-.tp{position:absolute;left:0;top:-1px;height:3px;width:100%;background:linear-gradient(90deg,#d9b073,#f1d6a4);transform:scaleX(0);transform-origin:0 0}
-.au .tp{animation:tempo 4.5s linear both}
-@media(hover:hover){.au:hover .tp{animation-play-state:paused}}
-@keyframes tempo{to{transform:none}}
-.px{display:none}
-@media(max-width:860px){[data-pg=inicio] .fw{position:relative}
-.px{display:grid;place-items:center;position:absolute;z-index:3;right:16px;bottom:-22px;width:44px;height:44px;border-radius:50%;border:1px solid #f1d6a4a6;background:#1d2650;color:#f1d6a4;font:500 20px/1 Poppins;cursor:pointer;box-shadow:0 6px 18px #0006}
-.px i{font-style:normal;transform:translateX(-2px)}.au .px i{animation:vai 1.6s ease-in-out infinite}}
 /* sobre: a frase fecha a seção, com os valores como assinatura */
 [data-pg=inicio] .eu q{display:block;margin-top:34px;padding-top:34px;border-top:1px solid #ffffff24;font-size:clamp(28px,2.9vw,42px);line-height:1.22;text-wrap:balance}
 .vlr{margin-top:22px!important;font-size:16px!important;letter-spacing:.02em;color:var(--g)}
-@keyframes vai{0%,to{transform:translateX(-3px)}50%{transform:translateX(3px)}}
-/* a ferramenta em destaque; a explicação como link discreto */
-.aco{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
-.aco .lz{border:0;background:none;color:#fff;opacity:.85;font:400 15px Poppins;text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:0;cursor:pointer}
-@media(max-width:860px){.aco{flex-direction:column;gap:4px}.aco .b{width:100%}}
-@media(min-width:861px){[data-pg=inicio] .fw{border-radius:31px 0 0 31px}}
 /* ferramentas: a pergunta, as duas escolhas e a demonstração no mesmo cartão */
 .te:not(.um){display:block;position:relative;isolation:isolate;overflow:clip;border-radius:32px;background:linear-gradient(150deg,#2b3870,#1b2347 55%,#141a35);box-shadow:0 30px 70px #141a3547;color:#fff}
 .te:not(.um) .tb{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:26px 30px 30px;border-bottom:1px solid #ffffff26}
@@ -187,19 +142,15 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 @media(max-width:860px){.te:not(.um) .tb{gap:10px;padding:20px 14px 24px}.te:not(.um) .tb button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px}.te:not(.um) .tb button svg.il{width:46px;height:46px;padding:7px;border-radius:15px}.te:not(.um) .tb h3{font-size:21px!important;align-self:auto;margin:2px 0 0}.te:not(.um) .tb button span{font-size:14px;line-height:1.35}.te:not(.um) .sg{padding:24px 20px 26px;gap:20px}.te:not(.um) .cl{height:350px;width:min(100%,250px)}.te:not(.um) .vt ul{display:none}@keyframes rel2{to{transform:translateY(calc(-100% + 330px))}}}
 .pq{margin:12px 0 0;font-size:18px;line-height:1.45;color:#fff;opacity:.9}
 @media(max-width:860px){.pq{order:-1;margin:-12px 0 0;padding:0 6px;font-size:16px}.te:not(.um) .tb h3{font-size:20px!important;line-height:1.2;text-wrap:balance}.te:not(.um) .tb button{justify-content:flex-start}}
-/* início: situação, resposta e demonstração da ferramenta em um cartão só */
-.lzs{display:flex;gap:26px}.aco a.lz{display:inline-flex;align-items:center}
-#dm p{margin:0;font-size:14px;line-height:1.5;color:#fff;opacity:.92}#dm p b{display:block;font:400 22px/1.25 "Playfair Display",serif;color:#f1d6a4}
-#dm .cl{display:block;appearance:none;text-align:left;font:inherit;overflow:hidden}
-.mv #dm .cl img{animation-name:rel3}
-@media(min-width:861px){[data-pg=inicio] .sit{grid-template-columns:minmax(0,.92fr) minmax(0,1.1fr) minmax(0,.86fr)}
-[data-pg=inicio] #fr button{font-size:21px}[data-pg=inicio] #rs{padding:34px clamp(22px,2.8vw,44px)}[data-pg=inicio] #rs h3{font-size:clamp(28px,2.5vw,36px)}
-[data-pg=inicio] .aco{flex-direction:column;align-items:flex-start;gap:8px}
-#dm{padding:34px 28px 0 0;display:flex;flex-direction:column;gap:18px;overflow:hidden}#dm .cl{flex:1;width:100%;height:auto;min-height:0;margin-bottom:-30px;contain:size}
-@keyframes rel3{to{transform:translateY(calc(-100% + 480px))}}}
-@media(min-width:861px) and (max-width:1080px){[data-pg=inicio] .sit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#dm{display:none}}
-@media(max-width:860px){.aco .b{margin:0}.lzs{width:100%;justify-content:space-around;gap:10px}
-[data-pg=inicio] #rs{padding-bottom:14px}
-#dm{border-top:1px solid #ffffff2e;padding:22px 22px 0;text-align:center}#dm .cl{width:min(100%,260px);height:270px;margin:16px auto -34px}
-@keyframes rel3{to{transform:translateY(calc(-100% + 230px))}}}
-.aco .lz{white-space:nowrap}@media(max-width:380px){.lzs{gap:6px}.aco .lz{font-size:14px}#dm p b{font-size:20px}#dm p{font-size:13px}}
+/* início: todas as situações à vista */
+.tq{font-size:19px;margin:16px 0 0}
+.esc{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.esc button{flex:1 1 30%;display:flex;align-items:center;gap:16px;min-height:88px;padding:14px 22px 14px 16px;border:1px solid #fffffff2;border-radius:24px;background:#fffdf8;color:var(--n);text-align:left;cursor:pointer;box-shadow:0 10px 26px #141a351f;transition:transform .25s,box-shadow .25s}
+.esc button:hover{transform:translateY(-3px);box-shadow:0 18px 36px #141a3533}
+.esc .si{flex:none;width:56px;height:56px;padding:9px;border-radius:18px;background:linear-gradient(140deg,#26315c,#141a35)}
+.esc b{flex:1;font:400 23px/1.2 "Playfair Display",serif}.esc i{font-style:normal;font-size:20px;color:#8a5f22}
+@media(max-width:860px){.tq{font-size:17px}.esc{gap:10px;margin-top:22px}.esc button{flex:1 1 44%;min-height:76px;gap:10px;padding:10px 12px 10px 10px;border-radius:20px}.esc .si{width:42px;height:42px;padding:7px;border-radius:14px}.esc b{font:500 15px/1.3 Poppins}.esc i{display:none}}
+/* janela da situação: ferramenta, consulta e, só para quem quiser, a explicação */
+.cam{display:flex;flex-wrap:wrap;gap:12px}.cam .b{flex:1 1 220px;justify-content:center;text-align:center;margin:0}
+.ent{margin-top:22px;border-top:1px solid #ffffff2b}.ent summary{padding:16px 0;cursor:pointer;color:#f1d6a4;font-weight:500;min-height:48px}
+.tq{text-wrap:balance}@media(max-width:350px){.esc button{flex-basis:100%;min-height:60px}}
