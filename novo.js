@@ -144,6 +144,23 @@ $('dl').addEventListener('submit',e=>{e.preventDefault();const f=e.target,o=f.qu
 $('dl').addEventListener('click',e=>{if(e.target===$('dl')||e.target.closest('.fx2'))$('dl').close()});
 const psu=()=>document.querySelectorAll('.ps').forEach(p=>{const r=$(p.dataset.s),m=r.scrollWidth-r.clientWidth;p.hidden=m<8;if(m<8)return;const w=Math.max(.14,r.clientWidth/r.scrollWidth);p.style.setProperty('--w',w*100+'%');p.style.setProperty('--l',r.scrollLeft/m*(1-w)*100+'%');p.classList.toggle('ja',r.scrollLeft>30);r.classList.toggle('fim',r.scrollLeft>m-8)});
 ['fr','gst','gse','av'].forEach(i=>se(i,x=>x.addEventListener('scroll',psu,{passive:true})));addEventListener('resize',psu);addEventListener('load',psu);psu();
+/* no computador: arrastar a faixa com o mouse, clicar no aviso ou usar a barra (no celular, o dedo já rola sozinho) */
+['fr','gst','gse','av'].forEach(i=>se(i,r=>{let id=null,x0=0,s0=0,ux=0,ut=0,v=0,arr=false,trat=0,tm=0;
+const larg=()=>r.scrollWidth-r.clientWidth,pronto=()=>{clearTimeout(tm);r.style.scrollSnapType=''};
+/* para na capa mais perto e só então devolve o encaixe, para não dar tranco */
+const para=q=>{const m=larg(),b=r.getBoundingClientRect().left,L=[...r.children].map(c=>Math.min(m,c.getBoundingClientRect().left-b+r.scrollLeft)).concat(m),t=L.reduce((k,c)=>Math.abs(c-q)<Math.abs(k-q)?c:k);r.scrollTo({left:t,behavior:rm?'instant':'smooth'});clearTimeout(tm);tm=setTimeout(pronto,rm?0:700)};
+r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||larg()<8)return;id=e.pointerId;x0=ux=e.clientX;ut=e.timeStamp;s0=r.scrollLeft;v=0;arr=false});
+r.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!(e.buttons&1)){solta();return}const d=e.clientX-x0;if(!arr){if(Math.abs(d)<6)return;arr=true;clearTimeout(tm);r.style.scrollSnapType='none';r.classList.add('pega');r.setPointerCapture(id)}const t=e.timeStamp-ut;if(t>0){v=v*.4+(e.clientX-ux)/t*.6;ux=e.clientX;ut=e.timeStamp}r.scrollTo({left:s0-d,behavior:'instant'})});
+const solta=e=>{if(id===null)return;id=null;if(!arr)return;arr=false;trat=Date.now();r.classList.remove('pega');para(r.scrollLeft-(e&&e.timeStamp-ut<80?v*220:0))};
+['pointerup','pointercancel'].forEach(t=>r.addEventListener(t,e=>{if(e.pointerId===id)solta(e)}));
+r.addEventListener('click',e=>{if(Date.now()-trat<250){e.preventDefault();e.stopPropagation()}},true);
+r.addEventListener('dragstart',e=>{if(id!==null)e.preventDefault()});
+const p=document.querySelector('.ps[data-s="'+i+'"]');if(!p)return;const f=p.querySelector('i');
+p.querySelector('span').addEventListener('click',()=>r.scrollBy({left:r.clientWidth*.8,behavior:rm?'instant':'smooth'}));
+const vaip=e=>{const b=f.getBoundingClientRect(),w=Math.max(.14,r.clientWidth/r.scrollWidth);r.scrollTo({left:((e.clientX-b.left)/b.width-w/2)/(1-w)*larg(),behavior:'instant'})};
+f.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;e.preventDefault();clearTimeout(tm);r.style.scrollSnapType='none';f.setPointerCapture(e.pointerId);vaip(e)});
+f.addEventListener('pointermove',e=>{if(f.hasPointerCapture(e.pointerId))vaip(e)});
+f.addEventListener('lostpointercapture',()=>para(r.scrollLeft))}));
 /* link direto para uma situação (#demitido) */
 if(PG==='direitos'){const ir=()=>{const i=S.findIndex(s=>s.k===location.hash.slice(1));if(i>=0){pick(i);$('situacao').scrollIntoView()}};if(location.hash)setTimeout(ir,60);addEventListener('hashchange',ir)}
 /* no celular a lâmpada acende quando o rodapé passa pela tela */
