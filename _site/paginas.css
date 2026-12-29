@@ -146,7 +146,7 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 [data-pg=inicio] .sit{margin-top:24px;border-radius:28px}
 [data-pg=inicio] .fw{width:100%;min-width:0;border-bottom:1px solid #ffffff2e}
 [data-pg=inicio] .fw .ps{display:none}
-[data-pg=inicio] #fr{gap:8px;padding:18px 18px 20px;scroll-padding:18px;position:relative}
+[data-pg=inicio] #fr{gap:8px;padding:18px 18px 30px;scroll-padding:18px;position:relative}
 [data-pg=inicio] #fr button{width:auto;min-height:52px;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:5px 18px 5px 6px;border-radius:26px;white-space:nowrap;font-size:16px;color:#fff;background:#ffffff1a;border-color:#ffffff40;box-shadow:none}
 [data-pg=inicio] #fr [aria-pressed=true]{color:var(--n);background:linear-gradient(135deg,#f1d6a4,#d9b073);border-color:#0000}
 [data-pg=inicio] #fr [aria-pressed=true]:after{left:calc(50% - 9px);bottom:-7px;width:18px;height:18px;z-index:-1;background:#e5c38b}
@@ -154,3 +154,15 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 [data-pg=inicio] #rs{padding:22px 22px 24px}[data-pg=inicio] #rs h3{font-size:30px}
 [data-pg=inicio] #rs ul{margin:16px 0 20px;font-size:17px}[data-pg=inicio] #rs li{padding:12px 0}
 }
+.tp{position:absolute;left:0;top:-1px;height:3px;width:100%;background:linear-gradient(90deg,#d9b073,#f1d6a4);transform:scaleX(0);transform-origin:0 0}
+.au .tp{animation:tempo 4.5s linear both}
+@media(hover:hover){.au:hover .tp{animation-play-state:paused}}
+@keyframes tempo{to{transform:none}}
+.px{display:none}
+@media(max-width:860px){[data-pg=inicio] .fw{position:relative}
+.px{display:grid;place-items:center;position:absolute;z-index:3;right:16px;bottom:-22px;width:44px;height:44px;border-radius:50%;border:1px solid #f1d6a4a6;background:#1d2650;color:#f1d6a4;font:500 20px/1 Poppins;cursor:pointer;box-shadow:0 6px 18px #0006}
+.px i{font-style:normal;transform:translateX(-2px)}.au .px i{animation:vai 1.6s ease-in-out infinite}}
+/* sobre: a frase fecha a seção, com os valores como assinatura */
+[data-pg=inicio] .eu q{display:block;margin-top:34px;padding-top:34px;border-top:1px solid #ffffff24;font-size:clamp(28px,2.9vw,42px);line-height:1.22;text-wrap:balance}
+.vlr{margin-top:22px!important;font-size:16px!important;letter-spacing:.02em;color:var(--g)}
+@keyframes vai{0%,to{transform:translateX(-3px)}50%{transform:translateX(3px)}}

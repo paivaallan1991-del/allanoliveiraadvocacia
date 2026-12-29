@@ -124,7 +124,7 @@ home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h
 sob=entre('<section class="eu" id="sobre">','</section>')
 for a_,b_ in (('Advogado trabalhista, com prática em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista, com prática em indústrias e no RH.'),('Advogado trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.')):
     assert a_ in sob;sob=sob.replace(a_,b_)
-sob=sob.replace('</div></div></section>','<div class="mvv"><div class="sw" role="group" aria-label="Missão, visão e valores">'+''.join(f'<button aria-pressed="{str(k==0).lower()}" data-m="{k}">{x}</button>' for k,x in enumerate(('Missão','Visão','Valores')))+'</div><div class="mvf" aria-live="polite">'+''.join(f'<p{"" if k==0 else " hidden"}>{x}</p>' for k,x in enumerate(('Descomplicar o <i>direito do trabalho.</i>','Pessoas <i>+ tecnologia.</i>','Clareza, ética <i>e cuidado.</i>')))+'</div></div></div></div></section>')
+sob=sob.replace('</div></div></section>','<p class="vlr">Clareza, ética e cuidado.</p></div></div></section>')
 home+=sob
 home+='<section class="lt" id="pratica"><div class="hd rv"><h2>A lei, na <span class="s">prática</span></h2><a class="b o" href="na-pratica.html">Ver todos os artigos</a></div><div class="np" id="np">'+''.join(f'<a data-p="{PUB(x)}" href="na-pratica/{x["slug"]}.html"><span>{x.get("curto") or CURTO.get(x["slug"],x["titulo"])}</span><i aria-hidden="true">→</i></a>' for x in A)+'</div></section>'
 idx=open(ORI+'/index.html').read()
