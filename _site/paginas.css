@@ -160,14 +160,16 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 [data-pg=inicio] .hd .b.o{width:auto;min-height:44px;padding:0 20px}
 }
 /* avaliações animadas: estrelas uma a uma, frase palavra por palavra, ponto que enche */
-.avs{letter-spacing:0;display:flex;justify-content:center;gap:7px}.avs i{font-style:normal;animation:estrela .5s calc(var(--i)*.11s) cubic-bezier(.3,1.6,.5,1) both}
+.avs{letter-spacing:0;display:flex;justify-content:center;gap:7px}.avs i{font-style:normal;animation:estrela .4s calc(var(--i)*.06s) cubic-bezier(.3,1.6,.5,1) both}
 @keyframes estrela{from{opacity:0;transform:scale(.2) rotate(-50deg)}}
-.avq figure{transform:none;transition:opacity .35s,visibility .35s}
+.avq figure{transform:none;transition:opacity .2s,visibility .2s}
 .avq blockquote span{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(5px)}
-.avq .on blockquote span{opacity:1;transform:none;filter:none;transition:opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1),filter .55s;transition-delay:calc(.3s + var(--i)*.09s)}
-.avq figcaption{opacity:0}.avq .on figcaption{opacity:1;transition:opacity .7s 1.3s}
+.avq .on blockquote span{opacity:1;transform:none;filter:none;transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1),filter .4s;transition-delay:calc(.12s + var(--i)*.045s)}
+.avq figcaption{opacity:0}.avq .on figcaption{opacity:1;transition:opacity .4s .65s}
 .avd button:after{content:none}
 .avd [aria-pressed=true]:before{background:linear-gradient(#c08a3e,#c08a3e) 0 0/100% 100% no-repeat #141a3530}
 .gira .avd [aria-pressed=true]:before{animation:enche var(--ms) linear both}
 @keyframes enche{from{background-size:0 100%}}
 @media(prefers-reduced-motion:reduce){.avs i,.gira .avd [aria-pressed=true]:before{animation:none}.avq blockquote span,.avq .on blockquote span,.avq .on figcaption{transition:none;transform:none;filter:none}}
+#avd button{width:24px}#avd button:before{width:7px;height:7px}#avd [aria-pressed=true]:before{width:18px}
+@media(max-width:380px){#avd button{width:20px}}

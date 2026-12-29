@@ -153,7 +153,7 @@ let x0=null;area.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;para(
 area.addEventListener('mouseenter',para);area.addEventListener('mouseleave',anda);area.addEventListener('focusin',para);anda()};
 document.querySelectorAll('.gd').forEach(g=>rodizio([...g.querySelectorAll('.gdd')],[g.querySelectorAll('.np a'),g.querySelectorAll('.avd button')],g,4000));
 document.querySelectorAll('.fq').forEach(q=>{const d=[...q.querySelectorAll('details')];if(PG!=='inicio'||d.length<4)return;d.slice(3).forEach(x=>x.hidden=true);const b=document.createElement('button');b.className='b o';b.textContent='Mais dúvidas';b.addEventListener('click',()=>{d.forEach(x=>x.hidden=false);d[3].querySelector('summary').focus();b.remove()});q.append(b)});
-se('avq',q=>{rodizio([...q.children],[$('avd').children],q.closest('section'),6000);
+se('avq',q=>{rodizio([...q.children],[$('avd').children],q.closest('section'),3500);
 $('avt').addEventListener('click',()=>{$('db').innerHTML='<button class="fx2" aria-label="Fechar">×</button><h3 id="dh">O que dizem no Google</h3><div class="avl"></div>';$('db').querySelector('.avl').append($('avm').content.cloneNode(true));$('dl').showModal();$('dl').scrollTop=0})});
 $('dl').addEventListener('click',e=>{if(e.target===$('dl')||e.target.closest('.fx2'))$('dl').close()});
 const psu=()=>document.querySelectorAll('.ps').forEach(p=>{const r=$(p.dataset.s),m=r.scrollWidth-r.clientWidth;p.hidden=m<8;if(m<8)return;const w=Math.max(.14,r.clientWidth/r.scrollWidth);p.style.setProperty('--w',w*100+'%');p.style.setProperty('--l',r.scrollLeft/m*(1-w)*100+'%');p.classList.toggle('ja',r.scrollLeft>30);r.classList.toggle('fim',r.scrollLeft>m-8)});
