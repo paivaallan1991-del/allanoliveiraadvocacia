@@ -110,8 +110,12 @@ i0=c.index('<section class="navy hero"')
 heroI=entre('<section class="navy hero"','</section>').replace('href="#ferramentas"','href="simule.html"')
 tk=entre('<div class="tk"','</div></div>')
 def guias(p,L):
-    u=f'href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}';k,t,d,_=L[0]
-    return f'<div class="gd" data-p="{p}"><a class="gdd" {u}><img src="img/g-{k}.jpg" alt="Capa do guia {t}" width="280" height="397" loading="lazy"><span><small>Comece por aqui</small><h3>{t}</h3><p>{d}</p><em class="b">Ver o guia</em></span></a><div class="np">'+''.join(f'<a {u}><span>{x[1]}</span><i aria-hidden="true">→</i></a>' for x in L[1:])+'</div></div>'
+    # um guia por vez na capa; a lista (computador) ou os pontos (celular) acompanham
+    u=f'href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}'
+    v=''.join(f'<a class="gdd{" on" if i==0 else ""}" {u}{"" if i==0 else " aria-hidden=true tabindex=-1"}><img src="img/g-{k}.jpg" alt="Capa do guia {t}" width="280" height="397" loading="lazy"><span><small>Guia em PDF</small><h3>{t}</h3><p>{d}</p><em class="b">Ver o guia</em></span></a>' for i,(k,t,d,_) in enumerate(L))
+    n=''.join(f'<a {u}{" class=ag" if i==0 else ""}><span>{x[1]}</span><i aria-hidden="true">→</i></a>' for i,x in enumerate(L))
+    o=''.join(f'<button aria-label="Guia {x[1]}" aria-pressed="{str(i==0).lower()}"></button>' for i,x in enumerate(L))
+    return f'<div class="gd" data-p="{p}"><div class="gdv">{v}</div><div class="np">{n}</div><div class="avd">{o}</div></div>'
 gui=''.join(guias(p,L) for p,L in GUIAS.items())
 home=heroI+tk
 home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Conhecer seus direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
@@ -123,11 +127,9 @@ for t_,n_ in FR:assert any(n_ in x[4] and t_ in x[4] for x in av),n_
 home+='<section class="lt avf" aria-label="Avaliações no Google"><p class="avs" aria-label="5 estrelas">★★★★★</p><div class="avq" id="avq">'+''.join(f'<figure{" class=on" if k==0 else " aria-hidden=true"}><blockquote>“{t}”</blockquote><figcaption>{n}, no Google</figcaption></figure>' for k,(t,n) in enumerate(FR))+'</div><div class="avd" id="avd">'+''.join(f'<button aria-label="Avaliação de {n}" aria-pressed="{str(k==0).lower()}"></button>' for k,(t,n) in enumerate(FR))+'</div><button class="b o" id="avt">Ver todas as avaliações</button><template id="avm">'+''.join(f'<img style="background:{"#2d2e33" if int(n)<8 else "#1f2124"}" src="{s}" width="{w}" height="{h}" alt="{alt}" loading="lazy">' for s,n,w,h,alt in av)+'</template></section>'
 home+=tools()+breve()
 home+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>Guias para ler e <span class="s">guardar</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
-home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h2><div id="nm"></div></section>'
 sob=entre('<section class="eu" id="sobre">','</section>')
 for a_,b_ in (('Advogado trabalhista, com prática em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista, com prática em indústrias e no RH.'),('Advogado trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.','Advogado trabalhista, pós-graduado em Gestão e Compliance Trabalhista. Conheço a rotina da empresa por dentro: trabalhei em indústrias e no RH.')):
     assert a_ in sob;sob=sob.replace(a_,b_)
-sob=sob.replace('</div></div></section>','<div class="mvv"><div class="sw" role="group" aria-label="Missão, visão e valores">'+''.join(f'<button aria-pressed="{str(k==0).lower()}" data-m="{k}">{x}</button>' for k,x in enumerate(('Missão','Visão','Valores')))+'</div><div class="mvf" aria-live="polite">'+''.join(f'<p{"" if k==0 else " hidden"}>{x}</p>' for k,x in enumerate(('Descomplicar o <i>direito do trabalho.</i>','Pessoas <i>+ tecnologia.</i>','Clareza, ética <i>e cuidado.</i>')))+'</div></div></div></div></section>')
 home+=sob
 home+='<section class="lt" id="pratica"><div class="hd rv"><h2>A lei, na <span class="s">prática</span></h2><a class="b o" href="na-pratica.html">Ver todos os artigos</a></div><div class="np" id="np">'+''.join(f'<a data-p="{PUB(x)}" href="na-pratica/{x["slug"]}.html"><span>{x.get("curto") or CURTO.get(x["slug"],x["titulo"])}</span><i aria-hidden="true">→</i></a>' for x in A)+'</div></section>'
 home+=faq(FAQ_T,' data-p="t" style="background:var(--c2)"')+faq(FAQ_E,' data-p="e" style="background:var(--c2)"')
