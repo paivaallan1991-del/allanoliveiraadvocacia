@@ -50,7 +50,32 @@ const mostra=k=>{const m=M[k];return `<div class="vt"><div class="cl" data-rel="
 let cur=0,tm;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const il=k=>`<svg class="il" viewBox="0 0 64 64" aria-hidden="true">${IL[k]}</svg>`;
 const cel=()=>innerWidth<=860;
-const tool=(i,man)=>{if(!$('te'))return;cur=i;clearTimeout(tm);const L=T.map((t,k)=>[t,k]).filter(x=>x[0][3]===a),um=L.length<2;$('te').classList.toggle('um',um);
+/* página inicial: uma pergunta de cada ferramenta, respondida na hora.
+   cada opção: [botão, quanto o anel enche (0 a 100), número, rótulo, explicação] */
+const PV={
+calc:{q:'Quanto tempo você trabalhou lá?',b:'Fazer a conta completa',f:'Falta somar saldo de salário, férias, 13º, FGTS e multa.',l:'Dispensa sem justa causa: 30 dias, mais 3 por ano completo, até 90 (Lei 12.506/2011).'},
+sim:{q:'O que acontece no seu trabalho?',b:'Ver os meus direitos',f:'Cada profissão tem as suas regras. Veja as da sua.',o:[
+['Faço hora extra',50,'50%','a mais, no mínimo','Sobre o valor da hora normal (Constituição, art. 7º, XVI).'],
+['Trabalho à noite',20,'20%','a mais, no mínimo','Das 22h às 5h, para quem trabalha na cidade (CLT, art. 73).'],
+['Tenho risco de vida',30,'30%','do salário-base','Inflamáveis, explosivos, eletricidade, vigilância ou moto (CLT, art. 193).'],
+['Ambiente faz mal à saúde',40,'10 a 40%','de insalubridade','Em regra sobre o salário mínimo, conforme o grau (CLT, art. 192).']]},
+ris:{q:'Como está o controle de ponto?',b:'Fazer a análise completa',f:'Uma resposta só não mede o risco. A análise tem 15 perguntas.',o:[
+['Em dia e conferido',20,'Baixa','atenção neste ponto','Bom sinal. Continue conferindo todo mês.'],
+['Tem, mas com falhas',60,'Média','atenção neste ponto','Marcação faltando enfraquece a defesa em um pedido de hora extra.'],
+['Sempre 8h00 em ponto',85,'Alta','atenção neste ponto','Horários sempre iguais não valem como prova (TST, Súmula 338).'],
+['Não tem',100,'Alta','atenção neste ponto','Com mais de 20 empregados, o registro é obrigatório (CLT, art. 74, § 2º).']]}};
+const anel=(p,n,r,x)=>{const s=$('sg');s.querySelector('.anl circle+circle').style.strokeDashoffset=100-p;const b=s.querySelector('.anl b');b.textContent=n;b.classList.toggle('men',n.length>5);s.querySelector('.anl small').textContent=r;s.querySelector('.pvl').textContent=x};
+let demo;const anos=v=>{const d=Math.min(90,30+3*v);$('pva').textContent=v<1?'Menos de 1 ano':v+(v>1?' anos':' ano');$('pvr').style.setProperty('--p',v/25*100+'%');$('pvr').setAttribute('aria-valuetext',$('pva').textContent);anel(d/.9,d,'dias de aviso prévio',d>89?'90 dias é o máximo da lei (Lei 12.506/2011).':PV.calc.l)};
+const prova=i=>{cancelAnimationFrame(demo);const t=T[i],v=PV[t[0]],L=T.map((x,k)=>[x,k]).filter(x=>x[0][3]===a);
+$('te').classList.add('st','prv');$('tb').hidden=L.length<2;$('tb').innerHTML=L.map(([x,k])=>`<button data-i="${k}" aria-pressed="${k===i}">${x[1]}</button>`).join('');
+$('sg').innerHTML=`<div class="pvc"><div><h3 id="pvq">${v.q}</h3>${v.o?`<div class="pvo" role="group" aria-labelledby="pvq">${v.o.map((o,k)=>`<button data-o="${k}" aria-pressed="${!k}">${o[0]}</button>`).join('')}</div>`:`<output id="pva" for="pvr"></output><input type="range" id="pvr" min="0" max="25" step="1" value="0" aria-labelledby="pvq"><div class="pvm" aria-hidden="true"><span>Menos de 1 ano</span><span>25 anos</span></div>`}</div>
+<div class="anl"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle cx="60" cy="60" r="54" pathLength="100"/></svg><p aria-live="polite"><b></b><small></small></p></div></div>
+<p class="pvl"></p><div class="pvf"><p>${v.f}</p><div class="row"><a class="b" href="${SH}?ferramenta=${t[4]}" ${lk}>${v.b}</a><button class="lz" data-rel="${t[0]}">Ver um relatório</button></div></div>`;
+if(v.o){const o=v.o[0];anel(0,o[2],o[3],o[4]);requestAnimationFrame(()=>requestAnimationFrame(()=>anel(...o.slice(1))));$('sg').querySelector('.pvo').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));anel(...v.o[b.dataset.o].slice(1))};return}
+const r=$('pvr'),poe=x=>{r.value=x;anos(x)};r.addEventListener('input',()=>{cancelAnimationFrame(demo);demo=0;anos(+r.value)});poe(rm?5:0);if(rm)return;
+/* ao aparecer na tela, a barra anda sozinha até 5 anos para mostrar como funciona */
+const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();const t0=performance.now();const f=n=>{if(!demo||!r.isConnected)return;const k=Math.min(1,Math.max(0,(n-t0-400)/1500)),x=Math.round(5*(1-(1-k)**3));if(+r.value!==x)poe(x);if(k<1)demo=requestAnimationFrame(f)};demo=requestAnimationFrame(f)},{threshold:.6});demo=1;io.observe(r)};
+const tool=(i,man)=>{if(!$('te'))return;cur=i;clearTimeout(tm);if(PG==='inicio'){prova(i);return}const L=T.map((t,k)=>[t,k]).filter(x=>x[0][3]===a),um=L.length<2;$('te').classList.toggle('um',um);
 $('tb').innerHTML=um?`<div class="uno">${il(T[i][5])}<h3>${T[i][1]}</h3><p>${T[i][2]}</p><ol><li>Responda sobre a rotina</li><li>Veja os pontos de atenção</li><li>Baixe o relatório em PDF</li></ol></div>`:L.map(([t,k])=>`<button data-i="${k}" aria-pressed="${k===i}">${il(t[5])}<h3>${t[1]}</h3>${t[2]}</button>`).join('');
 $('sg').innerHTML=mostra(T[i][0])+`<div class="row"><a class="b" href="${SH}?ferramenta=${T[i][4]}" ${lk}>Abrir ${T[i][7]}</a><button class="b o" data-rel="${T[i][0]}">Ver o relatório</button></div><small class="fc">Relatório real da ferramenta, com dados fictícios.</small>`;if(man||cel())$('te').classList.add('st');else if(!rm&&!um)tm=setTimeout(()=>{const p=L.findIndex(x=>x[1]===cur);tool(L[(p+1)%L.length][1])},10000)};
 se('sg',x=>x.addEventListener('click',e=>{const b=e.target.closest('[data-rel]');if(!b)return;clearTimeout(tm);$('te').classList.add('st');const m=M[b.dataset.rel],t=T[cur];$('db').innerHTML=`<button class="fx2" aria-label="Fechar">×</button><h3 id="dh" class="ph">${t[1]}</h3><p>Exemplo com dados fictícios. O relatório também sai em PDF.</p><img class="ri" src="${R}img/r-${m[0]}.webp?v=2" width="660" height="${m[1]}" alt="Relatório completo de exemplo"><a class="b fxb" href="${SH}?ferramenta=${t[4]}" ${lk}>Abrir ${t[7]}</a>`;$('dl').showModal();$('dl').scrollTop=0}));
