@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='19';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='20';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -102,7 +102,7 @@ tira=lambda i:f'<div class="ps" data-s="{i}" aria-hidden="true"><i></i><span>Arr
 seta=lambda i,n:f'<div class="ar"><button data-rl="{i}" data-d="-1" aria-label="{n} anteriores">←</button><button data-rl="{i}" data-d="1" aria-label="Próximos {n.lower()}">→</button></div>'
 PUB=lambda x:'e' if 'empresa' in x['pub'].lower() else 't'
 mins=lambda a:max(2,round(len(re.sub('<[^>]+>',' ',a['corpo']).split())/200))
-tools=lambda:entre('<section class="tl" id="ferramentas">','</section>')
+tools=lambda:entre('<section class="tl" id="ferramentas">','</section>').replace('<h2>Responda. Veja. <span class="s">Decida.</span></h2>','<h2><span data-p="t">Qual ferramenta é <span class="s">para você?</span></span><span data-p="e">Responda. Veja. <span class="s">Decida.</span></span></h2>')
 sit=lambda id0,h2:f'<section class="lt" id="direitos"><h2>{h2}</h2>'+entre('<div class="sit">','</section>').replace('<div class="sit">','<div class="sit" id="situacao">')
 
 # ---------- início
