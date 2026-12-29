@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='17';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='18';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -109,9 +109,19 @@ sit=lambda id0,h2:f'<section class="lt" id="direitos"><h2>{h2}</h2>'+entre('<div
 i0=c.index('<section class="navy hero"')
 heroI=entre('<section class="navy hero"','</section>').replace('href="#ferramentas"','href="simule.html"')
 tk=entre('<div class="tk"','</div></div>')
-gui=''.join(f'<div data-p="{p}"><div class="rl" id="gs{p}" tabindex="0" aria-label="Guias em PDF">'+''.join(f'<a href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}><img src="img/g-{k}.jpg" alt="Capa do guia" width="280" height="397" loading="lazy"><h3>{t}</h3></a>' for k,t,_,_ in L)+f'</div>{tira("gs"+p)}</div>' for p,L in GUIAS.items())
-home=heroI+tk+tools()+breve()
+def guias(p,L):
+    u=f'href="{SH}?para={"trabalhador" if p=="t" else "empresa"}#guias" {NB}';k,t,d,_=L[0]
+    return f'<div class="gd" data-p="{p}"><a class="gdd" {u}><img src="img/g-{k}.jpg" alt="Capa do guia {t}" width="280" height="397" loading="lazy"><span><small>Comece por aqui</small><h3>{t}</h3><p>{d}</p><em class="b">Ver o guia</em></span></a><div class="np">'+''.join(f'<a {u}><span>{x[1]}</span><i aria-hidden="true">→</i></a>' for x in L[1:])+'</div></div>'
+gui=''.join(guias(p,L) for p,L in GUIAS.items())
+home=heroI+tk
 home+=sit('',re.search(r'<section class="lt" id="direitos"><h2>(.*?)</h2>',c,re.S)[1]).replace('</section>','<div class="row" style="margin-top:34px"><a class="b o" data-p="t" href="direitos.html">Conhecer seus direitos</a><a class="b o" data-p="e" href="empresas.html">Ver tudo para empresas</a></div></section>')
+idx=open(ORI+'/index.html').read()
+av=re.findall(r'<img[^>]*src="(img/avaliacoes/(\d+)\.jpg)"[^>]*width="(\d+)" height="(\d+)" alt="([^"]*)"',idx);av=sorted({x[1]:x for x in av}.values(),key=lambda x:([1,4,3,5,2,7,9,6,8,10,11,12,13,14].index(int(x[1]))))
+assert len(av)==14
+FR=[('Um excelente profissional, que transmite segurança.','Gisele Karam'),('Homem comprometido com a verdade. Como um trabalhador deve ser.','Mateus Mendonça'),('Excelente atendimento, muito Educado e atencioso!','Jonas de Abreu Sodré Nascimento'),('Ético e profissional.','Caius 88')]
+for t_,n_ in FR:assert any(n_ in x[4] and t_ in x[4] for x in av),n_
+home+='<section class="lt avf" aria-label="Avaliações no Google"><p class="avs" aria-label="5 estrelas">★★★★★</p><div class="avq" id="avq">'+''.join(f'<figure{" class=on" if k==0 else " aria-hidden=true"}><blockquote>“{t}”</blockquote><figcaption>{n}, no Google</figcaption></figure>' for k,(t,n) in enumerate(FR))+'</div><div class="avd" id="avd">'+''.join(f'<button aria-label="Avaliação de {n}" aria-pressed="{str(k==0).lower()}"></button>' for k,(t,n) in enumerate(FR))+'</div><button class="b o" id="avt">Ver todas as avaliações</button><template id="avm">'+''.join(f'<img style="background:{"#2d2e33" if int(n)<8 else "#1f2124"}" src="{s}" width="{w}" height="{h}" alt="{alt}" loading="lazy">' for s,n,w,h,alt in av)+'</template></section>'
+home+=tools()+breve()
 home+=f'<section class="lt" id="guias" style="background:var(--c2)"><div class="hd"><h2>Guias para ler e <span class="s">guardar</span></h2><a class="b o" href="guia.html">Ver todos os guias</a></div>{gui}</section>'
 home+='<section class="navy"><h2>Guarde estes <span class="s">números</span></h2><div id="nm"></div></section>'
 sob=entre('<section class="eu" id="sobre">','</section>')
@@ -120,10 +130,6 @@ for a_,b_ in (('Advogado trabalhista, com prática em indústrias e no RH.','Adv
 sob=sob.replace('</div></div></section>','<div class="mvv"><div class="sw" role="group" aria-label="Missão, visão e valores">'+''.join(f'<button aria-pressed="{str(k==0).lower()}" data-m="{k}">{x}</button>' for k,x in enumerate(('Missão','Visão','Valores')))+'</div><div class="mvf" aria-live="polite">'+''.join(f'<p{"" if k==0 else " hidden"}>{x}</p>' for k,x in enumerate(('Descomplicar o <i>direito do trabalho.</i>','Pessoas <i>+ tecnologia.</i>','Clareza, ética <i>e cuidado.</i>')))+'</div></div></div></div></section>')
 home+=sob
 home+='<section class="lt" id="pratica"><div class="hd rv"><h2>A lei, na <span class="s">prática</span></h2><a class="b o" href="na-pratica.html">Ver todos os artigos</a></div><div class="np" id="np">'+''.join(f'<a data-p="{PUB(x)}" href="na-pratica/{x["slug"]}.html"><span>{x.get("curto") or CURTO.get(x["slug"],x["titulo"])}</span><i aria-hidden="true">→</i></a>' for x in A)+'</div></section>'
-idx=open(ORI+'/index.html').read()
-av=re.findall(r'<img[^>]*src="(img/avaliacoes/(\d+)\.jpg)"[^>]*width="(\d+)" height="(\d+)" alt="([^"]*)"',idx);av=sorted({x[1]:x for x in av}.values(),key=lambda x:([1,4,3,5,2,7,9,6,8,10,11,12,13,14].index(int(x[1]))))
-assert len(av)==14
-home+='<section class="lt"><div class="hd"><h2>O que dizem no Google</h2>'+seta('av','Avaliações').replace('Próximos','Próximas')+'</div><div class="rl" id="av" tabindex="0" aria-label="Avaliações do Google">'+''.join(f'<figure style="background:{"#2d2e33" if int(n)<8 else "#1f2124"}"><img src="{s}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></figure>' for s,n,w,h,alt in av)+f'</div>{tira("av")}</section>'
 home+=faq(FAQ_T,' data-p="t" style="background:var(--c2)"')+faq(FAQ_E,' data-p="e" style="background:var(--c2)"')
 pagina('index.html','inicio',home,vivo='index.html')
 
