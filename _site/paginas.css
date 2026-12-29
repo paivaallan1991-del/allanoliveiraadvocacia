@@ -166,3 +166,8 @@ a.ev{text-decoration:none;transition:transform .3s}a.ev:hover{transform:translat
 [data-pg=inicio] .eu q{display:block;margin-top:34px;padding-top:34px;border-top:1px solid #ffffff24;font-size:clamp(28px,2.9vw,42px);line-height:1.22;text-wrap:balance}
 .vlr{margin-top:22px!important;font-size:16px!important;letter-spacing:.02em;color:var(--g)}
 @keyframes vai{0%,to{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+/* a ferramenta em destaque; a explicação como link discreto */
+.aco{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.aco .lz{border:0;background:none;color:#fff;opacity:.85;font:400 15px Poppins;text-decoration:underline;text-underline-offset:5px;min-height:44px;padding:0;cursor:pointer}
+@media(max-width:860px){.aco{flex-direction:column;gap:4px}.aco .b{width:100%}}
+@media(min-width:861px){[data-pg=inicio] .fw{border-radius:31px 0 0 31px}}
