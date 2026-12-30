@@ -158,6 +158,7 @@ const ORD=Object.keys(P);
 /* aba em que a pessoa está: empresa ou trabalhador */
 const emp=()=>(document.body.dataset.pub||document.documentElement.dataset.perfil)==='e';
 const OLA=()=>'Oi! Eu sou o Justino, o assistente virtual do escritório do advogado Allan Oliveira. '+(emp()?'Escuto o que a sua empresa precisa':'Escuto a sua história')+' e deixo tudo organizado para ele. Isso não substitui a consulta.\n\nPosso anotar as suas respostas para o escritório entrar em contato?';
+const CAR=['Ai, que carinho! Muito obrigado pelas palavras. Se este rostinho corasse, estaria todo vermelhinho agora.\n\nÉ uma alegria fazer parte da equipe e ouvir cada história que chega aqui.','Assim eu me emociono! Até ajeitei a gravata-borboleta para agradecer. Obrigado pelo carinho!','Que gentileza! Guardei com todo o cuidado, bem ao lado do código. Obrigado!'];let car=0;
 let R={},passo='ola',corrige=0,ocup=0,ses=0,erros=0,T=[];
 const fala=(x,c)=>{const e=document.createElement('p');e.className=c;x.split(/(https:\/\/(?:[a-z]+\.)?allanoliveiraadv\.com\.br(?:\/[\w\-/.]*[\w/])?)/).forEach((k,n)=>{if(n%2){const a=document.createElement('a');a.href=k;a.target='_blank';a.rel='noopener';a.textContent=k.replace('https://','').replace('.html','');e.append(a)}else e.append(k)});m.append(e);m.scrollTop=m.scrollHeight;return e};
 const ops=L=>{s.replaceChildren(...(L||[]).map((x,n)=>{const l=Array.isArray(x),e=document.createElement(l?'a':'button');if(l){e.href=x[1];e.target='_blank';e.rel='noopener';e.textContent=x[0]}else{e.type='button';e.textContent=x;e.onclick=()=>resp(x)}if(/^(Pode|Pode enviar)$/.test(e.textContent))e.className='p';return e}));m.scrollTop=m.scrollHeight};
@@ -188,12 +189,22 @@ async function trata(x){const t=sa(x);
 if(/me matar|suicid|tirar (a )?minha (propria )?vida|nao quero mais viver|acabar com a minha vida/.test(t)){passo='pausa';return diz('Sinto muito que você esteja passando por isso, e você não precisa passar por isso sem ajuda. Ligue agora para o CVV, telefone 188: é de graça, funciona 24 horas e tem alguém para ouvir você. Em perigo imediato, ligue 192 ou 190.\n\nO resto pode esperar.',[['Ligar para o 188','tel:188']])}
 if(/^comecar de novo$/.test(t)){zera();return}
 const perigo=/(me ameac|ameaca de morte|me agredi|me bateu|bateu em mim|estou em perigo)/.test(t)?'Se houver perigo agora, ligue 190. A sua segurança vem primeiro.':'';
+/* carinho, agradecimento e cumprimento: resposta gentil, sem perder o fio */
+const meio=!!P[passo],curta=x.length<(meio?70:160),BV=/boas.?vindas|\bbem.?vind[oa]\b|\bparabens\b|(prazer|feliz|bom) (em |por )?(te |lhe )?conhecer|(que|muito|tao) (fofo|fofinho|fofura|lindo|lindinho|querido|gracinha)|(gostei|adorei|amei) (muito )?(de )?(voce|vc)\b|\bte (amo|adoro)\b/;
+let mimo='';
+if(passo!=='pausa'&&curta){
+if(BV.test(t)&&!/\b(empresa|chefe|patrao|patroa|gerente|colega|fui|foi|fomos|nao)\b/.test(t))mimo=CAR[car++%CAR.length];
+else if(/^(muito |ok,? |ta bom,? )?(obrigad[oa]|obg|brigad[oa]|valeu|agradeco)\b/.test(t)&&x.length<60)mimo='Por nada! Fico feliz em ajudar.';
+else if(!meio&&passo!=='conf'&&passo!=='qual'&&/^(oi+e?|ola|opa|e ai|bom dia|boa tarde|boa noite)\b/.test(t)&&x.length<45&&!acha(x))mimo='Oi! Que bom ter você aqui.'}
+if(mimo){if(meio)return vai(passo,mimo+'\n\nVoltando à nossa conversa:');if(passo==='conf'||passo==='qual')return revisa(mimo);
+if(passo==='fim')return diz(mimo+' Se surgir uma dúvida, é só me chamar.',['Tenho uma dúvida','Começar de novo']);
+passo='duv';return diz(mimo+'\n\nSe quiser contar o que aconteceu ou tirar uma dúvida, estou aqui.',['Contar o meu caso','Tenho uma dúvida'])}
 /* pergunta no meio do caminho: responde e volta para onde estava */
 const duv=P[passo]&&passo!=='perfil'&&pergunta(x)&&x.length<140&&(passo!=='hist'&&passo!=='det'||/\?/.test(x))&&acha(x);
 if(duv)return vai(passo,tira(x)+'\n\nVoltando à nossa conversa:');
 if(passo==='pausa')return diz('Estou por aqui. O CVV atende agora mesmo pelo 188. Se quiser continuar a conversa sobre o trabalho, é só tocar no botão.',[['Ligar para o 188','tel:188'],'Começar de novo']);
 if(passo==='ola'||passo==='duv'||passo==='fim'){
-if(passo==='ola'&&/^(prefiro nao|nao|agora nao)\b/.test(t)||/^so isso/.test(t))return passo='duv',diz('Tudo bem, não anotei nada. Se preferir, fale direto com o escritório pelo WhatsApp ou me faça uma pergunta.',[['Abrir o WhatsApp',WA],'Tenho uma dúvida']);
+if(passo==='ola'&&/^(prefiro nao|agora nao)\b|^nao( quero| precisa|,? obrigad[oa])?\W*$/.test(t)||/^so isso/.test(t))return passo='duv',diz('Tudo bem, não anotei nada. Se preferir, fale direto com o escritório pelo WhatsApp ou me faça uma pergunta.',[['Abrir o WhatsApp',WA],'Tenho uma dúvida']);
 if(/^(tenho uma duvida|outra duvida)/.test(t)){passo=passo==='fim'?'fim':'duv';return diz('Pode perguntar! Escreva a sua dúvida ou toque em um assunto.',temas())}
 if(/^(pode|sim|claro|ok|quero contar|contar o meu caso|aceito|vamos)\b/.test(t)&&passo!=='fim'){if(!emp())return vai('perfil');R.perfil='Empresa';return vai('hist','Combinado!')}
 const f=passo==='fim';if(passo==='ola'&&!pergunta(x)&&!acha(x))return diz('Antes de anotar, preciso do seu sim. Posso registrar as suas respostas para o escritório entrar em contato?',['Pode','Tenho uma dúvida','Prefiro não']);
@@ -201,6 +212,7 @@ if(!f)passo='duv';return diz(tira(x),f?['Outra dúvida',['Abrir o WhatsApp',WA]]
 if(passo==='conf'){
 if(/^(pode|sim|ok|certo|isso|esta certo|envia)/.test(t))return envia();
 if(/^corrig/.test(t)){passo='qual';return diz('Claro. O que você quer corrigir?',ORD.filter(k=>R[k]).map(k=>P[k].n))}
+if(/^nao\b.*\b(certo|correto|certa|correta|e isso|errad)/.test(t)||/\berrad[oa]\b/.test(t)){passo='qual';return diz('Claro. O que você quer corrigir?',ORD.filter(k=>R[k]).map(k=>P[k].n))}
 if(/^nao/.test(t)){R={};T=[];passo='duv';return diz('Tudo bem, não enviei nada e apaguei as respostas. Se mudar de ideia, é só me chamar.',['Contar o meu caso','Tenho uma dúvida'])}
 return diz('Toque em “Pode enviar” se estiver tudo certo, ou em “Corrigir” para mudar alguma resposta.',['Pode enviar','Corrigir','Não enviar'])}
 if(passo==='qual'){const q=ORD.find(z=>sa(P[z].n)===t);if(!q)return revisa();corrige=1;return vai(q)}
