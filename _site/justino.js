@@ -133,6 +133,27 @@ const D1=[
 [/licenca.?maternidade/,'A licença-maternidade é, em regra, de 120 dias, sem prejuízo do emprego e do salário. Em empresas do programa Empresa Cidadã, pode chegar a 180.'+REGRA,'guia.html'],
 [/gravid|gestante|gestacao/,'Em regra, a gestante não pode ser dispensada sem justa causa da gravidez até 5 meses depois do parto, mesmo que a empresa não soubesse.'+REGRA,'guia.html'],
 [/multa.*(fgts|40)|40 ?%/,'Na dispensa sem justa causa, a multa é de 40% sobre os depósitos do FGTS de todo o contrato. No acordo entre as partes, cai para 20%. No pedido de demissão e na justa causa, não há multa.'+REGRA]];
+/* só quando nada mais específico serve */
+const DG=[[/\b(meus?|quais( sao)?( os)?|tenho) direitos?\b/,'Depende do que aconteceu. Salário em dia, férias, 13º, FGTS e jornada dentro do limite valem para quem tem carteira assinada. Se você me contar o que houve, eu respondo sobre a sua situação.','direitos.html']];
+/* mais assuntos do dia a dia, conferidos na CLT e nos guias */
+const DN=[
+[/banheiro/,'Limitar ou controlar de forma abusiva a ida ao banheiro pode ser discutido na Justiça e gerar indenização, conforme as provas. Anote os dias, o que foi dito e quem viu.'+REGRA],
+[/(mud|troc|alter)\w+ .{0,14}(horario|turno|escala|funcao|cargo)|(horario|turno).{0,14}(mud|troc|alter)/,'Em regra, uma mudança no contrato precisa do acordo dos dois lados e não pode prejudicar quem trabalha. Alguns ajustes de horário são aceitos, e isso depende do contrato e da convenção coletiva. Guarde o aviso da mudança.'+REGRA],
+[/descont\w+.*(salario|folha|pagamento|contracheque|quebra|caixa|prejuizo|uniforme)|(salario|contracheque).*descont|podem? descontar/,'Em regra, a empresa só pode descontar adiantamentos e o que a lei ou a norma coletiva permite. Prejuízo causado por acidente só pode ser descontado se isso foi combinado antes. Se foi de propósito, o desconto é permitido.'+REGRA],
+[/vale.?(refeicao|alimentacao)|\bv[ar]\b|cesta basica|ticket/,'A lei não obriga toda empresa a dar vale-refeição ou vale-alimentação. A obrigação costuma vir da convenção coletiva da categoria ou do contrato. Vale conferir a sua.'+REGRA],
+[/(acumulo|desvio) de funcao|(faco|fazendo|fazia) (o )?(trabalho|servico|funcao) de (outr|dois|duas|mais)|duas funcoes/,'Fazer tarefas de outro cargo, com frequência e sem receber a mais, pode ser discutido. Depende do contrato, da convenção coletiva e do que se consegue provar. Anote quais tarefas são e desde quando.'+REGRA],
+[/(colega|outro|outra).*ganha mais|ganho menos|equiparacao|mesma funcao/,'Quem faz a mesma função, com a mesma qualidade e no mesmo estabelecimento, pode pedir salário igual ao do colega. Há limites de tempo de casa e de função, e a regra não vale quando existe plano de cargos.'+REGRA],
+[/dois empregos|2 empregos|outro emprego/,'Em regra, dá para ter dois empregos, se os horários não baterem. O cuidado é com contrato que pede exclusividade e com trabalhar para um concorrente.'+REGRA],
+[/baixa (na|da) carteira|nao deram baixa|dar baixa/,'A empresa tem até 10 dias depois do fim do contrato para informar a saída na carteira e pagar a rescisão. O atraso no pagamento pode gerar multa de 1 salário.'+REGRA,'simule.html'],
+[/vender? (as |minhas |dias de |parte das )?ferias|abono pecuniario/,'Dá para vender até 1/3 das férias. O pedido deve ser feito até 15 dias antes de completar o período de 12 meses, e nesse caso a empresa não pode recusar.'+REGRA],
+[/falt\w+.*(casament|casar|falec|morte|luto|morreu|velorio)|(casament|falecimento|luto).*(dias|falt|folga)/,'Em regra, dá para faltar sem desconto por até 3 dias seguidos no casamento e até 2 dias no falecimento de cônjuge, pais, filhos ou irmãos. A convenção coletiva pode prever mais.'+REGRA],
+[/estabilidade/,'Alguns casos protegem o emprego por um tempo: gravidez, até 5 meses depois do parto; acidente ou doença do trabalho com benefício do INSS, 12 meses depois da volta; e membro eleito da CIPA, até 1 ano depois do mandato. A convenção coletiva pode trazer outros.'+REGRA],
+[/dano moral|danos morais|indenizacao/,'O dano moral depende do que aconteceu e das provas, como mensagens e pessoas que viram. Não existe valor certo nem garantia: cada caso é analisado pelo advogado.'],
+[/vale a pena.*(process|justica|acao)|(posso|como|quero|vou|devo) (eu )?(process\w*|entrar (na justica|com|contra))|\bprocessar\b|colocar? (a empresa )?na justica|botar no pau/,'O primeiro passo é organizar o que aconteceu, com datas, documentos e quem viu. Com isso, o advogado analisa se há um caminho e quais são os riscos. Em regra, o prazo é de até 2 anos depois da saída. Se quiser, eu anoto a sua história agora.'],
+[/empresa (fechou|faliu|quebrou|sumiu)|falencia/,'Quando a empresa fecha ou quebra, os direitos de quem trabalhou continuam existindo. Guarde contrato, contracheques e comprovantes, e fale logo com o escritório, porque há prazo para agir.'],
+[/home.?office|teletrabalho|trabalh\w+ (de|em) casa/,'O trabalho em casa deve estar no contrato por escrito, com o combinado sobre equipamentos e despesas. Quando há controle do horário, a hora extra também pode valer.'+REGRA],
+[/(nao|sem) (me )?(pag|receb)\w*.*(rescis|acerto|verbas)|(rescis|acerto|verbas).*(nao|sem) (me )?(pag|receb|ca)/,'O pagamento da rescisão deve sair em até 10 dias corridos depois do fim do contrato. O atraso pode gerar multa de 1 salário. Guarde o termo, os contracheques e as mensagens.'+REGRA,'simule.html'],
+[/(nao|sem) (me )?(pag|receb)\w* (o |meu |meus |de )*salario|salario.*(nao (caiu|pag|receb)|atras)/,'O salário deve ser pago até o 5º dia útil do mês seguinte. Atrasos repetidos são coisa séria e podem até justificar a rescisão indireta. Antes de parar de trabalhar, fale com o advogado.'+REGRA]];
 /* dúvidas de quem fala pela empresa: conferidas nos guias e artigos do site */
 const DE=[
 [/\bmarca\b|\bmarcas\b|patente|\binpi\b|software/,'O escritório também cuida do registro de marcas e patentes no INPI e da proteção de software. Conte o que a empresa quer proteger, e eu anoto.','empresas.html'],
@@ -159,18 +180,55 @@ const TEMASE=['O que o escritório faz?','Contratar','Demitir','Recebi um proces
 const temas=()=>daEmpresa()?TEMASE:TEMAS;
 const TEMAS=['O que o escritório faz?','Quem é o advogado?','Como você funciona?','Por que Justino?','Rescisão','Hora extra','FGTS','Quais ferramentas o site tem?'];
 const daEmpresa=()=>R.perfil?R.perfil==='Empresa':emp();
-const acha=x=>{const t=sa(x);return guiaDe(t)||ESC.find(d=>d[0].test(t))||D1.find(d=>d[0].test(t))||(daEmpresa()&&DE.find(d=>d[0].test(t)))||D.find(d=>d[0].test(t))};
+/* outras formas de dizer a mesma coisa, abreviações e erros comuns */
+const JEITOS=[[/\b(vcs|voceis)\b/g,'voces'],[/\b(vc|ce)\b/g,'voce'],[/\bq\b/g,'que'],[/\bpq\b/g,'por que'],[/\bqto\b/g,'quanto'],[/\bqdo\b/g,'quando'],[/\b(tb|tbm)\b/g,'tambem'],[/\b(n|nao|naum) /g,'nao '],[/\bhrs\b/g,'horas'],[/\b(pra|pro)\b/g,'para'],
+[/\bre(c|s|sc)i(s|c|z|ss)(ao|oes)\b/g,'rescisao'],[/\b(demi|dimi|deme)(s|c|ss|sc)ao\b/g,'demissao'],[/\b(dimi|deme|dime)ti/g,'demiti'],[/\b(horas?) (estra|exta|esta|ekstra)(s?)\b/g,'$1 extra$3'],[/\bdesenprego\b/g,'desemprego'],[/\bf(g|j)ts\b|\bfundo de garantia\b/g,'fgts'],
+[/\bme (demitiram|dispensaram|desligaram|desligou|despediram|despediu|demitiu|dispensou|cortaram|cortou|(mandaram|mandou|botaram|botou|colocaram|colocou) (embora|(para a|para|na) rua)|deram as contas|tiraram da empresa)/g,'fui demitido'],
+[/\b(fui|sou|estou|to) (desligad|despedid|cortad)[oa]\b|\bfui (mandad[oa] )?para (a )?rua\b|\bperdi (o|meu|o meu) (emprego|trabalho|trampo)\b/g,'fui demitido'],
+[/\b(nao|nunca) (me )?(assin|registr)\w+( (a )?minha carteira)?\b/g,'sem registro'],[/\b(me )?(machuquei|acidentei|cortei|queimei)\b|\bcai (da|do|de|na|no) (escada|andaime|telhado|maquina|moto|altura|trabalho|servico)/g,'sofri acidente'],[/\bdecimos?\b(?! terceir)/g,'decimo terceiro'],
+[/\bcarteira (nao|nunca) (foi )?assinada\b/g,'sem carteira']];
+const nor=x=>JEITOS.reduce((t,[a,b])=>t.replace(a,b),sa(x));
+/* uma letra trocada, faltando ou sobrando: compara com as palavras que ele conhece */
+const VOC='rescisao demissao demitido ferias salario insalubridade periculosidade assedio atestado gestante gravida intervalo almoco feriado domingo desemprego acidente decimo terceiro aviso previo carteira escala jornada noturno adicional calculadora simulador ferramenta escritorio advogado desconto estabilidade refeicao transporte pagamento'.split(' ');
+const perto=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let k=0,q=0,e=0;while(k<a.length&&q<b.length){if(a[k]===b[q]){k++;q++;continue}if(++e>1)return false;if(a[k]===b[q+1]&&a[k+1]===b[q]){k+=2;q+=2}else if(a.length>b.length)k++;else if(b.length>a.length)q++;else{k++;q++}}return e+(a.length-k)+(b.length-q)<=1};
+const conserta=t=>t.replace(/[a-z]{6,}/g,w=>w==='escola'||VOC.includes(w)?w:VOC.find(v=>perto(w,v))||w);
+const busca=t=>guiaDe(t)||ESC.find(d=>d[0].test(t))||D1.find(d=>d[0].test(t))||(daEmpresa()&&DE.find(d=>d[0].test(t)))||DN.find(d=>d[0].test(t))||D.find(d=>d[0].test(t))||DG.find(d=>d[0].test(t));
+const acha=x=>{const t=nor(x);return busca(t)||busca(conserta(t))};
 const pergunta=x=>/\?\s*$/.test(x)||/^(como|qual|quais|quanto|quando|por ?que|posso|tenho direito|o que|quem|voce|onde)\b/.test(sa(x));
 const E=()=>R.perfil==='Empresa';
-/* a história já diz que a pessoa saiu */
-const SAIU=()=>/\b(fui (mandad|demitid|dispensad|deslig)|me (mandaram embora|demitiram|dispensaram)|pedi (demissao|as contas|conta|para sair)|sai (da|do) )/.test(sa(R.hist||''));
+/* o que a pessoa contou antes de começar o cadastro */
+let CTX='';const conta=x=>/\b(fui|me|meus?|minhas?|eu|trabalh\w+|estou|to|nao (me )?(pag|receb)\w*|empresa|chefe|patrao)\b/.test(nor(x))&&x.trim().split(/\s+/).length>2&&x.length<600&&!/^(como|qual|quais|quem|onde|o que (e|o|a)|voce)\b/.test(sa(x));
+/* o que a pessoa já contou não é perguntado de novo */
+const DITO=()=>nor([R.hist,R.det,R.sit].filter(Boolean).join(' . '));
+const SAIU=()=>/\b(fui (mandad|demitid|dispensad)|me (mandaram embora|demitiram|dispensaram)|pedi (demissao|as contas|conta|para sair)|(ja )?sai (da|do|de la|ha|faz|ontem|mes|semana)|ja sai|^(eu )?sai\b|\bsai e |depois que sai|quando sai|(minha|na) rescisao)/.test(DITO());
+const FICA=()=>!SAIU()&&/\b(ainda (trabalho|estou)|continuo (trabalhando|la)|estou trabalhando|trabalho (la |nessa |numa |em |ha |faz |como |de )|vao me demitir|(quer|querem) me (demitir|mandar embora)|quero (sair|pedir))/.test(DITO());
+const PROF=/\b(auxiliar(?: de \w+| administrativ[oa])?|vendedora?|motorista|motoboy|caixa|atendente|operadora?(?: de \w+)?|garcom|garconete|cozinheir[oa]|recepcionista|porteir[oa]|vigilante|vigia|pedreir[oa]|servente|faxineir[oa]|domestica|enfermeir[oa]|tecnic[oa] (?:de|em) \w+|professora?|gerente(?: de \w+)?|supervisora?|estoquista|repositora?|balconista|frentista|mecanic[oa]|eletricista|soldadora?|costureira|manicure|cabeleireir[oa]|bancari[oa]|secretaria|analista(?: de \w+)?|assistente(?: de \w+| administrativ[oa])?|estagiari[oa]|cuidadora?|baba|entregadora?|ajudante(?: de \w+)?|telemarketing)\b/;
+const fatos=()=>{if(E()||!R.perfil)return;const t=DITO();
+if(!R.sit&&FICA())R.sit='Ainda trabalho lá';
+if(!R.sit&&SAIU())R.sit='Já saí';
+if(!R.saida&&SAIU()&&!/trabalh\w+[^.]{0,20}\b(ha|faz|por)\b/.test(t)&&/\b(ontem|anteontem|hoje|essa semana|esse mes|(semana|mes) passad[oa]|(ha|faz|tem) (uns |umas |cerca de |quase )?(([1-9]|1[01]|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez) mes(es)?|(\d{1,2}|um|uma|dois|duas|tres|alguns|poucos) (dias?|semanas?)))\b/.test(t))R.saida='Menos de 1 ano';
+if(!R.saida&&SAIU()&&/^\W*(uns |umas |quase )?(\d{1,2}|um|uma|dois|duas|tres) (dias?|semanas?|mes(es)?)\W*$/.test(sa(R.det||''))&&parseInt(R.det)!==12)R.saida='Menos de 1 ano';
+if(!R.cargo){const o=(R.hist||'')+' . '+(R.det||''),c=sa(o).match(new RegExp('\\b(?:trabalh\\w+|sou|era|fui contratad[oa]|contratad[oa]|atu\\w+)(?: la| ali| aqui)? (?:como |de |no |na )?(?:um |uma )?'+PROF.source));if(c){const k=sa(o).indexOf(c[1],c.index),n=sa(o).length===o.length?o.slice(k,k+c[1].length):c[1];R.cargo=n[0].toUpperCase()+n.slice(1)}}
+if(!R.prova&&/\btenho\b[^.]{0,40}\b(prints?|mensage\w+|audios?|videos?|fotos?|testemunhas?|contracheques?|holerites?|documentos?|provas?)\b/.test(t))R.prova=t.match(/\btenho\b[^.]{0,60}/)[0].replace(/^tenho /,'').trim()};
+/* uma frase humana sobre o que a pessoa contou, antes da próxima pergunta */
+const sente=t=>E()?(/process|audiencia|notifica|fiscal/.test(t)?'Vamos com calma. O mais importante agora são as datas.':/furt|roub|desvi|sumi/.test(t)?'Que situação delicada. Vamos anotar com cuidado.':/preven|risco|audit/.test(t)?'Que bom que a empresa quer cuidar disso antes.':'Certo, já entendi o assunto.')
+:/pedi (demissao|as contas|conta|para sair)/.test(t)?'Entendi, foi você quem pediu para sair.'
+:SAIU()?'Sinto muito pela saída. Sei que é um momento difícil, e vamos organizar isso com calma.'
+:/gravid|gestante/.test(t)?'Esse momento merece cuidado, e é bom que você tenha vindo perguntar.'
+:/hora|jornada|almoco|escala|folga|domingo|feriado/.test(t)?'Entendi, o problema está no horário de trabalho.'
+:/salario|fgts|pagamento|comiss|receb/.test(t)?'Entendi, o problema está no que deveria ter sido pago.'
+:/sem (registro|carteira)|\bpj\b/.test(t)?'Entendi, você trabalha ou trabalhou sem o registro.':'Obrigado por me contar.';
 /* o que perguntar depois da história, conforme o assunto */
 const DET={t:[
-[/assedi|humilh|gritar?|grita|xing|ameac|constrang/,'Sinto muito que tenha passado por isso. Há quanto tempo acontece, e alguém viu? Conte só o que se sentir à vontade.'],
-[/acident|doen|cirurgi|afast|atestad/,'Sinto muito. A empresa abriu a CAT? Você precisou ficar afastado do trabalho?'],
+[/assedi|humilh|gritar?|grita|xing|ameac|constrang/,'Há quanto tempo isso acontece, e alguém viu? Conte só o que se sentir à vontade.'],
+[/acident|doen|cirurgi|afast|atestad/,'A empresa abriu a CAT? Você precisou ficar afastado do trabalho?'],
 [/gravid|gestante|gestac/,'A empresa já sabe da gravidez? Desde quando?'],
 [/sem (registro|carteira)|nao (me )?(assin|registr)|\bpj\b/,'Desde quando trabalha lá, e como recebe o pagamento?'],
-[{test:SAIU},'O que a empresa pagou até agora, e o que ficou faltando?'],
+[/justa causa/,'O que a empresa alegou para a justa causa, e você assinou algum papel?'],
+[/pedi (demissao|as contas|conta|para sair)/,'O que fez você decidir sair, e o que a empresa já pagou?'],
+[{test:t=>SAIU()&&/nao (me )?(pag|receb)|sem receber/.test(t)},'O que a empresa disse sobre o pagamento, e quanto tempo você trabalhou lá?'],
+[{test:t=>SAIU()&&/sem (me )?(explic|motivo|dizer|falar|aviso)/.test(t)},'A empresa já pagou alguma coisa da rescisão? E quanto tempo você trabalhou lá?'],
+[{test:SAIU},'A empresa explicou o motivo? E já pagou alguma coisa da rescisão?'],
 [/demiti|demissao|mandar embora|dispens|rescis|justa causa|acerto/,'O que a empresa disse até agora? Já existe data para a saída?'],
 [/hora|jornada|almoco|escala|folga|domingo|feriado/,'Qual era o horário de verdade, e como o ponto é marcado? Exemplo: das 8h às 19h, no papel'],
 [/salario|fgts|pagamento|comiss|receb/,'Desde quando isso acontece, e a empresa deu alguma explicação?']],
@@ -184,14 +242,14 @@ e:[[/furt|roub|desvi|sumi/,'O que sumiu e desde quando? Existe câmera, controle
 const P={
 perfil:{n:'Quem fala',q:()=>'Combinado! Você fala como trabalhador ou como empresa?',o:['Sou trabalhador','Sou empresa']},
 hist:{n:'O que aconteceu',q:()=>E()?'O que a empresa precisa resolver? Toque em uma opção ou conte com as suas palavras.':'Agora me conta: o que aconteceu? Pode escrever do seu jeito, sem pressa.',o:()=>E()?['Recebi um processo','Quero contratar','Preciso demitir','Prevenir problemas']:0},
-det:{n:'Detalhes',q:()=>(DET[E()?'e':'t'].find(z=>z[0].test(sa(R.hist)))||[0,E()?'Desde quando isso acontece, e a empresa já tomou alguma medida?':'Há quanto tempo isso acontece?'])[1]},
-sit:{n:'Situação',q:()=>'Entendi. Hoje você ainda trabalha nessa empresa?',o:['Ainda trabalho lá','Já saí'],pula:()=>E()||SAIU()},
-saida:{n:'Saída',q:()=>'Faz quanto tempo que você saiu?',o:['Menos de 1 ano','De 1 a 2 anos','Mais de 2 anos'],pula:()=>E()||!SAIU()&&(!/sai/.test(sa(R.sit||''))||/ainda/.test(sa(R.sit||'')))},
-cargo:{n:'Cargo',q:()=>'Qual é, ou era, o seu cargo? Exemplo: Auxiliar de produção',m:'Auxiliar de produção',pula:E},
-prova:{n:'O que tem guardado',q:()=>E()?'O que a empresa já tem sobre isso? Toque em uma opção ou escreva.':'O que você tem guardado sobre isso? Toque em uma opção ou escreva.',o:()=>E()?['Contratos','Ponto e folha','Mensagens','Mais de um','Nada ainda']:['Mensagens','Documentos','Alguém que viu','Mais de um','Nada ainda']},
+det:{n:'Detalhes',q:()=>(DET[E()?'e':'t'].find(z=>z[0].test(nor(R.hist)))||[0,E()?'Desde quando isso acontece, e a empresa já tomou alguma medida?':'Me conta mais um pouco: quando foi isso, e o que a empresa disse?'])[1]},
+sit:{n:'Situação',q:()=>'Hoje você ainda trabalha nessa empresa?',o:['Ainda trabalho lá','Já saí'],pula:()=>E()||!!R.sit},
+saida:{n:'Saída',q:()=>'Faz quanto tempo que você saiu?',o:['Menos de 1 ano','De 1 a 2 anos','Mais de 2 anos'],pula:()=>E()||!!R.saida||!SAIU()},
+cargo:{n:'Cargo',q:()=>(SAIU()?'Qual era o seu cargo lá?':'Qual é o seu cargo?')+' Exemplo: Auxiliar de produção',m:'Auxiliar de produção',pula:()=>E()||!!R.cargo},
+prova:{n:'O que tem guardado',q:()=>E()?'O que a empresa já tem sobre isso? Toque em uma opção ou escreva.':(z=>/assedi|humilh|grit|xing|ameac/.test(z)?'Ficou alguma mensagem, algum áudio ou alguém que viu?':/hora|jornada|escala|ponto/.test(z)?'Você tem algo que mostre o seu horário, como ponto, mensagens ou alguém que viu?':/acident|doen|atestad|afast/.test(z)?'Você guardou atestados, exames ou mensagens sobre isso?':SAIU()?'Você tem guardado o termo de rescisão, contracheques ou conversas com a empresa?':'O que você tem guardado sobre isso?')(DITO())+' Toque em uma opção ou escreva.',pula:()=>!!R.prova,o:()=>E()?['Contratos','Ponto e folha','Mensagens','Mais de um','Nada ainda']:['Mensagens','Documentos','Alguém que viu','Mais de um','Nada ainda']},
 nome:{n:'Nome',q:()=>'Estamos quase no fim. Qual é o seu nome completo? Exemplo: Maria da Silva',m:'Maria da Silva'},
 fone:{n:'WhatsApp',q:()=>`Obrigado, ${R.nome.split(' ')[0]}! Qual é o seu WhatsApp, com DDD? Exemplo: (11) 91234-5678`,m:'(11) 91234-5678',t:'tel'},
-cidade:{n:'Cidade',q:()=>(E()?'Em qual cidade fica a empresa?':'Em qual cidade fica o trabalho?')+' Exemplo: Campinas/SP',m:'Campinas/SP'},
+cidade:{n:'Cidade',q:()=>(E()?'Em qual cidade fica a empresa?':SAIU()?'Em qual cidade ficava o trabalho?':'Em qual cidade fica o trabalho?')+' Exemplo: Campinas/SP',m:'Campinas/SP'},
 hora:{n:'Melhor horário',q:()=>'Qual é o melhor horário para o escritório falar com você?',o:['De manhã','À tarde','No fim do dia','Qualquer horário']}};
 const ORD=Object.keys(P);
 /* aba em que a pessoa está: empresa ou trabalhador */
@@ -208,7 +266,8 @@ if(INS.test(t)&&dele&&!terc&&n<14)return OFE[ofe++%OFE.length];
 if(/^((voce|vc|justino)[, ]+)?(quer|manda|vamos|bora|voce|vc|tu)\b.*\b(nudes?|sexo|transar|pelad[oa]|namorar|beijar|beijo)\b/.test(t)&&!terc&&n<12)return'Dessas coisas eu não entendo nada! O que eu gosto mesmo é de ouvir histórias e ajudar.';
 if(/^(k{3,}|(ha|he|hua|rs){2,}|rs|kk)\W*$/.test(t))return'Que bom ver você rindo! Eu adoro quando isso acontece.';
 if(meio)return'';
-if(/\b(me chamo|meu nome (e|eh)|eu sou a|aqui (e|eh) a)\b/.test(t)&&n<10&&xara(t))return xara(t);
+if((/^((oi|ola|e|sou|eu|a|o)[, ]+)*(so(ph|f)ia|clara)( (e|ou) (a )?(so(ph|f)ia|clara))?\W*$/.test(t)||/\b(me chamo|meu nome|eu sou a|sou a|aqui (e|eh) a|chama\w*|filhas?|conhece|quem (e|eh))\b/.test(t)&&n<12)&&xara(t))return xara(t);
+const nm=x.match(/^(?:oi+,? |ol[áa],? )?(?:me chamo|meu nome (?:é|e)|eu me chamo) ([A-Za-zÀ-ÿ]{2,20})\s*\W*$/i);if(nm)return'Muito prazer, '+nm[1][0].toUpperCase()+nm[1].slice(1)+'! Que bom ter você aqui.';
 if(INS.test(t)&&terc&&!acha(x))return'Puxa, sinto muito. Ninguém merece um ambiente assim.';
 if(/\b(conta|sabe|fala|manda|diz)\b.*\b(piada|algo engracado)/.test(t))return'Sei uma! Por que o relógio de ponto nunca se atrasa? Porque ele já mora no trabalho.\n\nEu rio toda vez que conto essa.';
 if(/\b(gosta|gostas|ama|curte|adora)\b.*\b(animal|animais|bichos?|bichinhos?|cachorr\w+|gat\w+|pets?|passarinho\w*)/.test(t)||/\b(cachorr\w+|gatinh\w+|gat[oa]|bichinho|pet)\b/.test(t)&&/^(tenho|meu|minha|olha|eu tenho|adotei)\b/.test(t)&&!/demit|trabalh|empresa|chefe|pet ?shop|mord/.test(t))return'Ah, eu amo animais! Cachorro, gato, passarinho, tartaruga, todos. Se você tem um, faz um carinho nele por mim?';
@@ -220,22 +279,29 @@ if(/\b(estou|to|ando|me sinto|me sentindo) (muito |tao |bem )?(trist\w*|mal|sozi
 return''};let ULT='';
 let R={},passo='ola',corrige=0,ocup=0,ses=0,erros=0,T=[];
 const fala=(x,c)=>{const e=document.createElement('p');e.className=c;x.split(/(https:\/\/(?:[a-z]+\.)?allanoliveiraadv\.com\.br(?:\/[\w\-/.]*[\w/])?)/).forEach((k,n)=>{if(n%2){const a=document.createElement('a');a.href=k;a.target='_blank';a.rel='noopener';a.textContent=k.replace('https://','').replace('.html','');e.append(a)}else e.append(k)});m.append(e);m.scrollTop=m.scrollHeight;return e};
-const ops=L=>{s.replaceChildren(...(L||[]).map((x,n)=>{const l=Array.isArray(x),e=document.createElement(l?'a':'button');if(l){e.href=x[1];e.target='_blank';e.rel='noopener';e.textContent=x[0]}else{e.type='button';e.textContent=x;e.onclick=()=>resp(x)}if(/^(Pode|Pode enviar)$/.test(e.textContent))e.className='p';return e}));m.scrollTop=m.scrollHeight};
+/* mostra sempre o começo da última fala, mesmo quando os botões ou o teclado mudam o espaço */
+const desce=()=>{const u=m.lastElementChild;if(!u)return;const topo=u.offsetTop-m.offsetTop-10;m.scrollTop=u.className==='a'&&u.offsetHeight>m.clientHeight-20?topo:m.scrollHeight};
+const rola=()=>{desce();requestAnimationFrame(desce);for(const z of[80,320])setTimeout(desce,z)};
+const ops=L=>{s.replaceChildren(...(L||[]).map((x,n)=>{const l=Array.isArray(x),e=document.createElement(l?'a':'button');if(l){e.href=x[1];e.target='_blank';e.rel='noopener';e.textContent=x[0]}else{e.type='button';e.textContent=x;e.onclick=()=>resp(x)}if(/^(Pode|Pode enviar)$/.test(e.textContent))e.className='p';return e}));rola()};
 const campo=(z={})=>{i.placeholder=z.m||'Escreva aqui';i.inputMode=z.t||'text'};
-const zera=()=>{ses++;p.classList.remove('pensa');R={};T=[];passo='ola';corrige=erros=ocup=0;m.replaceChildren();campo();fala(OLA(),'a');ops(['Pode','Tenho uma dúvida','Prefiro não'])};
+const zera=()=>{ses++;p.classList.remove('pensa');R={};CTX='';T=[];passo='ola';corrige=erros=ocup=0;m.replaceChildren();campo();fala(OLA(),'a');ops(['Pode','Tenho uma dúvida','Prefiro não'])};
 const alt=()=>{i.style.height='50px';i.style.height=Math.min(130,i.scrollHeight+2)+'px'};
 /* responde com uma pequena pausa, como numa conversa */
 const diz=(t,o,z)=>new Promise(ok=>{const k=ses,e=fala('','a d');e.innerHTML='<i></i><i></i><i></i>';e.setAttribute('aria-label','Justino está escrevendo');p.classList.add('pensa');ops();
-setTimeout(()=>{if(k!==ses)return;e.remove();p.classList.remove('pensa');fala(t,'a');T.push('Justino: '+t);campo(z);ops(o);m.scrollTop=m.scrollHeight;ok()},Math.min(1100,450+t.length*3))});
+setTimeout(()=>{if(k!==ses)return;e.remove();p.classList.remove('pensa');fala(t,'a');T.push('Justino: '+t);campo(z);ops(o);ok()},Math.min(1100,450+t.length*3))});
 const vai=(k,antes='')=>{passo=k;return diz((antes?antes+'\n\n':'')+P[k].q(),typeof P[k].o==='function'?P[k].o():P[k].o,P[k])};
 const resumo=()=>ORD.filter(k=>R[k]).map(k=>P[k].n+': '+R[k]).join('\n');
 const revisa=antes=>{passo='conf';corrige=0;return diz((antes?antes+'\n\n':'')+'Confere se está tudo certo:\n\n'+resumo()+'\n\nPosso enviar para o escritório?',['Pode enviar','Corrigir','Não enviar'])};
-const segue=antes=>{if(corrige&&passo==='perfil'){corrige=0;for(const k of['det','sit','saida','cargo'])delete R[k];return vai('hist')}if(corrige)return revisa(antes);if(R.nome&&R.fone&&passo!=='hora'){const f=ORD.slice(ORD.indexOf(passo)+1).find(k=>!R[k]&&!(P[k].pula&&P[k].pula()));return f?vai(f,antes):revisa(antes)}const n=ORD.slice(ORD.indexOf(passo)+1).find(k=>!(P[k].pula&&P[k].pula()));return n?vai(n,antes):revisa(antes)};
+const segue=antes=>{if(corrige&&passo==='perfil'){corrige=0;for(const k of['det','sit','saida','cargo','prova'])delete R[k];return vai('hist')}if(corrige)return revisa(antes);if(R.nome&&R.fone&&passo!=='hora'){const f=ORD.slice(ORD.indexOf(passo)+1).find(k=>!R[k]&&!(P[k].pula&&P[k].pula()));return f?vai(f,antes):revisa(antes)}const n=ORD.slice(ORD.indexOf(passo)+1).find(k=>!R[k]&&!(P[k].pula&&P[k].pula()));return n?vai(n,antes):revisa(antes)};
 const zap=()=>['Abrir o WhatsApp',WA+'?text='+encodeURIComponent(('Olá! Conversei com o Justino no site.\n\n'+resumo()).slice(0,1200))];
+/* sem resposta pronta: muda conforme o que a pessoa escreveu */
+let ns=0;const naosei=x=>{anota(x);if(pergunta(x))return['Essa eu não sei responder com segurança, e prefiro não inventar. O escritório confirma pelo WhatsApp.','Boa pergunta! Essa passa do que eu sei, então é melhor o escritório responder pelo WhatsApp. Quer me contar o que aconteceu, para eu já deixar anotado?'][ns++%2];
+if(conta(x))return'Obrigado por me contar. Quer que eu anote isso para o escritório analisar? É só tocar em “Contar o meu caso”, e eu continuo daqui.';
+return'Acho que não entendi bem. Você pode me explicar com outras palavras?'};
 /* anota a pergunta sem resposta, sem nome, telefone ou e-mail (o servidor limpa de novo) */
 const anota=x=>{if(!pergunta(x)||x.length>200)return;let q=x;for(const n of String(R.nome||'').split(' '))if(n.length>2)q=q.split(n).join('');
 try{fetch('https://pagamento.allanoliveiraadv.com.br/duvida',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({pergunta:q,publico:emp()?'empresa':'trabalhador'})}).catch(()=>{})}catch{}};
-const tira=x=>{const d=acha(x);return d?(typeof d[1]==='function'?d[1]():d[1])+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):(anota(x),'Essa eu não sei responder com segurança, e prefiro não inventar. O escritório confirma pelo WhatsApp.')};
+const tira=x=>{const d=acha(x);return d?(typeof d[1]==='function'?d[1]():d[1])+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):naosei(x)};
 const SUG=()=>{const t=sa(R.hist+' '+R.det);if(E())return/contrat|admiss|registr/.test(t)?['O guia “Como contratar certo” ajuda a preparar a contratação:','guia.html']:/demit|deslig|dispens|justa causa/.test(t)?['O guia “Como demitir sem gerar passivo” ajuda a não esquecer nenhuma etapa:','guia.html']:['A Análise de Riscos mostra onde a empresa está mais exposta:','simule.html'];
 return/demit|mandad|rescis|acerto|dispens|pedi/.test(t)?['Enquanto isso, a Calculadora de Rescisão ajuda a conferir os valores:','simule.html']:['Enquanto isso, o Simulador de Direitos mostra o que pode se aplicar ao seu cargo:','simule.html']};
 async function envia(){
@@ -269,28 +335,35 @@ if(passo==='pausa')return diz('Estou por aqui. O CVV atende agora mesmo pelo 188
 if(passo==='ola'||passo==='duv'||passo==='fim'){
 if(passo==='ola'&&/^(prefiro nao|agora nao)\b|^nao( quero| precisa|,? obrigad[oa])?\W*$/.test(t)||/^so isso/.test(t))return passo='duv',diz('Tudo bem, não anotei nada. Se preferir, fale direto com o escritório pelo WhatsApp ou me faça uma pergunta.',[['Abrir o WhatsApp',WA],'Tenho uma dúvida']);
 if(/^(tenho uma duvida|outra duvida)/.test(t)){passo=passo==='fim'?'fim':'duv';return diz('Pode perguntar! Escreva a sua dúvida ou toque em um assunto.',temas())}
-if(/^(pode|sim|claro|ok|quero contar|contar o meu caso|aceito|vamos)\b/.test(t)&&passo!=='fim'){if(!emp())return vai('perfil');R.perfil='Empresa';return vai('hist','Combinado!')}
-const f=passo==='fim';if(passo==='ola'&&!pergunta(x)&&!acha(x))return diz('Antes de anotar, preciso do seu sim. Posso registrar as suas respostas para o escritório entrar em contato?',['Pode','Tenho uma dúvida','Prefiro não']);
+if(/^(pode|sim|claro|ok|quero contar|contar o meu caso|aceito|vamos)\b/.test(t)&&passo!=='fim'){if(emp())R.perfil='Empresa';else if(CTX&&!/\b(meu|minha|um|uma) (funcionari|empregad)|minha empresa|sou (dono|dona|empres|patrao)/.test(nor(CTX)))R.perfil='Trabalhador';
+if(CTX&&R.perfil){R.hist=CTX;CTX='';fatos();return vai('det','Combinado! Já anotei o que você me contou, então não precisa repetir.')}
+return R.perfil?vai('hist','Combinado!'):vai('perfil')}
+if(conta(x))CTX=x;const f=passo==='fim';if(passo==='ola'&&!pergunta(x)&&!acha(x))return diz((conta(x)?'Obrigado por me contar. ':'')+'Antes de anotar, preciso do seu sim. Posso registrar as suas respostas para o escritório entrar em contato?',['Pode','Tenho uma dúvida','Prefiro não']);
 if(!f)passo='duv';return diz(tira(x),f?['Outra dúvida',['Abrir o WhatsApp',WA]]:['Contar o meu caso','Outra dúvida',['Abrir o WhatsApp',WA]])}
 if(passo==='conf'){
 if(/^(pode|sim|ok|certo|isso|esta certo|envia)/.test(t))return envia();
 if(/^corrig/.test(t)){passo='qual';return diz('Claro. O que você quer corrigir?',ORD.filter(k=>R[k]).map(k=>P[k].n))}
 if(/^nao\b.*\b(certo|correto|certa|correta|e isso|errad)/.test(t)||/\berrad[oa]\b/.test(t)){passo='qual';return diz('Claro. O que você quer corrigir?',ORD.filter(k=>R[k]).map(k=>P[k].n))}
-if(/^nao/.test(t)){R={};T=[];passo='duv';return diz('Tudo bem, não enviei nada e apaguei as respostas. Se mudar de ideia, é só me chamar.',['Contar o meu caso','Tenho uma dúvida'])}
+if(/^nao/.test(t)){R={};CTX='';T=[];passo='duv';return diz('Tudo bem, não enviei nada e apaguei as respostas. Se mudar de ideia, é só me chamar.',['Contar o meu caso','Tenho uma dúvida'])}
 return diz('Toque em “Pode enviar” se estiver tudo certo, ou em “Corrigir” para mudar alguma resposta.',['Pode enviar','Corrigir','Não enviar'])}
 if(passo==='qual'){const q=ORD.find(z=>sa(P[z].n)===t);if(!q)return revisa();corrige=1;return vai(q)}
 /* respostas dos passos */
 if(passo==='perfil'){if(/empresa|patrao|empregador|socio|dono/.test(t))R.perfil='Empresa';else if(/trabalh|emprega|funcion/.test(t))R.perfil='Trabalhador';else return diz('Só para eu fazer as perguntas certas: você é trabalhador ou empresa?',P.perfil.o)}
 else if(passo==='fone'){const f=fone(x);if(!f||!f.ok){if(erros++<2)return diz('Parece que faltou algum número. Escreva o DDD e o número completo. Exemplo: (11) 91234-5678',0,P.fone);R.fone='';passo='duv';return diz('Sem problema. Para o escritório responder, o melhor é chamar direto pelo WhatsApp. O texto já vai pronto.',[zap(),'Começar de novo'])}R.fone=f.f}
-else if(passo==='nome'){const n=x.replace(/^(meu nome (e|é)|me chamo|sou (o|a)|eu sou)\s+/i,'').trim();if(n.length<2||/\d/.test(n))return diz('Como você se chama? Exemplo: Maria da Silva',0,P.nome);R.nome=n.slice(0,90)}
-else if((passo==='hist')&&x.length<12&&!E())return diz('Pode contar um pouco mais? O que aconteceu, e como isso afetou você?');
-else R[passo]=x;
+else if(passo==='nome'){const n=x.replace(/^(meu nome (e|é)|me chamo|sou (o|a)|eu sou)\s+/i,'').trim();if(n.length<2||/\d/.test(n)||/^(sim|nao|ok|certo|isso|pode|prefiro nao.*|nao quero.*)$/.test(sa(n)))return diz('Como você se chama? Exemplo: Maria da Silva',0,P.nome);R.nome=n.slice(0,90)}
+else if((passo==='hist')&&x.length<12&&!E()&&!acha(x))return diz('Pode contar um pouco mais? O que aconteceu, e como isso afetou você?');
+else if(!erros&&(passo==='sit'&&!/ainda|trabalh|estou|continuo|\b(sim|nao|sai|saiu|fui|pedi|demiti\w*|afastad\w*|ferias|licenca)\b/.test(nor(x))||passo==='cargo'&&/^[\d\W]*(dias?|semanas?|mes(es)?|anos?)?\W*$/.test(t)||passo==='saida'&&!/\d|\b(um|uma|dois|duas|tres|dias?|semanas?|mes|meses|anos?|ontem|hoje|pouco|muito|recente|sei|lembro|prefiro)\b/.test(t)||/^(cargo|cidade|nome)$/.test(passo)&&/^(sim|nao|ok|certo|isso|talvez)\W*$/.test(t))){erros=1;return vai(passo,'Desculpe, acho que não peguei essa parte.')}
+else{erros=0;R[passo]=passo==='sit'?(/^(sim|ainda|trabalho|estou|continuo|to)\b/.test(t)?'Ainda trabalho lá':/^nao\W*$/.test(t)?'Já saí':x):passo==='cargo'?(z=>z[0].toUpperCase()+z.slice(1))(x.replace(/^(eu )?(era|sou|fui|trabalh\S+)( como| de)?( uma?)? (?=\S)/i,'')):passo==='prova'?x.replace(/^tenho (?=\S)/i,''):x}
 if(passo==='hist'&&/\b(ja tenho|tenho um|tenho uma|meu|minha) advogad/.test(t)&&!/nao tenho/.test(t)){R={};passo='duv';return diz('Se você já tem advogado nesse caso, o certo é falar com ele primeiro. Por isso não vou anotar os detalhes. Posso ajudar com uma dúvida geral.',['Tenho uma dúvida','Contar o meu caso'])}
-let a=perigo;
+fatos();
+let a=perigo;const naosabe=/^(eu )?(nao (sei|lembro|tenho certeza)|sei la|prefiro nao (dizer|falar|responder)|nao quero (dizer|falar))\b/.test(t);if(naosabe)a='Sem problema, seguimos sem isso.';
+/* perguntou no meio da história: responde antes de continuar */
+if(passo==='hist'&&!a&&!E()&&(/\?|\b(quero|queria|gostaria de|preciso) (saber|entender)|(quais|meus?) (sao )?(os )?(meus )?direitos?\b/.test(nor(x)))&&acha(x))a=sente(nor(x))+'\n\n'+tira(x)+'\n\nPara o escritório olhar o seu caso:';
 if(passo==='nome'&&!a)a=xara(t);
-if(passo==='saida'&&!/menos/.test(t))a='Anotado. Como já passou de 1 ano, vale falar logo com o escritório, porque existe prazo para agir.';
-if((passo==='hist'||passo==='det')&&!a&&/humilh|chor(o|ei|ando)|trist|desesper|com medo|depress|panico|doente|acident|faleceu|perdi (o |a |um |uma )?(bebe|filh|pai|mae)|burr[oa]|xing/.test(t))a='Sinto muito que você tenha passado por isso. Obrigado por confiar em mim para contar.';
-if(passo==='det'&&!a)a='Obrigado por explicar.';
+if(passo==='saida'&&/\banos?\b/.test(t)&&!/menos|quase/.test(t))a='Anotado. Como já passou de 1 ano, vale falar logo com o escritório, porque existe prazo para agir.';
+if((passo==='hist'||passo==='det')&&!a&&/humilh|\bgrit|ameac|assedi|chor(o|ei|ando)|trist|desesper|com medo|depress|panico|doente|acident|faleceu|perdi (o |a |um |uma )?(bebe|filh|pai|mae)|burr[oa]|xing/.test(nor(x)))a='Sinto muito que você tenha passado por isso. Obrigado por confiar em mim para contar.';
+if(passo==='hist'&&!a)a=sente(nor(x));
+if(passo==='det'&&!a)a=/aguent|cansad|estress|esgotad/.test(t)?'Entendo. Obrigado por confiar em mim para contar.':/^(nao|nada|ainda nao|nenhum)/.test(t)?'Certo, vou deixar isso anotado.':['Obrigado por explicar, isso ajuda bastante.','Anotei tudo aqui.','Certo, agora ficou mais claro.'][x.length%3];
 return segue(a)}
 i.addEventListener('input',alt);i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();resp(i.value)}});
 /* com o teclado aberto, a janela se ajusta ao espaço que sobra */
@@ -300,7 +373,8 @@ const chama=()=>{if(!p.hidden)return;av.querySelector('span').textContent=emp()?
 const viu=()=>{some();try{sessionStorage.setItem('justino','ok')}catch{}};let ja=0;try{ja=sessionStorage.getItem('justino')==='ok'}catch{}
 if(!ja)at=setTimeout(chama,1500);ax.onclick=viu;addEventListener('resize',()=>{if(!av.hidden)chama()});
 new MutationObserver(()=>{if(!av.hidden)chama();if(passo==='ola'&&!T.length&&m.children.length)zera()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-perfil']});av.onclick=()=>b.click();
-const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&&vv.scale<1.05;p.style.height=c?vv.height+'px':'';p.style.top=c?vv.offsetTop+'px':'';p.style.bottom=c?'auto':'';if(c)m.scrollTop=m.scrollHeight};
+const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&&vv.scale<1.05;p.style.height=c?vv.height+'px':'';p.style.top=c?vv.offsetTop+'px':'';p.style.bottom=c?'auto':'';if(c)rola()};
+if(window.ResizeObserver)new ResizeObserver(desce).observe(m);
 if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
 $('form').onsubmit=e=>{e.preventDefault();resp(i.value)};
 const fecha=()=>{p.hidden=true;b.hidden=false;b.focus()};
