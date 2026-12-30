@@ -162,11 +162,14 @@ const CAR=['Ai, que carinho! Muito obrigado pelas palavras. Se este rostinho cor
 /* o jeito do Justino: sem malícia, educado, curioso, ama histórias, pessoas e animais; nunca se ofende nem revida */
 const INS=/\b(burr[oa]|idiota|imbecil|besta|inutil|lixo|ridicul[oa]|chat[oa]|fei[oa]|bob[oa]|otari[oa]|trouxa|porcaria|merda|bosta|estupid[oa]|retardad[oa]|palhac[oa]|fdp|arrombad[oa]|babaca|cretin[oa]|pior|horrivel|pessim[oa]|desgrac\w*|filho da puta|corno|viado|cala a boca|cale a boca|odeio (voce|vc|tu)|nao (serve|presta)( pra| para)?( nada)?|vai se \w+|vai tomar \w+|vsf|vtnc|vai pro inferno)\b/,
 OFE=['Tudo bem, não fiquei chateado. Tem dia que é difícil mesmo, e eu continuo aqui com o mesmo carinho.','Puxa, desculpa se não ajudei como você esperava. Ainda estou aprendendo e quero muito acertar. Você me conta de outro jeito?','Eu gosto de você do mesmo jeito! Se algo deixou você bravo, pode contar. Escutar é o que eu mais gosto de fazer.'];let ofe=0;
+/* surpresa carinhosa para quem se chama Sophia ou Clara */
+const xara=t=>{const a=/\bso(ph|f)ia\b/.test(t),b=/\bclara\b/.test(t);return a&&b?'Ah, que legal! São os nomes das filhas do chefinho. Ele tem um carinho muito especial por elas.':a||b?'Ah, que legal! É o nome de uma das filhas do chefinho. Ele tem um carinho muito especial por elas.':''};
 const jeito=(t,x,meio)=>{const n=t.split(/\s+/).length,terc=/\b(chefe|patrao|patroa|gerente|supervisor|encarregad[oa]|coleg\w+|empresa|dono|dona|rh|cliente|ele|ela|eles|elas|me (chamou|chama|chamaram|xing\w+|disse|falou|mandou))\b/.test(t),dele=/\b(voce|vc|tu|justino|robo|robozinho|bot)\b/.test(t)||/^(seu|sua|que|vai|cala|cale|vsf|vtnc|fdp)\b/.test(t)||n<=2;
 if(INS.test(t)&&dele&&!terc&&n<14)return OFE[ofe++%OFE.length];
 if(/^((voce|vc|justino)[, ]+)?(quer|manda|vamos|bora|voce|vc|tu)\b.*\b(nudes?|sexo|transar|pelad[oa]|namorar|beijar|beijo)\b/.test(t)&&!terc&&n<12)return'Dessas coisas eu não entendo nada! O que eu gosto mesmo é de ouvir histórias e ajudar.';
 if(/^(k{3,}|(ha|he|hua|rs){2,}|rs|kk)\W*$/.test(t))return'Que bom ver você rindo! Eu adoro quando isso acontece.';
 if(meio)return'';
+if(/\b(me chamo|meu nome (e|eh)|eu sou a|aqui (e|eh) a)\b/.test(t)&&n<10&&xara(t))return xara(t);
 if(INS.test(t)&&terc&&!acha(x))return'Puxa, sinto muito. Ninguém merece um ambiente assim.';
 if(/\b(conta|sabe|fala|manda|diz)\b.*\b(piada|algo engracado)/.test(t))return'Sei uma! Por que o relógio de ponto nunca se atrasa? Porque ele já mora no trabalho.\n\nEu rio toda vez que conto essa.';
 if(/\b(gosta|gostas|ama|curte|adora)\b.*\b(animal|animais|bichos?|bichinhos?|cachorr\w+|gat\w+|pets?|passarinho\w*)/.test(t)||/\b(cachorr\w+|gatinh\w+|gat[oa]|bichinho|pet)\b/.test(t)&&/^(tenho|meu|minha|olha|eu tenho|adotei)\b/.test(t)&&!/demit|trabalh|empresa|chefe|pet ?shop|mord/.test(t))return'Ah, eu amo animais! Cachorro, gato, passarinho, tartaruga, todos. Se você tem um, faz um carinho nele por mim?';
@@ -242,6 +245,7 @@ else if((passo==='hist')&&x.length<12&&!E())return diz('Pode contar um pouco mai
 else R[passo]=x;
 if(passo==='hist'&&/\b(ja tenho|tenho um|tenho uma|meu|minha) advogad/.test(t)&&!/nao tenho/.test(t)){R={};passo='duv';return diz('Se você já tem advogado nesse caso, o certo é falar com ele primeiro. Por isso não vou anotar os detalhes. Posso ajudar com uma dúvida geral.',['Tenho uma dúvida','Contar o meu caso'])}
 let a=perigo;
+if(passo==='nome'&&!a)a=xara(t);
 if(passo==='saida'&&!/menos/.test(t))a='Anotado. Como já passou de 1 ano, vale falar logo com o escritório, porque existe prazo para agir.';
 if((passo==='hist'||passo==='det')&&!a&&/humilh|chor(o|ei|ando)|trist|desesper|com medo|depress|panico|doente|acident|faleceu|perdi (o |a |um |uma )?(bebe|filh|pai|mae)|burr[oa]|xing/.test(t))a='Sinto muito que você tenha passado por isso. Obrigado por confiar em mim para contar.';
 if(passo==='det'&&!a)a='Obrigado por explicar.';
