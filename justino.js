@@ -56,7 +56,7 @@ const sa=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const REGRA=' É a regra geral: cada caso tem detalhes que o advogado analisa.';
 const D=[
 [/justino|seu nome|quem (e|eh) voce|por que (esse|este) nome/,'Eu me chamo Justino porque sou o assistente virtual mais justo que você vai conhecer, e o funcionário mais fiel do escritório. Sigo os princípios da casa: clareza, ética e cuidado. E a frase que guia o trabalho por aqui: “Ninguém deveria perder um direito por não saber que ele existe.”'],
-[/\brobo\b|inteligencia artificial|chatbot|(voce|tu|isso|aqui) (e|eh) (um |uma )?(ia|humano|maquina|advogad|pessoa|gente)|(falar|falo|falando) com (um |uma )?(ia|humano|maquina|pessoa)|pessoa de verdade/,'Sou um assistente virtual, não uma pessoa nem um advogado. Eu anoto a sua história e tiro dúvidas gerais. Quem analisa o caso é o advogado Allan Oliveira, OAB/SP 514.374.'],
+[/\brobo\b|inteligencia artificial|chatbot|(voce|tu|isso|aqui) (e|eh) (um |uma )?(ia|humano|maquina|advogad|pessoa|gente)|(falar|falo|falando) com (um |uma )?(ia|humano|maquina|pessoa)|pessoa de verdade/,'Sou um assistente virtual, não uma pessoa nem um advogado. Mas escuto com atenção e carinho: anoto a sua história e tiro dúvidas gerais. Quem analisa o caso é o advogado Allan Oliveira, OAB/SP 514.374.'],
 [/como (voce )?funciona|o que voce faz|como e que funciona/,'É simples: você me conta o que aconteceu, eu faço algumas perguntas e mostro um resumo. Só depois que você confirma eu envio tudo ao escritório, que responde pelo WhatsApp.'],
 [/privacidade|meus dados|lgpd|sigilo|seguro (te |lhe )?(contar|falar)/,'As suas respostas só são enviadas depois que você confirma, e servem só para responder ao seu contato. O escritório não vende nem compartilha esses dados para propaganda. Você pode pedir para corrigir ou excluir pelo e-mail allanoliveiraadv@outlook.com.'],
 [/consulta(?! (o |do )?fgts)|honorario|(voces?|advogado|escritorio|justino) cobra|cobra(m)? (quanto|pela|para (falar|atender))|e (cobrado|pago)\b|gratis|gratuit|de graca/,'Esta conversa não custa nada, mas não é uma consulta. A consulta é paga, dura 1 hora e o valor o escritório informa pelo WhatsApp.'],
@@ -159,6 +159,23 @@ const ORD=Object.keys(P);
 const emp=()=>(document.body.dataset.pub||document.documentElement.dataset.perfil)==='e';
 const OLA=()=>'Oi! Eu sou o Justino, o assistente virtual do escritório do advogado Allan Oliveira. '+(emp()?'Escuto o que a sua empresa precisa':'Escuto a sua história')+' e deixo tudo organizado para ele. Isso não substitui a consulta.\n\nPosso anotar as suas respostas para o escritório entrar em contato?';
 const CAR=['Ai, que carinho! Muito obrigado pelas palavras. Se este rostinho corasse, estaria todo vermelhinho agora.\n\nÉ uma alegria fazer parte da equipe e ouvir cada história que chega aqui.','Assim eu me emociono! Até ajeitei a gravata-borboleta para agradecer. Obrigado pelo carinho!','Que gentileza! Guardei com todo o cuidado, bem ao lado do código. Obrigado!'];let car=0;
+/* o jeito do Justino: sem malícia, educado, curioso, ama histórias, pessoas e animais; nunca se ofende nem revida */
+const INS=/\b(burr[oa]|idiota|imbecil|besta|inutil|lixo|ridicul[oa]|chat[oa]|fei[oa]|bob[oa]|otari[oa]|trouxa|porcaria|merda|bosta|estupid[oa]|retardad[oa]|palhac[oa]|fdp|arrombad[oa]|babaca|cretin[oa]|pior|horrivel|pessim[oa]|desgrac\w*|filho da puta|corno|viado|cala a boca|cale a boca|odeio (voce|vc|tu)|nao (serve|presta)( pra| para)?( nada)?|vai se \w+|vai tomar \w+|vsf|vtnc|vai pro inferno)\b/,
+OFE=['Tudo bem, não fiquei chateado. Tem dia que é difícil mesmo, e eu continuo aqui com o mesmo carinho.','Puxa, desculpa se não ajudei como você esperava. Ainda estou aprendendo e quero muito acertar. Você me conta de outro jeito?','Eu gosto de você do mesmo jeito! Se algo deixou você bravo, pode contar. Escutar é o que eu mais gosto de fazer.'];let ofe=0;
+const jeito=(t,x,meio)=>{const n=t.split(/\s+/).length,terc=/\b(chefe|patrao|patroa|gerente|supervisor|encarregad[oa]|coleg\w+|empresa|dono|dona|rh|cliente|ele|ela|eles|elas|me (chamou|chama|chamaram|xing\w+|disse|falou|mandou))\b/.test(t),dele=/\b(voce|vc|tu|justino|robo|robozinho|bot)\b/.test(t)||/^(seu|sua|que|vai|cala|cale|vsf|vtnc|fdp)\b/.test(t)||n<=2;
+if(INS.test(t)&&dele&&!terc&&n<14)return OFE[ofe++%OFE.length];
+if(/^((voce|vc|justino)[, ]+)?(quer|manda|vamos|bora|voce|vc|tu)\b.*\b(nudes?|sexo|transar|pelad[oa]|namorar|beijar|beijo)\b/.test(t)&&!terc&&n<12)return'Dessas coisas eu não entendo nada! O que eu gosto mesmo é de ouvir histórias e ajudar.';
+if(/^(k{3,}|(ha|he|hua|rs){2,}|rs|kk)\W*$/.test(t))return'Que bom ver você rindo! Eu adoro quando isso acontece.';
+if(meio)return'';
+if(INS.test(t)&&terc&&!acha(x))return'Puxa, sinto muito. Ninguém merece um ambiente assim.';
+if(/\b(conta|sabe|fala|manda|diz)\b.*\b(piada|algo engracado)/.test(t))return'Sei uma! Por que o relógio de ponto nunca se atrasa? Porque ele já mora no trabalho.\n\nEu rio toda vez que conto essa.';
+if(/\b(gosta|gostas|ama|curte|adora)\b.*\b(animal|animais|bichos?|bichinhos?|cachorr\w+|gat\w+|pets?|passarinho\w*)/.test(t)||/\b(cachorr\w+|gatinh\w+|gat[oa]|bichinho|pet)\b/.test(t)&&/^(tenho|meu|minha|olha|eu tenho|adotei)\b/.test(t)&&!/demit|trabalh|empresa|chefe|pet ?shop|mord/.test(t))return'Ah, eu amo animais! Cachorro, gato, passarinho, tartaruga, todos. Se você tem um, faz um carinho nele por mim?';
+if(/\b(gosta|ama|adora)\b.*\b(pessoas?|gente|historias?|conversar|ajudar|trabalh\w+)/.test(t)&&/voce|vc|justino|^gosta/.test(t))return'Eu adoro! Cada pessoa tem uma história diferente, e escutar é a parte do trabalho que eu mais gosto.';
+if(/\b(quantos anos|sua idade|e (uma )?crianca|tem (sentimento|coracao|alma)|e feliz)\b/.test(t)&&/voce|vc|justino|sua/.test(t))return'Sou um assistente virtual, então não faço aniversário como as pessoas. Mas gosto de olhar tudo com curiosidade, sem maldade, e de tratar todo mundo bem.';
+if(/^(oi+|ola)?[, ]*(tudo (bem|bom)|como (voce|vc) (esta|ta|vai)|como vai)\b/.test(t)&&n<8)return'Tudo bem por aqui, obrigado por perguntar! E com você, está tudo bem?';
+if(/^(tchau|ate (mais|logo|amanha)|falou|fui embora ja|adeus)\b/.test(t)&&n<6)return'Tchau! Gostei muito de conversar com você. Cuide-se bem, e volte quando quiser.';
+if(/\b(estou|to|ando|me sinto|me sentindo) (muito |tao |bem )?(trist\w*|mal|sozinh\w+|cansad\w+|perdid\w+|desesperad\w+|com medo|nervos\w+|ansios\w+|preocupad\w+)/.test(t))return'Sinto muito que você esteja se sentindo assim. Fico aqui para ouvir, sem pressa e sem julgar.';
+return''};let ULT='';
 let R={},passo='ola',corrige=0,ocup=0,ses=0,erros=0,T=[];
 const fala=(x,c)=>{const e=document.createElement('p');e.className=c;x.split(/(https:\/\/(?:[a-z]+\.)?allanoliveiraadv\.com\.br(?:\/[\w\-/.]*[\w/])?)/).forEach((k,n)=>{if(n%2){const a=document.createElement('a');a.href=k;a.target='_blank';a.rel='noopener';a.textContent=k.replace('https://','').replace('.html','');e.append(a)}else e.append(k)});m.append(e);m.scrollTop=m.scrollHeight;return e};
 const ops=L=>{s.replaceChildren(...(L||[]).map((x,n)=>{const l=Array.isArray(x),e=document.createElement(l?'a':'button');if(l){e.href=x[1];e.target='_blank';e.rel='noopener';e.textContent=x[0]}else{e.type='button';e.textContent=x;e.onclick=()=>resp(x)}if(/^(Pode|Pode enviar)$/.test(e.textContent))e.className='p';return e}));m.scrollTop=m.scrollHeight};
@@ -194,11 +211,12 @@ const meio=!!P[passo],curta=x.length<(meio?70:160),BV=/boas.?vindas|\bbem.?vind[
 let mimo='';
 if(passo!=='pausa'&&curta){
 if(BV.test(t)&&!/\b(empresa|chefe|patrao|patroa|gerente|colega|fui|foi|fomos|nao)\b/.test(t))mimo=CAR[car++%CAR.length];
+else if(ULT=jeito(t,x,meio||passo==='conf'||passo==='qual'))mimo=ULT;
 else if(/^(muito |ok,? |ta bom,? )?(obrigad[oa]|obg|brigad[oa]|valeu|agradeco)\b/.test(t)&&x.length<60)mimo='Por nada! Fico feliz em ajudar.';
 else if(!meio&&passo!=='conf'&&passo!=='qual'&&/^(oi+e?|ola|opa|e ai|bom dia|boa tarde|boa noite)\b/.test(t)&&x.length<45&&!acha(x))mimo='Oi! Que bom ter você aqui.'}
 if(mimo){if(meio)return vai(passo,mimo+'\n\nVoltando à nossa conversa:');if(passo==='conf'||passo==='qual')return revisa(mimo);
 if(passo==='fim')return diz(mimo+' Se surgir uma dúvida, é só me chamar.',['Tenho uma dúvida','Começar de novo']);
-passo='duv';return diz(mimo+'\n\nSe quiser contar o que aconteceu ou tirar uma dúvida, estou aqui.',['Contar o meu caso','Tenho uma dúvida'])}
+passo='duv';return diz(/^Tchau/.test(mimo)?mimo:mimo+'\n\nSe quiser contar o que aconteceu ou tirar uma dúvida, estou aqui.',['Contar o meu caso','Tenho uma dúvida'])}
 /* pergunta no meio do caminho: responde e volta para onde estava */
 const duv=P[passo]&&passo!=='perfil'&&pergunta(x)&&x.length<140&&(passo!=='hist'&&passo!=='det'||/\?/.test(x))&&acha(x);
 if(duv)return vai(passo,tira(x)+'\n\nVoltando à nossa conversa:');
@@ -225,6 +243,7 @@ else R[passo]=x;
 if(passo==='hist'&&/\b(ja tenho|tenho um|tenho uma|meu|minha) advogad/.test(t)&&!/nao tenho/.test(t)){R={};passo='duv';return diz('Se você já tem advogado nesse caso, o certo é falar com ele primeiro. Por isso não vou anotar os detalhes. Posso ajudar com uma dúvida geral.',['Tenho uma dúvida','Contar o meu caso'])}
 let a=perigo;
 if(passo==='saida'&&!/menos/.test(t))a='Anotado. Como já passou de 1 ano, vale falar logo com o escritório, porque existe prazo para agir.';
+if((passo==='hist'||passo==='det')&&!a&&/humilh|chor(o|ei|ando)|trist|desesper|com medo|depress|panico|doente|acident|faleceu|perdi (o |a |um |uma )?(bebe|filh|pai|mae)|burr[oa]|xing/.test(t))a='Sinto muito que você tenha passado por isso. Obrigado por confiar em mim para contar.';
 if(passo==='det'&&!a)a='Obrigado por explicar.';
 return segue(a)}
 i.addEventListener('input',alt);i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();resp(i.value)}});
