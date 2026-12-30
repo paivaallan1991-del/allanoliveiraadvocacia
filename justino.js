@@ -177,13 +177,14 @@ return segue(a)}
 i.addEventListener('input',alt);i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();resp(i.value)}});
 /* com o teclado aberto, a janela se ajusta ao espaço que sobra */
 const av=$('.pco'),ax=$('.pcx');let at;const some=()=>{clearTimeout(at);av.hidden=ax.hidden=true};
-const chama=()=>{if(!p.hidden)return;if(document.documentElement.dataset.perfil==='e'||document.body.dataset.pub==='e')av.querySelector('span').textContent='Precisa resolver algo na empresa? Conta para mim.';av.hidden=ax.hidden=false;const c=av.getBoundingClientRect();ax.style.right=innerWidth-c.right+'px';ax.style.bottom=innerHeight-c.top-44+'px';at=setTimeout(some,9000)};
-let ja=0;try{ja=sessionStorage.getItem('justino');sessionStorage.setItem('justino',1)}catch{}
-if(!ja)at=setTimeout(chama,3500);ax.onclick=some;av.onclick=()=>b.click();
+const chama=()=>{if(!p.hidden)return;if(document.documentElement.dataset.perfil==='e'||document.body.dataset.pub==='e')av.querySelector('span').textContent='Precisa resolver algo na empresa? Conta para mim.';av.hidden=ax.hidden=false;const c=av.getBoundingClientRect();ax.style.right=innerWidth-c.right+'px';ax.style.bottom=innerHeight-c.top-44+'px';};
+/* aparece em toda página até a pessoa fechar ou abrir a conversa (vale para a visita) */
+const viu=()=>{some();try{sessionStorage.setItem('justino','ok')}catch{}};let ja=0;try{ja=sessionStorage.getItem('justino')==='ok'}catch{}
+if(!ja)at=setTimeout(chama,1500);ax.onclick=viu;addEventListener('resize',()=>{if(!av.hidden)chama()});av.onclick=()=>b.click();
 const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&&vv.scale<1.05;p.style.height=c?vv.height+'px':'';p.style.top=c?vv.offsetTop+'px':'';p.style.bottom=c?'auto':'';if(c)m.scrollTop=m.scrollHeight};
 if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
 $('form').onsubmit=e=>{e.preventDefault();resp(i.value)};
 const fecha=()=>{p.hidden=true;b.hidden=false;b.focus()};
-b.onclick=()=>{p.hidden=false;some();b.hidden=true;cabe();if(!m.children.length)zera();if(innerWidth>560)i.focus();else p.querySelector('.pch button').focus()};
+b.onclick=()=>{p.hidden=false;viu();b.hidden=true;cabe();if(!m.children.length)zera();if(innerWidth>560)i.focus();else p.querySelector('.pch button').focus()};
 p.querySelector('.pch button').onclick=fecha;p.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 })();
