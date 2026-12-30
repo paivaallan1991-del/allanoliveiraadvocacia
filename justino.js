@@ -83,13 +83,51 @@ const D=[
 [/insalubr|pericul/,'A insalubridade é de 10%, 20% ou 40%, em regra sobre o salário mínimo. A periculosidade é de 30% sobre o salário-base. As duas dependem de perícia e não se somam.','guia.html'],
 [/ferias/,'Em regra, são 30 dias de férias a cada 12 meses de trabalho, com 1/3 a mais, tiradas nos 12 meses seguintes. Fora desse prazo, o pagamento é em dobro.'+REGRA],
 [/salario.{0,12}atras|atraso.*salario|quinto dia|dia.*pagamento/,'O salário deve ser pago até o 5º dia útil do mês seguinte.'+REGRA],
-[/licenca.?paternidade/,'A licença-paternidade passa a ser de 10 dias em 01/01/2027. Até 31/12/2026, são 5 dias. Empresas do programa Empresa Cidadã podem ter prazo maior.'],
+[/licenca.?paternidade/,'A partir de 01/01/2027, a licença-paternidade é de 10 dias. Antes dessa data, eram 5. Empresas do programa Empresa Cidadã podem ter prazo maior.'],
 [/sem (registro|carteira)|\bpj\b|vinculo/,'Quando há rotina de empregado, chefe, frequência e pagamento, o vínculo pode ser discutido, mesmo sem carteira ou como PJ. O tema PJ está em análise no STF.','na-pratica/pj-ou-empregado.html'],
 [/acidente|\bcat\b|afastad|doenca/,'No acidente ou na doença do trabalho, a empresa deve emitir a CAT. Em regra, ela paga os primeiros 15 dias de afastamento.'+REGRA,'guia.html'],
 [/ferramenta|calculadora|simulador|calcular/,'O site tem 3 ferramentas: a Calculadora de Rescisão, o Simulador de Direitos e a Análise de Riscos, para empresas. O acesso vale por 12 meses e cada uma tem um vídeo de 1 minuto que ensina a usar.','simule.html'],
 [/\bguias?\b|\bpdf\b/,'São 13 guias em PDF, em linguagem simples, para trabalhadores e para empresas: rescisão, horas extras, gestante, assédio, contratação e outros temas.','guia.html'],
-[/preco|valor|quanto custa/,'Os preços das ferramentas e dos guias aparecem na loja, antes da compra. O valor da consulta o escritório informa pelo WhatsApp.','loja'],
-[/\bsite\b|escritorio|allan|quem atende|quem (e|eh) o (advogado|doutor|dr)\b|onde fica|horario de atendimento/,'O escritório é do advogado Allan Oliveira, OAB/SP 514.374, e atua na área trabalhista, para trabalhadores e para empresas. No site há explicações sobre direitos, ferramentas, guias e artigos grátis. O contato é pelo WhatsApp, com resposta em até 24 horas.']];
+[/preco|quanto custa|valor (d[aeo]s? )?(ferramenta|guia|compra)|qual o valor\W*$/,'Os preços das ferramentas e dos guias aparecem na loja, antes da compra. O valor da consulta o escritório informa pelo WhatsApp.','loja'],
+[/^(?!.*(\b(meu|minha|nosso|nossa) (chefe|patrao|gerente|encarregado|supervisor|colega|nome|empresa)|me chamo)).*(\ball?an\b|quem (e|eh|seria) (o |esse |este |seu |teu )?(advogado|doutor|dr|dono|chefe|chefinho)\b|\boab\b|(seu|teu) (chefe|chefinho)\b|quem (te |lhe )?criou( voce| o justino)?|(sobre|conhece|nome d)o? ?(advogado|doutor|dr)\b|advogado (e|eh) (bom|confiavel|de verdade|registrado|especialista))/,'Allan Oliveira é o advogado do escritório, inscrito na OAB/SP sob o nº 514.374. É mineiro de Juiz de Fora, atua na área trabalhista e conhece a rotina das empresas por dentro: trabalhou em indústrias e no RH. Atende trabalhadores e empresas, online, em todo o Brasil. É ele quem analisa o que você me conta.'],
+[/\bsite\b|escritorio|quem atende|onde fica|horario de atendimento/,'O escritório é do advogado Allan Oliveira, OAB/SP 514.374, e atua na área trabalhista, para trabalhadores e para empresas. No site há explicações sobre direitos, ferramentas, guias e artigos grátis. O contato é pelo WhatsApp, com resposta em até 24 horas.']];
+/* preços ao vivo da loja: mudam aqui quando mudam lá */
+let PR=0;const puxa=()=>{if(PR)return;PR={};fetch('https://pagamento.allanoliveiraadv.com.br/precos.json').then(r=>r.json()).then(d=>{for(const k in d)if(/^\d+,\d\d$/.test(d[k]))PR[k]=d[k]}).catch(()=>{PR=0})};
+const custa=k=>PR&&PR[k]?' Custa R$ '+PR[k]+', em pagamento único.':' O preço aparece na loja.';
+const doisP=k=>PR&&PR[k]&&PR[k+'-pro']?` O Básico custa R$ ${PR[k]} e o Pro, R$ ${PR[k+'-pro']}, em pagamento único.`:' Os preços aparecem na loja.';
+/* os 13 guias: [assunto, chave na loja, nome, o que traz] */
+const GUIAS=[
+[/evitar.*indireta/,'evitar-rescisao-indireta','Como evitar a rescisão indireta','o que o TST decidiu, quanto custa e as rotinas que previnem'],
+[/indireta/,'rescisao-indireta','Rescisão indireta: você se enquadra?','um checklist para o seu caso, o que se recebe e como reunir provas'],
+[/hora|noturno/,'horas-extras','Horas extras, banco de horas e adicional noturno','como calcular, reflexos, intervalos e provas'],
+[/insalubr|pericul|adicional|adicionais/,'adicionais','Insalubridade e periculosidade','quem tem direito, valores, laudo, EPI e reflexos'],
+[/gestante|gravid|maternidade|paternidade|licenca/,'gestante-licencas','Gestante, maternidade e paternidade','estabilidade, licença-maternidade e a nova licença-paternidade'],
+[/doenca|acidente|afastamento|inss|atestado/,'afastamento-inss','Doença, acidente e afastamento pelo INSS','atestado, benefício do INSS, CAT e estabilidade'],
+[/assedio/,'assedio','Assédio no trabalho','como reconhecer, reunir provas e a quem recorrer'],
+[/contrat(ar|acao)|admissao/,'contratar','Como contratar certo','CLT, parcial, horista, intermitente, PJ, estágio e checklist de admissão'],
+[/demitir|passivo/,'demitir','Como demitir sem gerar passivo','estabilidades, justa causa, aviso, prazos e documentos'],
+[/pgr|nr.?0?1\b|psicossocia/,'pgr-nr1','PGR, NR-1 e riscos psicossociais','inventário de riscos, plano de ação e saúde mental no trabalho'],
+[/5 ?x ?2|6 ?x ?1|escala/,'escala-5x2','Nova escala 5x2','o fim da escala 6x1, com checklist do trabalhador e da empresa'],
+[/rescisao|acerto|demissao|demitid/,'rescisao','O que conferir na sua rescisão','verbas por tipo de saída, checklist do termo, FGTS e prazos'],
+[/direitos/,'direitos-trabalhistas','Direitos trabalhistas do começo ao fim','da admissão à segurança no trabalho, tema por tema']];
+const guiaDe=t=>{if(!/\bguias?\b|\bpdf\b|\be-?book|apostila/.test(t))return;const g=GUIAS.find(g=>g[0].test(t));
+return g?[0,`O guia “${g[2]}” traz ${g[3]}. É em PDF, com checklists.`+custa('guia-'+g[1]),'loja']:/quanto|preco|valor|gratis|gratuit|custa/.test(t)?[0,'São 13 guias em PDF, vendidos separadamente na loja.'+(PR&&PR['guia-rescisao']?' Cada um custa R$ '+PR['guia-rescisao']+', em pagamento único.':''),'loja']:0};
+/* o escritório, os serviços e as ferramentas */
+const ESC=[
+[/(diferenca|versao|plano|escolh|melhor).*\b(pro|basic[oa])\b|\bbasic[oa] (e|ou) (o |a )?pro\b/,()=>'O Básico faz a conta ou a análise e gera o relatório em PDF. O Pro traz tudo do Básico, mais detalhes e situações especiais, e inclui 1 orientação individual sobre o seu relatório, pelo WhatsApp, agendada em até 7 dias após a compra. Nos dois, o acesso vale por 12 meses.','loja'],
+[/como (eu )?(compro|comprar|faco (para|pra) comprar)|(ferramenta|guia|relatorio|loja|\bcompra\b|calculadora).*(\bpix\b|cartao|pagamento)|aceita\w* (pix|cartao)|tem mensalidade|e assinatura/,'A compra é feita na loja, por Pix ou cartão, pelo Mercado Pago. É pagamento único, sem mensalidade, e o acesso chega no seu e-mail.','loja'],
+[/combo|(as )?duas (ferramentas|juntas)/,()=>'O Combo do trabalhador junta a Calculadora de Rescisão e o Simulador de Direitos por um preço menor do que comprar as duas separadas.'+doisP('combo'),'loja'],
+[/calculadora|ferramenta.*(rescis|acerto)|calcul\w* (a |minha |o |meu )+(rescisao|acerto)/,()=>'A Calculadora de Rescisão mostra, verba por verba, quanto deve vir no fim do contrato, com INSS, IR e FGTS. Leva de 3 a 5 minutos e gera um relatório em PDF. O resultado é uma estimativa.'+doisP('rescisao'),'loja'],
+[/simulador|ferramenta.*direito/,()=>'No Simulador de Direitos, você escolhe o seu cargo, entre mais de 90, responde às perguntas e vê o que pode se aplicar ao seu caso e quais provas guardar. Leva de 5 a 10 minutos.'+doisP('direitos'),'loja'],
+[/analise de riscos?|ferramenta.*risco|risco trabalhista/,()=>'A Análise de Riscos é para empresas: perguntas sobre a rotina, índice de risco de 0 a 100% e exposição estimada. Leva de 3 a 5 minutos. O Pro traz a comparação com o seu setor e um plano de ação de 30, 60 e 90 dias.'+doisP('risco'),'loja'],
+[/(quanto|preco|valor).*(ferramenta|loja)/,()=>'As ferramentas são a Calculadora de Rescisão, o Simulador de Direitos e a Análise de Riscos.'+(PR&&PR.rescisao&&PR.direitos&&PR.risco?` Hoje, o Básico custa R$ ${PR.rescisao}, R$ ${PR.direitos} e R$ ${PR.risco}, nessa ordem, em pagamento único.`:' Os preços aparecem na loja.'),'loja'],
+[/registr\w* .{0,12}marca|\binpi\b|patente|proteger (um |o |meu )?(software|aplicativo|sistema)/,'O escritório cuida do registro de marcas e patentes no INPI e da proteção de software. Conte o que você quer proteger, e eu anoto.','empresas.html'],
+[/multas? (d[aeo]s? )?(frota|transito)/,'O escritório faz recursos de multas da frota de empresas. Conte o que aconteceu, e eu anoto.','empresas.html'],
+[/divorcio|pensao alimenticia|inventario d|advogado criminal|usucapiao/,'O foco do escritório é a área trabalhista. Para esse assunto, vale confirmar direto pelo WhatsApp.'],
+[/areas? (de|em que|que) (atua|voces|o)|area do direito|(voces|escritorio|advogado|allan) atuam?\b|especialidade|que tipo de (caso|causa)|o que (e que )?(voces|o escritorio|esse escritorio) (faz|fazem|oferece)|(quais|que) (sao )?(os )?servicos|servicos (do escritorio|que voces|oferecid)|voces (cuidam|pegam|defendem)/,'O escritório atua na área trabalhista.\n\nPara o trabalhador: rescisão, horas extras, FGTS, assédio, estabilidade, acidente de trabalho, vínculo sem carteira e outros direitos.\n\nPara a empresa: prevenção, com consultoria, auditoria, contratos, treinamentos, canal de denúncias e LGPD trabalhista; e defesa, com processos, acordos e fiscalizações.\n\nTambém cuida de marcas, patentes, software e recursos de multas da frota.'],
+[/lei nova|leis novas|nova lei|novas leis|mudou na (lei|clt)|mudancas? na (lei|clt)|(voce|justino).*atualizad/,'As mudanças mais recentes que eu conheço são: a jornada de até 42 horas por semana, com 2 folgas, desde 16/12/2026; o contrato de primeiro emprego, desde 29/12/2026; e, a partir de 01/01/2027, a licença-paternidade de 10 dias e o salário mínimo de R$ 1.743.','na-pratica.html'],
+[/(contrato|lei|programa|vaga) (de |do )?primeiro emprego|o que.*primeiro emprego|^primeiro emprego\W*$/,'O contrato de primeiro emprego vale desde 29/12/2026, pela Lei 15.601. É para quem tem de 18 a 29 anos e nunca teve vínculo formal, sem contar experiência, intermitente e avulso. Dura de 6 a 24 meses e só serve para vagas novas. O FGTS é menor: 2%, 4% ou 6%, conforme a empresa. Quem está fora da escola tem 2 meses para voltar a estudar.'+REGRA],
+[/salario minimo/,'A partir de 01/01/2027, o salário mínimo nacional é de R$ 1.743. Quem trabalha a jornada completa não pode receber menos que o mínimo. A sua categoria ou o seu estado podem ter um piso maior.'+REGRA]];
 /* assuntos que têm preferência quando a pergunta mistura temas */
 const D1=[
 [/licenca.?maternidade/,'A licença-maternidade é, em regra, de 120 dias, sem prejuízo do emprego e do salário. Em empresas do programa Empresa Cidadã, pode chegar a 180.'+REGRA,'guia.html'],
@@ -117,11 +155,11 @@ const DE=[
 [/ferramenta|calculadora|simulador/,'Para a empresa, a ferramenta é a Análise de Riscos: 15 perguntas sobre a rotina, índice de risco de 0 a 100% e relatório em PDF. A versão Pro traz um plano de ação de 30, 60 e 90 dias.','simule.html'],
 [/\bguias?\b|\bpdf\b/,'Para a empresa há guias em PDF sobre como contratar certo, como demitir sem gerar passivo, PGR e NR-1 e como evitar a rescisão indireta. A nova escala 5x2 também tem o seu.','guia.html'],
 [/servico|o que (voces|o escritorio) faz|ajuda.*empresa/,'O escritório atua na prevenção, com consultoria, auditoria, contratos e treinamentos, e na defesa, com processos, acordos e fiscalizações.','empresas.html']];
-const TEMASE=['Contratar','Demitir','Recebi um processo','NR-1','Banco de horas','Ferramenta para empresa','Guias para empresa'];
+const TEMASE=['O que o escritório faz?','Contratar','Demitir','Recebi um processo','NR-1','Banco de horas','Ferramenta para empresa','Guias para empresa'];
 const temas=()=>daEmpresa()?TEMASE:TEMAS;
-const TEMAS=['Como você funciona?','Por que Justino?','Rescisão','Hora extra','FGTS','Quais ferramentas o site tem?'];
+const TEMAS=['O que o escritório faz?','Quem é o advogado?','Como você funciona?','Por que Justino?','Rescisão','Hora extra','FGTS','Quais ferramentas o site tem?'];
 const daEmpresa=()=>R.perfil?R.perfil==='Empresa':emp();
-const acha=x=>{const t=sa(x);return D1.find(d=>d[0].test(t))||(daEmpresa()&&DE.find(d=>d[0].test(t)))||D.find(d=>d[0].test(t))};
+const acha=x=>{const t=sa(x);return guiaDe(t)||ESC.find(d=>d[0].test(t))||D1.find(d=>d[0].test(t))||(daEmpresa()&&DE.find(d=>d[0].test(t)))||D.find(d=>d[0].test(t))};
 const pergunta=x=>/\?\s*$/.test(x)||/^(como|qual|quais|quanto|quando|por ?que|posso|tenho direito|o que|quem|voce|onde)\b/.test(sa(x));
 const E=()=>R.perfil==='Empresa';
 /* a história já diz que a pessoa saiu */
@@ -194,7 +232,7 @@ const resumo=()=>ORD.filter(k=>R[k]).map(k=>P[k].n+': '+R[k]).join('\n');
 const revisa=antes=>{passo='conf';corrige=0;return diz((antes?antes+'\n\n':'')+'Confere se está tudo certo:\n\n'+resumo()+'\n\nPosso enviar para o escritório?',['Pode enviar','Corrigir','Não enviar'])};
 const segue=antes=>{if(corrige&&passo==='perfil'){corrige=0;for(const k of['det','sit','saida','cargo'])delete R[k];return vai('hist')}if(corrige)return revisa(antes);if(R.nome&&R.fone&&passo!=='hora'){const f=ORD.slice(ORD.indexOf(passo)+1).find(k=>!R[k]&&!(P[k].pula&&P[k].pula()));return f?vai(f,antes):revisa(antes)}const n=ORD.slice(ORD.indexOf(passo)+1).find(k=>!(P[k].pula&&P[k].pula()));return n?vai(n,antes):revisa(antes)};
 const zap=()=>['Abrir o WhatsApp',WA+'?text='+encodeURIComponent(('Olá! Conversei com o Justino no site.\n\n'+resumo()).slice(0,1200))];
-const tira=x=>{const d=acha(x);return d?d[1]+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):'Essa eu não sei responder com segurança, e prefiro não inventar. O escritório confirma pelo WhatsApp.'};
+const tira=x=>{const d=acha(x);return d?(typeof d[1]==='function'?d[1]():d[1])+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):'Essa eu não sei responder com segurança, e prefiro não inventar. O escritório confirma pelo WhatsApp.'};
 const SUG=()=>{const t=sa(R.hist+' '+R.det);if(E())return/contrat|admiss|registr/.test(t)?['O guia “Como contratar certo” ajuda a preparar a contratação:','guia.html']:/demit|deslig|dispens|justa causa/.test(t)?['O guia “Como demitir sem gerar passivo” ajuda a não esquecer nenhuma etapa:','guia.html']:['A Análise de Riscos mostra onde a empresa está mais exposta:','simule.html'];
 return/demit|mandad|rescis|acerto|dispens|pedi/.test(t)?['Enquanto isso, a Calculadora de Rescisão ajuda a conferir os valores:','simule.html']:['Enquanto isso, o Simulador de Direitos mostra o que pode se aplicar ao seu cargo:','simule.html']};
 async function envia(){
@@ -263,6 +301,6 @@ const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&
 if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
 $('form').onsubmit=e=>{e.preventDefault();resp(i.value)};
 const fecha=()=>{p.hidden=true;b.hidden=false;b.focus()};
-b.onclick=()=>{p.hidden=false;viu();b.hidden=true;cabe();if(!m.children.length)zera();if(innerWidth>560)i.focus();else p.querySelector('.pch button').focus()};
+b.onclick=()=>{puxa();p.hidden=false;viu();b.hidden=true;cabe();if(!m.children.length)zera();if(innerWidth>560)i.focus();else p.querySelector('.pch button').focus()};
 p.querySelector('.pch button').onclick=fecha;p.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 })();
