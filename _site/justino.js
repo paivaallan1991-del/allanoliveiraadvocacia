@@ -1,0 +1,189 @@
+/* Justino, o assistente virtual do site. Conversa guiada, com respostas prontas e conferidas (sem IA).
+   Nada é guardado no navegador; as respostas só são enviadas ao escritório depois que a pessoa confirma. */
+(()=>{
+const ROSTO='<svg class="jus" viewBox="0 0 64 64" aria-hidden="true"><path class="c" d="M15 4h34a10 10 0 0 1 10 10v19a10 10 0 0 1-10 10H22L10 52V41.500A10 10 0 0 1 5 33V14A10 10 0 0 1 15 4z"/><g class="oc"><circle cx="22" cy="20" r="8.500"/><circle cx="42" cy="20" r="8.500"/><path d="M30.500 20h3"/></g><g class="o"><ellipse cx="22" cy="20" rx="4.200" ry="5.400"/><ellipse cx="42" cy="20" rx="4.200" ry="5.400"/><circle class="l" cx="23.600" cy="18" r="1.600"/><circle class="l" cx="43.600" cy="18" r="1.600"/></g><path class="b" d="M24 33q8 7 16 0"/><path class="g" d="M32 48.500l-11-5.500v12zM32 48.500l11-5.500v12z"/><circle class="n" cx="32" cy="48.700" r="3.200"/></svg>';
+const st=document.createElement('style');st.textContent=`
+.pcb{position:fixed;right:18px;bottom:88px;z-index:15;height:58px;padding:0 22px 0 18px;border:1px solid #dfb97f99;border-radius:29px;background:#141a35;color:#fff;font-family:inherit;font-size:16px;font-weight:500;line-height:1;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 10px 26px #0a0e2455}
+.jus{display:block;flex:none;overflow:visible}.jus .c{fill:#e9c78d}.jus .o ellipse{fill:#141a35}.jus .l{fill:#fff}.jus .b{fill:none;stroke:#141a35;stroke-width:3;stroke-linecap:round}.pcm a{color:#8a5a12;font-weight:600;text-decoration:underline;overflow-wrap:anywhere}.jus .oc{fill:#f6e6c8;stroke:#141a35;stroke-width:2.400}.jus .g{fill:#c0463a;stroke:#141a35;stroke-width:2;stroke-linejoin:round}.jus .n{fill:#c0463a;stroke:#141a35;stroke-width:2}
+.jus .o{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.pcb .jus{width:40px;height:40px;margin-left:-6px}
+.pcb::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid #dfb97f;pointer-events:none;opacity:0}
+.pco{position:fixed;right:18px;bottom:158px;z-index:15;width:min(262px,calc(100vw - 36px));padding:14px 44px 14px 17px;border-radius:20px 20px 5px 20px;background:#fffdf8;color:#141a35;font-size:16px;line-height:1.4;box-shadow:0 12px 34px #0a0e2466;cursor:pointer;border:0;text-align:left;font-family:inherit}
+.pco b{display:block;font-weight:600}.pco[hidden],.pcx[hidden]{display:none}
+.pcx{position:fixed;z-index:16;width:44px;height:44px;border:0;background:none;color:#5b607a;font-size:22px;line-height:1;cursor:pointer;right:18px;bottom:0}
+.pch .jus{width:46px;height:46px}.pcp.pensa .pch .o{transform:translate(2.500px,-3px)}
+.pcm .d{display:flex;gap:6px;align-items:center;height:47px}.pcm .d i{width:8px;height:8px;border-radius:50%;background:#8a6a35}
+@media(prefers-reduced-motion:no-preference){
+.jus .o{animation:jp 5.200s infinite}.pcp.pensa .jus .o{animation:none}@keyframes jp{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.pcb .jus{animation:jo 7s ease-in-out infinite}@keyframes jo{0%,78%,100%{transform:none}82%{transform:rotate(-11deg)}87%{transform:rotate(9deg)}92%{transform:rotate(-5deg)}}
+.pcb::before{animation:jr 7s ease-out infinite}@keyframes jr{0%,76%{opacity:0;transform:none}80%{opacity:.8}100%{opacity:0;transform:scale(1.350)}}
+.pcp:not([hidden]){animation:ja .32s cubic-bezier(.2,.8,.2,1)}@keyframes ja{from{opacity:0;transform:translateY(26px) scale(.94)}}
+.pcp{transform-origin:100% 100%}.pcm p{animation:jm .26s ease-out}@keyframes jm{from{opacity:0;transform:translateY(9px)}}
+.pco{animation:jm .35s ease-out}.pcm .d i{animation:jd 1.100s infinite}.pcm .d i:nth-child(2){animation-delay:.15s}.pcm .d i:nth-child(3){animation-delay:.3s}@keyframes jd{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}}
+.pcb[hidden],.pcp[hidden]{display:none}
+.pcp{position:fixed;right:18px;bottom:18px;z-index:40;width:390px;height:min(640px,calc(100dvh - 36px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fffdf8;color:#141a35;box-shadow:0 24px 70px #0a0e2470}
+.pch{display:flex;align-items:center;gap:12px;padding:16px 14px 16px 20px;background:#141a35;color:#fff}
+.pch div{flex:1}.pch b{display:block;font:400 21px/1.2 "Playfair Display",serif}.pch small{font-size:13.5px;color:#e6dcc8}
+.pch button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.pcm{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.pcm p{margin:0;max-width:86%;padding:12px 15px;border-radius:18px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.pcm .a{background:#f8f0e2;border-bottom-left-radius:5px;align-self:flex-start}.pcm .v{background:#212b55;color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.pcs a{display:flex;align-items:center;text-decoration:none}.pcs .p{background:#141a35;color:#fff}.pcm .a{white-space:pre-line}.pcs{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}.pcs button,.pcs a{min-height:44px;padding:0 16px;border:1px solid #141a3555;border-radius:22px;background:#fff;color:#141a35;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.pcp form{display:flex;align-items:flex-end;gap:8px;padding:12px 14px 6px;border-top:1px solid #141a351f}
+.pcp textarea{flex:1;min-width:0;height:50px;max-height:130px;padding:12px 16px;resize:none;-webkit-appearance:none;appearance:none;margin:0;border:1px solid #141a3555;border-radius:24px;background:#fff;color:#141a35;font-family:inherit;font-size:17px;font-weight:400;line-height:1.4}
+.pcp form button{width:48px;height:48px;border:0;border-radius:50%;background:#141a35;color:#dfb97f;font-size:22px;cursor:pointer}
+.pcn{margin:0;padding:4px 18px 14px;font-size:13px;line-height:1.4;color:#5b607a;text-align:center}
+.pcb:focus-visible,.pcp :focus-visible{outline:3px solid #c08a3e;outline-offset:2px}
+@media(max-width:860px){.pcb{right:max(12px,50% - 270px);bottom:90px;width:64px;height:64px;padding:0;justify-content:center;border-radius:50%}.pcb span{display:none}.pcb .jus{width:43px;height:43px;margin:3px 0 0}.pco{right:max(12px,50% - 270px);bottom:166px}}
+@media(max-width:560px){.pcp{inset:0;width:auto;height:100dvh;border-radius:0}}
+@media(max-width:350px){.pcb{bottom:154px;width:56px;height:56px}.pcb .jus{width:37px;height:37px}.pco{bottom:222px}}`;document.head.append(st);
+const h=document.createElement('div');h.innerHTML=`<button class="pcb" aria-label="Falar com o Justino, assistente virtual">${ROSTO}<span>Falar com o Justino</span></button>
+<button class="pco" hidden><b>Oi, eu sou o Justino!</b><span>Aconteceu alguma coisa no trabalho? Conta para mim.</span></button><button class="pcx" aria-label="Fechar aviso" hidden>×</button>
+<div class="pcp" role="dialog" aria-label="Conversa com o Justino" hidden><div class="pch">${ROSTO}<div><b>Justino</b><small>Assistente virtual do escritório</small></div><button aria-label="Fechar">×</button></div><div class="pcm" aria-live="polite"></div><div class="pcs"></div><form><textarea rows="1" aria-label="Escreva a sua mensagem" placeholder="Escreva aqui" enterkeyhint="send"></textarea><button aria-label="Enviar">↑</button></form><p class="pcn">Assistente automático. Não envie documentos nem senhas.</p></div>`;document.body.append(h);
+const $=s=>h.querySelector(s),b=$('.pcb'),p=$('.pcp'),m=$('.pcm'),s=$('.pcs'),i=$('textarea');
+/* telefone: confere o DDD e a quantidade de números */
+const DDD=new Set('11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' '));
+function fone(x){
+  const a=x.match(/\+?\d[\d\s().-]*\d|\(\d[\d\s().-]*\d/g);if(!a)return null;
+  const c=a.sort((p,q)=>q.replace(/\D/g,'').length-p.replace(/\D/g,'').length)[0];let n=c.replace(/\D/g,'');
+  if(n.length<4)return null;if(/^55\d{10,11}$/.test(n))n=n.slice(2);if(/^0\d{10,11}$/.test(n))n=n.slice(1);
+  const ok=DDD.has(n.slice(0,2))&&(/^\d\d9\d{8}$/.test(n)||/^\d\d[2-5]\d{7}$/.test(n));
+  if(!ok)return{ok};const f=`(${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}`;return{ok,f,x:x.replace(c,f).replace(/\((?=\()/,'')}}
+
+const WA='https://wa.me/5524999120047',U='https://allanoliveiraadv.com.br/',LEAD='https://pagamento.allanoliveiraadv.com.br/lead';
+const sa=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* dúvidas: [assunto, resposta]. Regra geral, conferida em dezembro de 2026 */
+const REGRA=' É a regra geral: cada caso tem detalhes que o advogado analisa.';
+const D=[
+[/justino|seu nome|quem (e|eh) voce|por que (esse|este) nome/,'Eu me chamo Justino porque sou o assistente virtual mais justo que você vai conhecer, e o funcionário mais fiel do escritório. Sigo os princípios da casa: clareza, ética e cuidado. E a frase que guia o trabalho por aqui: “Ninguém deveria perder um direito por não saber que ele existe.”'],
+[/robo|inteligencia artificial|\bia\b|humano|pessoa de verdade|voce e advogado/,'Sou um assistente virtual, não uma pessoa nem um advogado. Eu anoto a sua história e tiro dúvidas gerais. Quem analisa o caso é o advogado Allan Oliveira, OAB/SP 514.374.'],
+[/como (voce )?funciona|o que voce faz|como e que funciona/,'É simples: você me conta o que aconteceu, eu faço algumas perguntas e mostro um resumo. Só depois que você confirma eu envio tudo ao escritório, que responde pelo WhatsApp.'],
+[/privacidade|meus dados|lgpd|sigilo|seguro (te |lhe )?(contar|falar)/,'As suas respostas só são enviadas depois que você confirma, e servem só para responder ao seu contato. O escritório não vende nem compartilha esses dados para propaganda. Você pode pedir para corrigir ou excluir pelo e-mail allanoliveiraadv@outlook.com.'],
+[/consulta|honorario|cobra|gratis|gratuit|de graca/,'Esta conversa não custa nada, mas não é uma consulta. A consulta é paga, dura 1 hora e o valor o escritório informa pelo WhatsApp.'],
+[/justa causa/,'A justa causa exige uma falta grave prevista na lei e uma punição proporcional, aplicada logo depois do fato. Em regra, ficam o saldo de salário e as férias vencidas. Ela pode ser discutida na Justiça.'+REGRA,'direitos.html'],
+[/rescisao indireta/,'A rescisão indireta é para quando a empresa comete falta grave, como não pagar o salário ou não depositar o FGTS. Se for reconhecida, os valores são os da dispensa sem justa causa. Antes de parar de trabalhar, fale com o advogado.','direitos.html'],
+[/pedi(r|do)? (de |a |para sair|demissao|as contas|conta)/,'Quem pede demissão recebe, em regra, saldo de salário, 13º proporcional e férias com 1/3. Não há multa de 40%, saque do FGTS nem seguro-desemprego.'+REGRA,'simule.html'],
+[/acordo/,'No acordo entre as partes, a multa e o aviso indenizado caem pela metade, dá para sacar 80% do FGTS e não há seguro-desemprego.'+REGRA,'direitos.html'],
+[/prazo.*(process|justica|acao)|quanto tempo.*(process|justica|entrar)|2 anos|dois anos/,'Em regra, dá para entrar com a ação até 2 anos depois da saída, e ela alcança os últimos 5 anos. Quem já saiu não deve deixar para depois.'],
+[/(prazo|quando|dias|demora).*(rescisao|acerto|verbas)|(rescisao|acerto).*(prazo|quando|dias)/,'O pagamento da rescisão deve sair em até 10 dias corridos depois do fim do contrato. O atraso pode gerar multa de 1 salário.'+REGRA,'simule.html'],
+[/rescisao|acerto|mandad[oa]s? embora|demitid|demissao|dispensad/,'Na dispensa sem justa causa entram, em regra, saldo de salário, aviso prévio, 13º e férias proporcionais com 1/3, multa de 40% e saque do FGTS. O seguro-desemprego depende de cumprir as exigências. A Calculadora de Rescisão ajuda a conferir os valores.','simule.html'],
+[/fgts/,'Em regra, a empresa deposita 8% do salário por mês. Dá para conferir cada depósito no aplicativo FGTS.','na-pratica/empresa-nao-depositou-fgts.html'],
+[/hora extra|horas extras|banco de horas/,'A hora extra vale pelo menos 50% a mais, ou pode ser compensada dentro das regras do banco de horas.'+REGRA,'guia.html'],
+[/5x2|6x1|escala|jornada|horas por semana/,'Desde 16/12/2026, a regra geral é de até 8 horas por dia e 42 por semana, com 2 folgas semanais. Em 16/12/2027 o limite cai para 40 horas. Há exceções, e a escala 12x36 tem regras próprias.','na-pratica/escala-5x2-hora-extra.html'],
+[/almoco|intervalo/,'Em jornada acima de 6 horas, o intervalo para refeição é, em regra, de no mínimo 1 hora. Entre um dia e outro são 11 horas de descanso.'+REGRA],
+[/noturno/,'Na cidade, o trabalho das 22h às 5h tem, em regra, adicional de 20%.'+REGRA],
+[/insalubr|pericul/,'A insalubridade é de 10%, 20% ou 40%, em regra sobre o salário mínimo. A periculosidade é de 30% sobre o salário-base. As duas dependem de perícia e não se somam.','guia.html'],
+[/ferias/,'Em regra, são 30 dias de férias a cada 12 meses de trabalho, com 1/3 a mais, tiradas nos 12 meses seguintes. Fora desse prazo, o pagamento é em dobro.'+REGRA],
+[/salario atras|atraso.*salario|quinto dia|dia.*pagamento/,'O salário deve ser pago até o 5º dia útil do mês seguinte.'+REGRA],
+[/gravid|gestante|gestacao/,'Em regra, a gestante não pode ser dispensada sem justa causa da gravidez até 5 meses depois do parto, mesmo que a empresa não soubesse.'+REGRA,'guia.html'],
+[/licenca.?paternidade/,'A licença-paternidade é de 10 dias a partir de 01/01/2027.'],
+[/sem (registro|carteira)|\bpj\b|vinculo/,'Quando há rotina de empregado, chefe, frequência e pagamento, o vínculo pode ser discutido, mesmo sem carteira ou como PJ. O tema PJ está em análise no STF.','na-pratica/pj-ou-empregado.html'],
+[/acidente|\bcat\b|afastad|doenca/,'No acidente ou na doença do trabalho, a empresa deve emitir a CAT. Em regra, ela paga os primeiros 15 dias de afastamento.'+REGRA,'guia.html'],
+[/ferramenta|calculadora|simulador|calcular/,'O site tem 3 ferramentas: a Calculadora de Rescisão, o Simulador de Direitos e a Análise de Riscos, para empresas. O acesso vale por 12 meses e cada uma tem um vídeo de 1 minuto que ensina a usar.','simule.html'],
+[/\bguias?\b|\bpdf\b/,'São 13 guias em PDF, em linguagem simples, para trabalhadores e para empresas: rescisão, horas extras, gestante, assédio, contratação e outros temas.','guia.html'],
+[/preco|valor|quanto custa/,'Os preços das ferramentas e dos guias aparecem na loja, antes da compra. O valor da consulta o escritório informa pelo WhatsApp.','loja'],
+[/site|escritorio|allan|quem atende|onde fica|horario de atendimento/,'O escritório é do advogado Allan Oliveira, OAB/SP 514.374, e atua na área trabalhista, para trabalhadores e para empresas. No site há explicações sobre direitos, ferramentas, guias e artigos grátis. O contato é pelo WhatsApp, com resposta em até 24 horas.']];
+const TEMAS=['Como você funciona?','Por que Justino?','Rescisão','Hora extra','FGTS','Quais ferramentas o site tem?'];
+const acha=x=>{const t=sa(x);return D.find(d=>d[0].test(t))};
+const pergunta=x=>/\?\s*$/.test(x)||/^(como|qual|quais|quanto|quando|por ?que|posso|tenho direito|o que|quem|voce|onde)\b/.test(sa(x));
+const E=()=>R.perfil==='Empresa';
+/* a história já diz que a pessoa saiu */
+const SAIU=()=>/\b(fui (mandad|demitid|dispensad|deslig)|me (mandaram embora|demitiram|dispensaram)|pedi (demissao|as contas|conta|para sair)|sai (da|do) )/.test(sa(R.hist||''));
+/* o que perguntar depois da história, conforme o assunto */
+const DET={t:[
+[/assedi|humilh|gritar?|grita|xing|ameac|constrang/,'Sinto muito que tenha passado por isso. Há quanto tempo acontece, e alguém viu? Conte só o que se sentir à vontade.'],
+[/acident|doen|cirurgi|afast|atestad/,'Sinto muito. A empresa abriu a CAT? Você precisou ficar afastado do trabalho?'],
+[/gravid|gestante|gestac/,'A empresa já sabe da gravidez? Desde quando?'],
+[/sem (registro|carteira)|nao (me )?(assin|registr)|\bpj\b/,'Desde quando trabalha lá, e como recebe o pagamento?'],
+[{test:SAIU},'O que a empresa pagou até agora, e o que ficou faltando?'],
+[/demiti|demissao|mandar embora|dispens|rescis|justa causa|acerto/,'O que a empresa disse até agora? Já existe data para a saída?'],
+[/hora|jornada|almoco|escala|folga|domingo|feriado/,'Qual era o horário de verdade, e como o ponto é marcado? Exemplo: das 8h às 19h, no papel'],
+[/salario|fgts|pagamento|comiss|receb/,'Desde quando isso acontece, e a empresa deu alguma explicação?']],
+e:[[/furt|roub|desvi|sumi/,'O que sumiu e desde quando? Existe câmera, controle ou alguém que viu?'],
+[/process|audiencia|reclama|notifica|fiscal/,'Quem entrou com o processo ou mandou a notificação? Já existe data de audiência ou prazo?'],
+[/falta|atras|comporta|justa causa|advert/,'Há quanto tempo acontece, e já houve advertência por escrito?'],
+[/contrat|registr|admiss/,'Quantas pessoas, para qual função e quando pretende começar?'],
+[/demiti|demissao|deslig|dispens/,'Qual é o motivo da saída, e há quanto tempo a pessoa trabalha na empresa?']]};
+/* passos: pergunta, atalhos, modelo do campo, quando pular */
+const P={
+perfil:{n:'Quem fala',q:()=>'Combinado! Você fala como trabalhador ou como empresa?',o:['Sou trabalhador','Sou empresa']},
+hist:{n:'O que aconteceu',q:()=>E()?'O que a empresa precisa resolver? Pode contar com as suas palavras.':'Agora me conta: o que aconteceu? Pode escrever do seu jeito, sem pressa.'},
+det:{n:'Detalhes',q:()=>(DET[E()?'e':'t'].find(z=>z[0].test(sa(R.hist)))||[0,E()?'Desde quando isso acontece, e a empresa já tomou alguma medida?':'Há quanto tempo isso acontece?'])[1]},
+sit:{n:'Situação',q:()=>'Entendi. Hoje você ainda trabalha nessa empresa?',o:['Ainda trabalho lá','Já saí'],pula:()=>E()||SAIU()},
+saida:{n:'Saída',q:()=>'Faz quanto tempo que você saiu?',o:['Menos de 1 ano','De 1 a 2 anos','Mais de 2 anos'],pula:()=>E()||!SAIU()&&(!/sai/.test(sa(R.sit||''))||/ainda/.test(sa(R.sit||'')))},
+cargo:{n:'Cargo',q:()=>'Qual é, ou era, o seu cargo? Exemplo: Auxiliar de produção',m:'Auxiliar de produção',pula:E},
+prova:{n:'O que tem guardado',q:()=>'O que você tem guardado sobre isso? Toque em uma opção ou escreva.',o:['Mensagens','Documentos','Alguém que viu','Mais de um','Nada ainda']},
+nome:{n:'Nome',q:()=>'Estamos quase no fim. Qual é o seu nome completo? Exemplo: Maria da Silva',m:'Maria da Silva'},
+fone:{n:'WhatsApp',q:()=>`Obrigado, ${R.nome.split(' ')[0]}! Qual é o seu WhatsApp, com DDD? Exemplo: (11) 91234-5678`,m:'(11) 91234-5678',t:'tel'},
+cidade:{n:'Cidade',q:()=>(E()?'Em qual cidade fica a empresa?':'Em qual cidade fica o trabalho?')+' Exemplo: Campinas/SP',m:'Campinas/SP'},
+hora:{n:'Melhor horário',q:()=>'Qual é o melhor horário para o escritório falar com você?',o:['De manhã','À tarde','No fim do dia','Qualquer horário']}};
+const ORD=Object.keys(P);
+const OLA='Oi! Eu sou o Justino, o assistente virtual do escritório do advogado Allan Oliveira. Escuto a sua história e deixo tudo organizado para ele. Isso não substitui a consulta.\n\nPosso anotar as suas respostas para o escritório entrar em contato?';
+let R={},passo='ola',corrige=0,ocup=0,ses=0,erros=0,T=[];
+const fala=(x,c)=>{const e=document.createElement('p');e.className=c;x.split(/(https:\/\/(?:[a-z]+\.)?allanoliveiraadv\.com\.br(?:\/[\w\-/.]*[\w/])?)/).forEach((k,n)=>{if(n%2){const a=document.createElement('a');a.href=k;a.target='_blank';a.rel='noopener';a.textContent=k.replace('https://','').replace('.html','');e.append(a)}else e.append(k)});m.append(e);m.scrollTop=m.scrollHeight;return e};
+const ops=L=>{s.replaceChildren(...(L||[]).map((x,n)=>{const l=Array.isArray(x),e=document.createElement(l?'a':'button');if(l){e.href=x[1];e.target='_blank';e.rel='noopener';e.textContent=x[0]}else{e.type='button';e.textContent=x;e.onclick=()=>resp(x)}if(/^(Pode|Pode enviar)$/.test(e.textContent))e.className='p';return e}));m.scrollTop=m.scrollHeight};
+const campo=(z={})=>{i.placeholder=z.m||'Escreva aqui';i.inputMode=z.t||'text'};
+const zera=()=>{ses++;p.classList.remove('pensa');R={};T=[];passo='ola';corrige=erros=ocup=0;m.replaceChildren();campo();fala(OLA,'a');ops(['Pode','Tenho uma dúvida','Prefiro não'])};
+const alt=()=>{i.style.height='50px';i.style.height=Math.min(130,i.scrollHeight+2)+'px'};
+/* responde com uma pequena pausa, como numa conversa */
+const diz=(t,o,z)=>new Promise(ok=>{const k=ses,e=fala('','a d');e.innerHTML='<i></i><i></i><i></i>';e.setAttribute('aria-label','Justino está escrevendo');p.classList.add('pensa');ops();
+setTimeout(()=>{if(k!==ses)return;e.remove();p.classList.remove('pensa');fala(t,'a');T.push('Justino: '+t);campo(z);ops(o);m.scrollTop=m.scrollHeight;ok()},Math.min(1100,450+t.length*3))});
+const vai=(k,antes='')=>{passo=k;return diz((antes?antes+'\n\n':'')+P[k].q(),P[k].o,P[k])};
+const resumo=()=>ORD.filter(k=>R[k]).map(k=>P[k].n+': '+R[k]).join('\n');
+const revisa=antes=>{passo='conf';corrige=0;return diz((antes?antes+'\n\n':'')+'Confere se está tudo certo:\n\n'+resumo()+'\n\nPosso enviar para o escritório?',['Pode enviar','Corrigir','Não enviar'])};
+const segue=antes=>{if(corrige)return revisa(antes);const n=ORD.slice(ORD.indexOf(passo)+1).find(k=>!(P[k].pula&&P[k].pula()));return n?vai(n,antes):revisa(antes)};
+const zap=()=>['Abrir o WhatsApp',WA+'?text='+encodeURIComponent(('Olá! Conversei com o Justino no site.\n\n'+resumo()).slice(0,1200))];
+const tira=x=>{const d=acha(x);return d?d[1]+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):'Essa eu não sei responder com segurança, e prefiro não inventar. O escritório confirma pelo WhatsApp.'};
+async function envia(){
+const k=ses,e=fala('','a d');e.innerHTML='<i></i><i></i><i></i>';p.classList.add('pensa');ops();let ok=0;
+const c=new AbortController(),h=setTimeout(()=>c.abort(),40000);
+try{ok=(await fetch(LEAD,{method:'POST',headers:{'Content-Type':'text/plain'},signal:c.signal,body:JSON.stringify({ferramenta:'Justino (site)',nome:R.nome,telefone:R.fone,cargo:R.cargo||'',situacao:[R.perfil,R.sit,R.saida&&'saiu há '+R.saida.toLowerCase().replace(/^de /,'')].filter(Boolean).join(', '),cidade:R.cidade,melhor_horario:R.hora,relatorio:'RESUMO\n'+resumo()+'\n\nCONVERSA\n'+T.join('\n')})})).ok}catch{}
+clearTimeout(h);if(k!==ses)return;e.remove();p.classList.remove('pensa');
+if(ok){passo='fim';return diz(`Pronto, ${R.nome.split(' ')[0]}! As suas respostas chegaram ao escritório, e o retorno será pelo WhatsApp que você informou.\n\nEnquanto isso, guarde o que você já tem e evite decidir por impulso. Obrigado pela confiança!`,['Tenho uma dúvida','Começar de novo'])}
+passo='conf';return diz('Não consegui enviar agora, mas as suas respostas continuam aqui. Tente de novo ou mande direto pelo WhatsApp, que o texto já vai pronto.',['Pode enviar',zap()])}
+async function resp(x){x=x.trim().slice(0,3000);if(ocup||!x)return;ocup=1;const k=ses;i.value='';alt();ops();fala(x,'v');T.push('Pessoa: '+x);
+try{await trata(x)}finally{if(k===ses)ocup=0}}
+async function trata(x){const t=sa(x);
+if(/me matar|suicid|tirar (a )?minha (propria )?vida|nao quero mais viver|acabar com a minha vida/.test(t)){passo='pausa';return diz('Sinto muito que você esteja passando por isso, e você não precisa passar por isso sem ajuda. Ligue agora para o CVV, telefone 188: é de graça, funciona 24 horas e tem alguém para ouvir você. Em perigo imediato, ligue 192 ou 190.\n\nO resto pode esperar.',[['Ligar para o 188','tel:188']])}
+if(/^comecar de novo$/.test(t)){zera();return}
+const perigo=/(me ameac|ameaca de morte|me agredi|me bateu|bateu em mim|estou em perigo)/.test(t)?'Se houver perigo agora, ligue 190. A sua segurança vem primeiro.':'';
+/* pergunta no meio do caminho: responde e volta para onde estava */
+const duv=P[passo]&&passo!=='perfil'&&pergunta(x)&&x.length<140&&(passo!=='hist'&&passo!=='det'||/\?/.test(x))&&acha(x);
+if(duv)return vai(passo,tira(x)+'\n\nVoltando à nossa conversa:');
+if(passo==='pausa')return diz('Estou por aqui. O CVV atende agora mesmo pelo 188. Se quiser continuar a conversa sobre o trabalho, é só tocar no botão.',[['Ligar para o 188','tel:188'],'Começar de novo']);
+if(passo==='ola'||passo==='duv'||passo==='fim'){
+if(passo==='ola'&&/^(prefiro nao|nao|agora nao)\b/.test(t)||/^so isso/.test(t))return passo='duv',diz('Tudo bem, não anotei nada. Se preferir, fale direto com o escritório pelo WhatsApp ou me faça uma pergunta.',[['Abrir o WhatsApp',WA],'Tenho uma dúvida']);
+if(/^(tenho uma duvida|outra duvida)/.test(t)){passo=passo==='fim'?'fim':'duv';return diz('Pode perguntar! Escreva a sua dúvida ou toque em um assunto.',TEMAS)}
+if(/^(pode|sim|claro|ok|quero contar|contar o meu caso|aceito|vamos)\b/.test(t)&&passo!=='fim')return vai('perfil');
+const f=passo==='fim';if(passo==='ola'&&!pergunta(x)&&!acha(x))return diz('Antes de anotar, preciso do seu sim. Posso registrar as suas respostas para o escritório entrar em contato?',['Pode','Tenho uma dúvida','Prefiro não']);
+if(!f)passo='duv';return diz(tira(x),f?['Outra dúvida',['Abrir o WhatsApp',WA]]:['Contar o meu caso','Outra dúvida',['Abrir o WhatsApp',WA]])}
+if(passo==='conf'){
+if(/^(pode|sim|ok|certo|isso|esta certo|envia)/.test(t))return envia();
+if(/^corrig/.test(t)){passo='qual';return diz('Claro. O que você quer corrigir?',ORD.filter(k=>R[k]&&k!=='perfil').map(k=>P[k].n))}
+if(/^nao/.test(t)){R={};T=[];passo='duv';return diz('Tudo bem, não enviei nada e apaguei as respostas. Se mudar de ideia, é só me chamar.',['Contar o meu caso','Tenho uma dúvida'])}
+return diz('Toque em “Pode enviar” se estiver tudo certo, ou em “Corrigir” para mudar alguma resposta.',['Pode enviar','Corrigir','Não enviar'])}
+if(passo==='qual'){const q=ORD.find(z=>sa(P[z].n)===t);if(!q)return revisa();corrige=1;return vai(q)}
+/* respostas dos passos */
+if(passo==='perfil'){if(/empresa|patrao|empregador|socio|dono/.test(t))R.perfil='Empresa';else if(/trabalh|emprega|funcion/.test(t))R.perfil='Trabalhador';else return diz('Só para eu fazer as perguntas certas: você é trabalhador ou empresa?',P.perfil.o)}
+else if(passo==='fone'){const f=fone(x);if(!f||!f.ok){if(erros++<2)return diz('Parece que faltou algum número. Escreva o DDD e o número completo. Exemplo: (11) 91234-5678',0,P.fone);R.fone='';passo='duv';return diz('Sem problema. Para o escritório responder, o melhor é chamar direto pelo WhatsApp. O texto já vai pronto.',[zap(),'Começar de novo'])}R.fone=f.f}
+else if(passo==='nome'){const n=x.replace(/^(meu nome (e|é)|me chamo|sou (o|a)|eu sou)\s+/i,'').trim();if(n.length<2||/\d/.test(n))return diz('Como você se chama? Exemplo: Maria da Silva',0,P.nome);R.nome=n.slice(0,90)}
+else if((passo==='hist')&&x.length<12)return diz('Pode contar um pouco mais? O que aconteceu, e como isso afetou você?');
+else R[passo]=x;
+if(passo==='hist'&&/\b(ja tenho|tenho um|tenho uma|meu|minha) advogad/.test(t)&&!/nao tenho/.test(t)){R={};passo='duv';return diz('Se você já tem advogado nesse caso, o certo é falar com ele primeiro. Por isso não vou anotar os detalhes. Posso ajudar com uma dúvida geral.',['Tenho uma dúvida','Contar o meu caso'])}
+let a=perigo;
+if(passo==='saida'&&!/menos/.test(t))a='Anotado. Como já passou de 1 ano, vale falar logo com o escritório, porque existe prazo para agir.';
+if(passo==='det'&&!a)a='Obrigado por explicar.';
+return segue(a)}
+i.addEventListener('input',alt);i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();resp(i.value)}});
+/* com o teclado aberto, a janela se ajusta ao espaço que sobra */
+const av=$('.pco'),ax=$('.pcx');let at;const some=()=>{clearTimeout(at);av.hidden=ax.hidden=true};
+const chama=()=>{if(!p.hidden)return;if(document.documentElement.dataset.perfil==='e'||document.body.dataset.pub==='e')av.querySelector('span').textContent='Precisa resolver algo na empresa? Conta para mim.';av.hidden=ax.hidden=false;const c=av.getBoundingClientRect();ax.style.right=innerWidth-c.right+'px';ax.style.bottom=innerHeight-c.top-44+'px';at=setTimeout(some,9000)};
+let ja=0;try{ja=sessionStorage.getItem('justino');sessionStorage.setItem('justino',1)}catch{}
+if(!ja)at=setTimeout(chama,3500);ax.onclick=some;av.onclick=()=>b.click();
+const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&&vv.scale<1.05;p.style.height=c?vv.height+'px':'';p.style.top=c?vv.offsetTop+'px':'';p.style.bottom=c?'auto':'';if(c)m.scrollTop=m.scrollHeight};
+if(vv){vv.addEventListener('resize',cabe);vv.addEventListener('scroll',cabe)}
+$('form').onsubmit=e=>{e.preventDefault();resp(i.value)};
+const fecha=()=>{p.hidden=true;b.hidden=false;b.focus()};
+b.onclick=()=>{p.hidden=false;some();b.hidden=true;cabe();if(!m.children.length)zera();if(innerWidth>560)i.focus();else p.querySelector('.pch button').focus()};
+p.querySelector('.pch button').onclick=fecha;p.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+})();

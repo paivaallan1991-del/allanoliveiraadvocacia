@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='23';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='24';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -82,6 +82,7 @@ def fim(pg,r):
     if pg=='links':wa=dk=ft=''
     return f'''{dk}{wa}{barra(pg,r) if pg!='links' else ''}{dl}{ft}{pol}
 <script src="{r}novo.js?v={VS}"></script>
+{'' if pg=='links' else f'<script src="{r}justino.js?v={VS}" defer></script>'}
 {'' if PREV else f'<script src="{r}contador.js" defer></script>'}</body></html>
 '''
 def pagina(arq,pg,miolo,r='',vivo=None,meta=None,com=True):
@@ -229,6 +230,7 @@ pagina('404.html','404',z,vivo='404.html')
 css=open(AQ+'/base.css').read().replace('#np','.np').replace('#gs','.rl[id^=gs]').replace('body{margin:0;','body{margin:0;overflow-wrap:break-word;')
 open(OUT+'/novo.css','w').write(css+open(AQ+'/paginas.css').read())
 open(OUT+'/novo.js','w').write(open(AQ+'/novo.js').read())
+open(OUT+'/justino.js','w').write(open(AQ+'/justino.js').read())
 print('ok',len(A),'artigos')
 
 if OUT==REPO:
