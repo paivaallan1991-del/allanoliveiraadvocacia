@@ -58,7 +58,7 @@ def contato(r):
     s=entre('<section class="navy co" id="contato">','</section>')
     s=re.sub(r'<h2>.*?</h2>',lambda m:VID(r),s,count=1,flags=re.S)
     s=re.sub(r'</ol><div class="row">.*?</div>','</ol>',s,flags=re.S)
-    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img data-p="t" src="{r}img/contato.webp" alt="Allan Oliveira de suéter preto, braços cruzados" width="900" height="1105" loading="lazy"><img data-p="e" src="{r}img/contato-e.webp" alt="Allan Oliveira de camisa azul, braços cruzados" width="900" height="1146" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
+    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img data-p="t" src="{r}img/contato-2.webp" alt="Allan Oliveira de tricô azul, mãos apoiadas" width="900" height="1105" loading="lazy"><img data-p="e" src="{r}img/contato-e.webp" alt="Allan Oliveira de camisa azul, braços cruzados" width="900" height="1146" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
     assert 'Me acompanhe' in s
     # as redes ficam só no rodapé, para não repetir
     return s.replace('<h3 class="sr">Me acompanhe</h3><div class="so2" data-so></div>','<p class="ft">Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado. O primeiro contato não substitui a análise jurídica do caso.</p>')
