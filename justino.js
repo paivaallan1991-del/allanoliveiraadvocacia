@@ -266,6 +266,9 @@ const ALF=[
 [/^(?!.*(?:alimentac|refeic|\bvr\b|\bva\b|gas\b)).*(?:\bvale nao caiu|nao caiu (?:o )?(?:meu )?vale\b|cade (?:o )?(?:meu )?vale\b)/,'vale nao caiu'],
 ];
 const ALI=[
+[/^(?=.*\bacident)(?=.*(?:posso|podem|pode|vao|vou|sou) (?:me |ser )?(?:demit|mand|dispens)).*\?/,'sofri acidente quem paga os dias parado'],
+[/^(?=.*(?:xing|humilh|nao pag|nao deposit)).*(?:posso|quero|da pra) (?:sair|largar) e receber/,'rescisao indireta'],
+[/^(?=.*burnout).*(?:afastar|afasto)/,'burnout posso me afastar'],
 [/(?:troc|compr|pag)\w* .{0,6}ferias (?:\w+ ){0,3}(?:por|em) dinheiro/,'posso vender as ferias'],
 [/^(?!.*(?:almoc|passaporte|documento|medico))(?=.*(?:fazenda|alojamento|barraco|\bobra\b|sitio|garimpo|carvoaria)).*(?:nao (?:posso|consigo|deix\w+) (?:\w+ ){0,3}(?:sair|ir embora)|\bpres[oa]s?\b|proibid\w de sair)/,'trabalho escravo como denuncia'],
 [/(?:chor[oa]|chorando|vomito|tremo|passo mal).{0,20}(?:antes de|quando|pra|para|so de).{0,20}(?:trabalh|servico|entrar na (?:firma|empresa|loja))/,'crise de panico no trabalho'],
@@ -2012,7 +2015,46 @@ const CERTO=[
 const QPODE=/^(e |mas |entao |ai )*((ele|ela|eles|elas|a empresa|o patrao|a gente|eu|mas) )*(pode(m)? (isso|fazer isso)|posso fazer isso|isso( ai)?( nao)? (e|eh|ta|esta|pode)( (certo|errado|legal|permitido|correto|proibido|normal))?|(ta|esta|e|eh)( nao)? (certo|errado|legal|permitido|correto|proibido|normal) isso)( mesmo| ai| ne)*\W*$/;
 const certo=t=>{if(!ASS||!QPODE.test(t))return;const h=CERTO.find(z=>z[0]===(emp()?'e':'t')&&z[1].test(ASS));if(!h)return;const v=/errado|proibid|\bnao\b/.test(t)?h[2].replace(/^Não\. /,'Isso está errado, sim. ').replace(/^Em regra, não\. /,'Em regra, está errado, sim. '):h[2];return[0,v+REGRA]};
 const geral=t=>{if(!ASS)return;const y=t.replace(/[?!.,]+/g,'').trim(),g=GER.find(d=>d[0].test(y));return g&&[0,g[1]()]};
-const tira=x=>{if(/gravid|gestante|acident|domestic|aprendiz|primeiro emprego|intermitente|cancer|doente|\bcipa/.test(nor(x))){CS=null;GR=1}const t=nor(x);if(t.split(/\s+/).length>=14)REL=t;const c=certo(sa(x))||segue2(t)||continua(t,sa(x))||segue2(t,sa(x),SEG3),d=c||acha(x)||geral(t);if(d&&!c&&(!CONT.test(t)||!ASS||SQ.some(z=>z[0]===(emp()?'e':'t')&&z[1].test(t)))&&acha(x)&&(!ASS||t.split(/\s+/).length>3||[SQ,SEG,SEG3,CERTO].some(L=>L.some(z=>z[0]===(emp()?'e':'t')&&z[1].test(giria(t))))))ASS=giria(t);return d?(typeof d[1]==='function'?d[1]():d[1])+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):naosei(x)};
+/* duas dúvidas na mesma mensagem: completa a resposta com o que ficou faltando */
+const DUPLA=[
+['t',/(?=.*seguro)(?=.*justa causa)/,/eguro/,'Seguro-desemprego: na justa causa, não há direito.'],
+['t',/seguro.?desemprego|\bseguro\b/,/eguro/,'Seguro-desemprego: em regra, é para quem foi dispensado sem justa causa e, no primeiro pedido, trabalhou 12 dos últimos 18 meses com carteira.'],
+['t',/(quanto tempo|prazo|quando|quantos dias).{0,24}\bpag/,/10 dias/,'Prazo: a rescisão deve ser paga em até 10 dias corridos depois do fim do contrato.'],
+['t',/(?=.*(demit|embora|dispens|rescis|acerto)).*ferias/,/férias/,'Férias: as vencidas são sempre pagas, com 1/3.'],
+['t',/quanto custa|quanto (eu )?pago pra processar/,/ustiça gratuita|onorários/,'Custo: os honorários são combinados antes, por escrito, e quem não pode pagar pode pedir a justiça gratuita.'],
+['t',/feriado|domingo/,/eriado|descanso ou|domingo/,'Feriado ou dia de descanso: em regra, há folga em outro dia ou pagamento em dobro.'],
+['t',/hora.? extra/,/ora extra/,'Hora extra: vale pelo menos 50% a mais ou é compensada com folga, dentro das regras do banco de horas.'],
+['t',/atras\w* (o )?salario|salario atras/,/5º dia/,'Salário atrasado: o pagamento deve sair até o 5º dia útil. Atraso repetido também pode justificar a rescisão indireta.'],
+['t',/hospital|remedio|tratamento/,/SUS|tratamento/,'Hospital: o SUS atende de graça. Se a empresa teve culpa ou a atividade é de risco, dá para pedir de volta o que você gastou.'],
+['t',/(?=.*acident).*(demit|embora|dispens|perco o emprego)/,/12 meses/,'Emprego: depois de acidente de trabalho com benefício do INSS, em regra, há 12 meses de proteção a partir da volta.'],
+['t',/(?=.*(atestado|inss|burnout|afast)).*(demit|embora|dispens|perco o emprego)/,/dispensa/,'Emprego: durante o atestado ou o afastamento, em regra, a dispensa sem justa causa não deve acontecer.'],
+['t',/(?=.*(teve (bebe|nenem|filho)|ganhou nenem|paternidade|sou pai)).*(demit|embora|dispens)/,/dispensad/,'Emprego: a partir de 01/01/2027, o pai não pode ser dispensado sem justa causa do começo da licença até 1 mês depois dela.'],
+['t',/testemunha/,/estemunha/,'Testemunha: ajuda muito, mas não é obrigatória. Documentos, mensagens e perícia também provam.'],
+['t',/(posso|quero|da pra) processar|processar (a empresa|eles)/,/2 anos|5 anos/,'Processo: em regra, dá para entrar até 2 anos depois da saída e cobrar os últimos 5 anos, mesmo ainda trabalhando. Assinar ou não assinar papel não tira esse direito.'],
+['t',/gasolina|combustivel/,/asolina/,'Gasolina: em regra, o custo do trabalho é da empresa. Veja o que foi combinado e guarde as notas.'],
+['t',/(?=.*(fech|fali)).*fgts/,/FGTS/,'FGTS: dá para sacar quando a empresa fecha, com a prova do fechamento ou a baixa na carteira. O que não foi depositado também pode ser cobrado.'],
+['t',/descont/,/escont/,'Desconto: dia coberto por atestado válido não pode ser descontado. Falta sem motivo pode, com o descanso da semana.'],
+['t',/(?=.*(diarista|domestica)).*ferias/,/érias/,'Férias: com o vínculo de doméstica, há férias com 1/3, 13º e FGTS.'],
+['t',/(?=.*gravid).*licenca/,/icença-maternidade/,'Licença: são, em regra, 120 dias, com renda garantida.'],
+['t',/transferi|mudaram de (loja|cidade)/,/ransfer|mudar de c|concordância/,'Transferência: se obriga a mudar de cidade, em regra, precisa da sua concordância. Se não, a empresa pode mudar o local, mas paga o gasto a mais com transporte.'],
+['t',/quimic/,/uímic/,'Produto químico: pode dar insalubridade se passar do limite da norma e a proteção não resolver. Quem confirma é a perícia.'],
+['t',/(?=.*ferias).*\b13\b/,/13º/,'13º: a primeira metade pode sair junto com as férias, se você pedir por escrito em janeiro do mesmo ano.'],
+['t',/(?=.*experiencia).*falt/,/atestado/,'Falta: sem motivo, é descontada, e repetir pode pesar na decisão da empresa. Com atestado válido, o dia é pago.'],
+['e',/(em quantos dias|quanto tempo|prazo|quando).{0,20}pag|em quanto tempo/,/10 dias/,'Prazo: a rescisão deve ser paga em até 10 dias corridos depois do fim do contrato.'],
+['e',/(?=.*(ferias|dividir)).*pag\w* depois/,/2 dias antes/,'Pagamento: cada parte das férias, com 1/3, deve ser paga até 2 dias antes de começar.'],
+['e',/(?=.*falt).*descont/,/escont/,'Desconto: a falta sem justificativa pode ser descontada, junto com o descanso daquela semana.'],
+['e',/preciso ir|audiencia/,/revelia|não falte/,'Audiência: a empresa precisa ir, com o dono ou um representante que conheça os fatos. Se faltar, em regra, o juiz pode aceitar o que o trabalhador contou.'],
+['e',/\bpgr\b/,/PGR/,'PGR: em regra, toda empresa com funcionário precisa cuidar dos riscos do trabalho. Algumas micro e pequenas, de risco baixo e com a declaração feita, podem ser dispensadas do documento: confirme com o técnico de segurança.'],
+['e',/camera/,/âmera/,'Câmera: pode nas áreas de trabalho, com aviso e finalidade clara. Em banheiro e vestiário, nunca.'],
+['e',/mudar .{0,8}horario/,/orário, em regra/,'Horário: a mudança, em regra, precisa do acordo do funcionário e não pode trazer prejuízo.'],
+['e',/comissao/,/omissão/,'Comissão: cortar ou diminuir sem negociação, em regra, não pode, porque reduz o salário.'],
+['e',/(menos que|abaixo d)\w* piso|menos que o (piso|minimo)/,/piso/,'Salário: não pode ser menor que o piso da categoria, nem na experiência.'],
+['e',/testemunha/,/estemunha/,'Testemunha: não é obrigatória, mas ajuda. Se a pessoa não quiser assinar, peça a assinatura de 2 pessoas que viram a entrega.'],
+['e',/(?=.*registro).*multa/,/3\.000/,'Multa: R$ 3.000 por funcionário sem registro, ou R$ 800 para micro e pequena empresa, e dobra se repetir.'],
+['e',/(?=.*gravid).*(pago o que|o que (eu )?pago|quanto (eu )?pago)/,/proporcionais/,'Pagamento: com o pedido válido, entram os dias trabalhados, 13º e férias com 1/3. Não há multa de 40%.']
+];
+const dupla=(t,x,r)=>{const n=t.split(/\s+/).length;if(typeof r!=='string'||n<6||n>34||!(/\?/.test(x)||pergunta(x))||!/ e |,| mais | ou /i.test(x))return r;const y=sa(x),o=DUPLA.filter(z=>z[0]===(emp()?'e':'t')&&(z[1].test(t)||z[1].test(y))&&!z[2].test(r)).map(z=>z[3]).filter((v,i,l)=>l.findIndex(w=>w.split(':')[0]===v.split(':')[0])===i).slice(0,2);return o.length?r.replace(REGRA,'')+'\n\n'+o.join('\n\n')+REGRA:r};
+const tira=x=>{if(/gravid|gestante|acident|domestic|aprendiz|primeiro emprego|intermitente|cancer|doente|\bcipa/.test(nor(x))){CS=null;GR=1}const t=nor(x);if(t.split(/\s+/).length>=14)REL=t;const c=certo(sa(x))||segue2(t)||continua(t,sa(x))||segue2(t,sa(x),SEG3),d=c||acha(x)||geral(t);if(d&&!c&&(!CONT.test(t)||!ASS||SQ.some(z=>z[0]===(emp()?'e':'t')&&z[1].test(t)))&&acha(x)&&(!ASS||t.split(/\s+/).length>3||[SQ,SEG,SEG3,CERTO].some(L=>L.some(z=>z[0]===(emp()?'e':'t')&&z[1].test(giria(t))))))ASS=giria(t);return d?(z=>c?z:dupla(t,x,z))(typeof d[1]==='function'?d[1]():d[1])+(d[2]?'\n'+(d[2]==='loja'?'https://loja.allanoliveiraadv.com.br':U+d[2]):''):naosei(x)};
 const SUG=()=>{const t=sa(R.hist+' '+R.det);if(E())return/contrat|admiss|registr/.test(t)?['O guia “Como contratar certo” ajuda a preparar a contratação:','guia.html']:/demit|deslig|dispens|justa causa/.test(t)?['O guia “Como demitir sem gerar passivo” ajuda a não esquecer nenhuma etapa:','guia.html']:['A Análise de Riscos mostra onde a empresa está mais exposta:','simule.html'];
 if(LUTO())return['Quando quiser, sem pressa, o site explica os direitos com palavras simples:','direitos.html'];
 return/demit|mandad|rescis|acerto|dispens|pedi/.test(t)?['Enquanto isso, a Calculadora de Rescisão ajuda a conferir os valores:','simule.html']:['Enquanto isso, o Simulador de Direitos mostra o que pode se aplicar ao seu cargo:','simule.html']};
