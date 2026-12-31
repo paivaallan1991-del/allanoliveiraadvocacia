@@ -3111,8 +3111,10 @@ i.addEventListener('input',alt);i.addEventListener('keydown',e=>{if(e.key==='Ent
 const av=$('.pco'),ax=$('.pcx');let at;const some=()=>{clearTimeout(at);av.hidden=ax.hidden=true};
 const chama=()=>{if(!p.hidden)return;av.querySelector('span').textContent=emp()?'Dúvida com funcionário, contrato ou processo? Conta para mim.':'Aconteceu alguma coisa no trabalho? Conta para mim.';av.hidden=ax.hidden=false;const c=av.getBoundingClientRect();ax.style.right=innerWidth-c.right+'px';ax.style.bottom=innerHeight-c.top-44+'px';};
 /* aparece em toda página até a pessoa fechar ou abrir a conversa (vale para a visita) */
-const viu=()=>{some();try{sessionStorage.setItem('justino','ok')}catch{}};let ja=0;try{ja=sessionStorage.getItem('justino')==='ok'}catch{}
-if(!ja)at=setTimeout(chama,1500);ax.onclick=viu;addEventListener('resize',()=>{if(!av.hidden)chama()});
+let ja=0;const viu=()=>{ja=1;some();try{sessionStorage.setItem('justino','ok')}catch{}};try{ja=sessionStorage.getItem('justino')==='ok'}catch{}
+/* no celular, espera a pessoa descer: na abertura o aviso cobria os botões */
+const desceu=()=>{if(scrollY>innerHeight*.7){removeEventListener('scroll',desceu);if(!ja&&p.hidden)at=setTimeout(chama,400)}};
+if(!ja){if(innerWidth>860)at=setTimeout(chama,1500);else addEventListener('scroll',desceu,{passive:true})}ax.onclick=viu;addEventListener('resize',()=>{if(!av.hidden)chama()});
 new MutationObserver(()=>{if(!av.hidden)chama();if(passo==='ola'&&!T.length&&m.children.length)zera()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-perfil']});av.onclick=()=>b.click();
 const vv=window.visualViewport,cabe=()=>{const c=innerWidth<=560&&!p.hidden&&vv&&vv.scale<1.05;p.style.height=c?vv.height+'px':'';p.style.top=c?vv.offsetTop+'px':'';p.style.bottom=c?'auto':'';if(c)rola()};
 if(window.ResizeObserver)new ResizeObserver(desce).observe(m);

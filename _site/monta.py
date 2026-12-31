@@ -9,7 +9,7 @@ from partes import *
 OUT=next((x for x in sys.argv[1:] if x[0]!='-'),REPO);PREV='--previa' in sys.argv
 os.makedirs(OUT+'/na-pratica',exist_ok=True)
 from urllib.parse import quote
-VS='52';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
+VS='53';U='https://allanoliveiraadv.com.br';SH='https://loja.allanoliveiraadv.com.br/'
 WA='https://wa.me/5524999120047';NB='target="_blank" rel="noopener"'
 c=open(os.environ.get('CORPO',AQ+'/corpo.html')).read()
 c=c.replace(' hidden aria-label=',' aria-label=')
@@ -131,7 +131,10 @@ home+='<section class="lt" id="pratica"><div class="hd rv"><h2>A lei, na <span c
 idx=open(ORI+'/index.html').read()
 av=re.findall(r'<img[^>]*src="(img/avaliacoes/(\d+)\.jpg)"[^>]*width="(\d+)" height="(\d+)" alt="([^"]*)"',idx);av=sorted({x[1]:x for x in av}.values(),key=lambda x:([1,4,3,5,2,7,9,6,8,10,11,12,13,14].index(int(x[1]))))
 assert len(av)==14
-home+='<section class="lt"><div class="hd"><h2>O que dizem no Google</h2>'+seta('av','Avaliações').replace('Próximos','Próximas')+'</div><div class="rl" id="av" tabindex="0" aria-label="Avaliações do Google">'+''.join(f'<figure style="background:{"#2d2e33" if int(n)<8 else "#1f2124"}"><img src="{s}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></figure>' for s,n,w,h,alt in av)+f'</div>{tira("av")}</section>'
+def aval(alt): # texto exato de cada avaliação, guardado na descrição do print
+    nome,txt=re.match(r'Avaliação de (.+?) no Google, 5 estrelas: (.+)$',alt,re.S).groups()
+    return f'<figure><figcaption><i aria-hidden="true">{nome[0].upper()}</i><b>{nome}</b></figcaption><span class="es" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>{txt}</blockquote></figure>'
+home+='<section class="lt"><div class="hd"><h2>O que dizem no Google</h2>'+seta('av','Avaliações').replace('Próximos','Próximas')+'</div><div class="rl" id="av" tabindex="0" aria-label="Avaliações do Google">'+''.join(aval(x[4]) for x in av)+f'</div>{tira("av")}</section>'
 home+=faq(FAQ_T,' data-p="t" style="background:var(--c2)"')+faq(FAQ_E,' data-p="e" style="background:var(--c2)"')
 pagina('index.html','inicio',home,vivo='index.html')
 
