@@ -49,7 +49,7 @@ VID=lambda r:f'<div class="pa vc"><div><h2>Vamos <span class="s">conversar</span
 PLAY='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.200v13.600L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>'
 EMW={'calc':794,'sim':556,'ris':715}
 def breve():
-    V=[('t','calc','Calculadora de Rescisão','Allan Oliveira sentado, mãos juntas'),('t','sim','Simulador de Direitos','Allan Oliveira de perfil, de óculos'),('e','ris','Análise de Riscos','Allan Oliveira de terno, braços cruzados')]
+    V=[('t','calc','Calculadora de Rescisão','Allan Oliveira de camiseta cinza, mãos juntas'),('t','sim','Simulador de Direitos','Allan Oliveira de perfil, de óculos'),('e','ris','Análise de Riscos','Allan Oliveira de terno, braços cruzados')]
     AV={'calc':'calculadora','sim':'simulador','ris':'riscos'}
     um=lambda k,n,alt:f'<a class="ev ev-{k}" href="video/{AV[k]}.mp4" data-vd="{n}" aria-label="Assistir ao vídeo: {n}"><img src="img/em-{k}.webp" alt="{alt}" width="{EMW[k]}" height="{1000 if k=="ris" else 900}"><span class="evt">{PLAY}<b>Vídeo</b></span><div><h3>{n}</h3><p>Como usar e ler o resultado</p><span class="evb">Assista ao vídeo<i>1 minuto</i></span></div></a>'
     return '<section class="lt" id="videos"><div class="hd"><h2><span data-p="t">Eu te mostro <span class="s">como usar</span></span><span data-p="e">Eu mostro <span class="s">como usar</span></span></h2></div>'+''.join(f'<div class="evs" data-p="{p}">'+''.join(um(k,n,a) for q,k,n,a in V if q==p)+'</div>' for p in 'te')+'</section>'
@@ -58,7 +58,7 @@ def contato(r):
     s=entre('<section class="navy co" id="contato">','</section>')
     s=re.sub(r'<h2>.*?</h2>',lambda m:VID(r),s,count=1,flags=re.S)
     s=re.sub(r'</ol><div class="row">.*?</div>','</ol>',s,flags=re.S)
-    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img data-p="t" src="{r}img/contato.webp" alt="Allan Oliveira de tricô azul, mãos apoiadas" width="900" height="1105" loading="lazy"><img data-p="e" src="{r}img/contato-e.webp" alt="Allan Oliveira de terno bege, com o celular na mão" width="900" height="1146" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
+    s,q=re.subn(r'<ol class="ps3 rv">.*?</ol>',lambda m:f'<div class="mesa"><img data-p="t" src="{r}img/contato.webp" alt="Allan Oliveira de suéter preto, braços cruzados" width="900" height="1105" loading="lazy"><img data-p="e" src="{r}img/contato-e.webp" alt="Allan Oliveira de camisa azul, braços cruzados" width="900" height="1146" loading="lazy">{m[0]}</div>',s,count=1,flags=re.S);assert q==1
     assert 'Me acompanhe' in s
     # as redes ficam só no rodapé, para não repetir
     return s.replace('<h3 class="sr">Me acompanhe</h3><div class="so2" data-so></div>','<p class="ft">Evite enviar documentos ou informações sensíveis antes de receber orientação sobre o meio adequado. O primeiro contato não substitui a análise jurídica do caso.</p>')
@@ -195,9 +195,9 @@ M='janeiro fevereiro março abril maio junho julho agosto setembro outubro novem
 dt=lambda d:f"{int(d[8:])} de {M[int(d[5:7])-1]} de {d[:4]}"
 fo=lambda x,r,lz=' loading="lazy"':f'<img src="{r}img/blog/{x["foto"]}.jpg" alt="{q(x["alt"])}" width="1080" height="668"{lz}>'
 desc='O direito do trabalho visto no dia a dia, com o que a lei diz e o que fazer.'
-n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><span class="msa" data-p="t"><img class="gt" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"></span><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de blazer azul e óculos" width="100" height="100"></figure>',True)
+n=heroi('A lei, na<br>*prática*','A lei, na<br>*prática*','Cenas do dia a dia, em dois minutos de leitura.','A rotina da empresa, em dois minutos de leitura.',[('Ler os artigos','#artigos')],[('Ler os artigos','#artigos')],'<figure><span class="or" aria-hidden="true"></span><span class="msa" data-p="t"><img class="gt" src="img/pg-pratica-t.webp" alt="Allan Oliveira de camisa clara" width="100" height="100"></span><img class="gt" data-p="e" src="img/pg-pratica-e.webp" alt="Allan Oliveira de camisa branca, braços cruzados" width="100" height="100"></figure>',True)
 for k in 'te':
-    w,h=Image.open(f'{OUT}/img/pg-pratica-{k}.webp').size;n=n.replace(f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="100" height="100"',f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "blazer azul e óculos"}" width="{w}" height="{h}"')
+    w,h=Image.open(f'{OUT}/img/pg-pratica-{k}.webp').size;n=n.replace(f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "camisa branca, braços cruzados"}" width="100" height="100"',f'pg-pratica-{k}.webp" alt="Allan Oliveira de {"camisa clara" if k=="t" else "camisa branca, braços cruzados"}" width="{w}" height="{h}"')
 def lista(p):
     L=[x for x in A if PUB(x)==p];um=len(L)%2
     return ''.join(f'<a{" class=pr1" if um and k==0 else ""} href="na-pratica/{x["slug"]}.html">{fo(x,"")}<span><small>{mins(x)} min de leitura</small><h2>{x["titulo"]}</h2><p>{x["linha"]}</p></span></a>' for k,x in enumerate(L))
